@@ -54,6 +54,8 @@ body { -webkit-tap-highlight-color: transparent; touch-action: pinch-zoom; }
 }
 .slide.on { display: block; }
 .slide img { display: block; }
+/* 발표자 노트(대본): 화면에는 안 보임 */
+.slide .notes { display: none !important; }
 
 /* 오른쪽 위 속도선 그림(KV) */
 .slide.cover, .slide.chapter, .slide.closing { background: var(--bg) url("../img/kv_cover.png") no-repeat 1440px 0 / 480px 965px; }
