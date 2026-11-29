@@ -1,0 +1,246 @@
+/* =========================================================================
+   바쁘다 바빠 AI 사회 — 웹 발표 덱 스타일
+   원본: 공냥이 님의 발표 템플릿(HTML 덱)을 웹 게시용으로 옮김
+   - 무대 크기 1920x1080 고정, 창 크기에 맞춰 축소(deck.js)
+   - 검정 #0B0B0B + 라임 #C6FF00
+   - Gasoek One(제목) / IBM Plex Sans KR(본문) / Space Grotesk(라벨) / JetBrains Mono(번호)
+   - 안전영역: 좌우 96px, 위 96px, 아래 띠 위쪽 선 y 1004px
+   ========================================================================= */
+
+/* ---------- 글꼴 (SIL OFL 1.1, assets/fonts/LICENSE-fonts.txt) ---------- */
+@font-face { font-family: "Gasoek One"; src: url("../fonts/GasoekOne-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Sans KR"; src: url("../fonts/IBMPlexSansKR-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Sans KR"; src: url("../fonts/IBMPlexSansKR-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Sans KR"; src: url("../fonts/IBMPlexSansKR-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/SpaceGrotesk-Variable.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-Variable.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: block; }
+
+/* ---------- 토큰 ---------- */
+:root {
+  --bg: #0B0B0B;
+  --lime: #C6FF00;
+  --white: #FFFFFF;
+  --soft: #CFCFCF;
+  --gray: #8F8F8F;
+  --rule: #2A2A2A;
+  --panel: #151515;
+  --cream: #F9F2E2;
+  --ink: #0B0B0B;
+  --cream-sub: #5E574A;
+  --cream-rule: #D9CEB6;
+  --cream-panel: #FFFBF2;
+  --side: 96px;
+
+  --f-title: "Gasoek One", "IBM Plex Sans KR", sans-serif;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-label: "Space Grotesk", "IBM Plex Sans KR", sans-serif;
+  --f-mono: "JetBrains Mono", "IBM Plex Sans KR", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- 덱 틀: 1920x1080 무대를 창에 맞춰 축소 ---------- */
+html, body { height: 100%; background: #000; overflow: hidden; }
+body { -webkit-tap-highlight-color: transparent; touch-action: pinch-zoom; }
+/* fixed: 1920px 무대가 문서 폭에 잡혀 휴대폰 레이아웃 뷰포트를 넓히지 않도록 */
+#deck { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+
+.slide {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; display: none;
+  background: var(--bg); color: var(--white);
+  font-family: var(--f-body); font-weight: 500;
+  word-break: keep-all; overflow-wrap: normal; line-break: strict;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; font-kerning: normal;
+}
+.slide.on { display: block; }
+.slide img { display: block; }
+
+/* 오른쪽 위 속도선 그림(KV) */
+.slide.cover, .slide.chapter, .slide.closing { background: var(--bg) url("../img/kv_cover.png") no-repeat 1440px 0 / 480px 965px; }
+.slide.content, .slide.statement, .slide.stat { background: var(--bg) url("../img/kv_body.png") no-repeat 1440px 0 / 480px 321px; }
+.slide.light { background: var(--cream); color: var(--ink); }
+
+/* ---------- 공통 조각 ---------- */
+/* 행사 로고타이프: 흰 줄 + 라임 줄을 한 줄로 */
+.logotype { display: flex; gap: 0.28em; font-family: var(--f-title); font-weight: 400; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
+.logotype .w { color: var(--white); }
+.logotype .g { color: var(--lime); }
+
+/* 영문 라벨(SESSION 01 등) */
+.label { font-family: var(--f-label); font-weight: 700; letter-spacing: 0.08em; color: var(--lime); white-space: nowrap; line-height: 1; }
+
+/* 라임 짧은 선 */
+.accent { position: absolute; left: var(--side); height: 6px; background: var(--lime); }
+
+/* 글자 강조: 라임 글자 / 라임 밑줄 */
+.slide em { font-style: normal; color: var(--lime); }
+.slide u { text-decoration: none; background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 100% / 100% 0.12em; padding-bottom: 0.04em; }
+.slide.light em { color: var(--ink); background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 88% / 100% 0.34em; }
+
+/* ---------- 아래 띠 (deck.js가 자동으로 붙임) ---------- */
+.band-rule { position: absolute; left: var(--side); right: var(--side); top: 1004px; height: 1px; background: var(--rule); }
+.band { position: absolute; left: var(--side); right: var(--side); top: 1005px; height: 75px; display: flex; align-items: center; gap: 28px; }
+.band .logotype { font-size: 26px; }
+.band .bar { width: 1px; height: 26px; background: #4A4A4A; }
+.band .label { font-size: 24px; }
+.band .who { margin-left: -12px; font-weight: 500; font-size: 22px; line-height: 1; color: var(--gray); white-space: nowrap; }
+.band .page { margin-left: auto; font-family: var(--f-mono); font-weight: 500; font-size: 26px; line-height: 1; color: var(--soft); white-space: nowrap; }
+
+/* 표지·마무리 띠: 날짜 | 장소 ... 로고 */
+.band.foot { gap: 24px; }
+.band.foot .date { font-family: var(--f-mono); font-weight: 500; font-size: 26px; line-height: 1; color: var(--white); white-space: nowrap; }
+.band.foot .day { margin-left: -14px; font-weight: 600; font-size: 26px; line-height: 1; color: var(--white); white-space: nowrap; }
+.band.foot .venue { font-weight: 500; font-size: 26px; line-height: 1; color: var(--soft); white-space: nowrap; }
+.band.foot .logo { margin-left: auto; height: 44px; width: auto; }
+
+/* 밝은 판의 띠: 라임 글자는 크림 위에서 안 읽히므로 검정으로 */
+.slide.light .band-rule { background: var(--cream-rule); }
+.slide.light .band .logotype .w,
+.slide.light .band .logotype .g,
+.slide.light .band .label { color: var(--ink); }
+.slide.light .band .bar { background: var(--cream-rule); }
+.slide.light .band .who,
+.slide.light .band .page { color: var(--cream-sub); }
+
+/* =========================================================================
+   레이아웃
+   ========================================================================= */
+
+/* ---------- 01 표지 .cover ---------- */
+.cover .head, .closing .head { position: absolute; left: var(--side); top: 96px; font-size: 40px; }
+.cover .title-zone { position: absolute; left: var(--side); top: 250px; width: 1560px; height: 446px; display: flex; flex-direction: column; justify-content: flex-end; }
+.cover .title-zone .label { font-size: 32px; }
+.cover h1 { margin-top: 30px; font-family: var(--f-title); font-weight: 400; font-size: 112px; line-height: 1.16; letter-spacing: -1px; color: var(--white); white-space: nowrap; }
+.cover .accent, .closing .accent { top: 734px; width: 96px; }
+.cover .speaker, .closing .speaker { position: absolute; left: var(--side); top: 772px; width: 1400px; }
+.speaker .name { font-weight: 700; font-size: 60px; line-height: 1.2; color: var(--lime); white-space: nowrap; }
+.speaker .org { margin-top: 10px; font-weight: 500; font-size: 34px; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+
+/* ---------- 02 간지 .chapter ---------- */
+.chapter .chapter-no { position: absolute; left: var(--side); top: 280px; height: 220px; font-family: var(--f-mono); font-weight: 500; font-size: 220px; line-height: 220px; letter-spacing: -4px; color: var(--lime); white-space: nowrap; }
+.chapter .accent { top: 548px; width: 96px; }
+.chapter h2 { position: absolute; left: var(--side); top: 590px; width: 1728px; font-family: var(--f-title); font-weight: 400; font-size: 96px; line-height: 124px; letter-spacing: -1px; color: var(--white); white-space: nowrap; }
+.chapter .chapter-sub { position: absolute; left: var(--side); top: 740px; width: 1300px; font-size: 36px; line-height: 1.5; color: var(--soft); }
+
+/* ---------- 03·04 본문 .content (밝은 판은 .content.light) ---------- */
+.content h2 { position: absolute; left: var(--side); top: 96px; width: 1728px; height: 84px; font-family: var(--f-title); font-weight: 400; font-size: 64px; line-height: 84px; letter-spacing: -0.5px; white-space: nowrap; }
+.content .accent { top: 204px; width: 64px; }
+.content .body { position: absolute; left: var(--side); top: 260px; width: 1728px; height: 700px; }
+
+/* 글머리 목록: 한 줄에 한 가지 */
+.bullets { list-style: none; }
+.bullets > li { position: relative; padding-left: 42px; font-size: 40px; line-height: 1.6; }
+.bullets > li + li { margin-top: 30px; }
+.bullets > li::before { content: ""; position: absolute; left: 0; top: 27px; width: 14px; height: 14px; background: var(--lime); }
+.bullets > li.sub { color: var(--soft); }
+.bullets ul { list-style: none; margin-top: 8px; }
+.bullets ul > li { position: relative; padding-left: 32px; font-size: 32px; line-height: 1.6; color: var(--soft); }
+.bullets ul > li::before { content: ""; position: absolute; left: 2px; top: 23px; width: 12px; height: 2px; background: var(--gray); }
+.light .bullets > li::before { background: var(--ink); }
+.light .bullets > li.sub, .light .bullets ul > li { color: var(--cream-sub); }
+.light .bullets ul > li::before { background: var(--cream-sub); }
+
+/* 2~3단 나란히 비교: <div class="cols"> 안에 <div class="col"> */
+.cols { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 56px; height: 100%; }
+.cols.three { --n: 3; }
+.col { padding-top: 36px; border-top: 2px solid var(--rule); }
+.col h3 { font-family: var(--f-label); font-weight: 700; font-size: 52px; line-height: 1.2; letter-spacing: 0.01em; color: var(--lime); }
+.col p { margin-top: 24px; font-size: 34px; line-height: 1.6; color: var(--soft); }
+.col .bullets { margin-top: 24px; }
+.col .bullets > li { font-size: 34px; padding-left: 34px; }
+.col .bullets > li + li { margin-top: 16px; }
+.col .bullets > li::before { top: 23px; width: 12px; height: 12px; }
+.light .col { border-top-color: var(--cream-rule); }
+.light .col h3 { color: var(--ink); }
+.light .col p { color: var(--cream-sub); }
+
+/* 코드 블록: <pre class="code"><code>…</code></pre> */
+.code { max-height: 700px; overflow: hidden; padding: 40px 48px; border-radius: 8px; border: 2px solid var(--rule); background: var(--panel); color: #E8E8E8;
+  font-family: var(--f-mono); font-weight: 500; font-size: 30px; line-height: 1.55; white-space: pre; tab-size: 4; }
+.code .k { color: var(--lime); }
+.code .c { color: var(--gray); }
+.code .s { color: #9FD8FF; }
+.code .n { color: #FFC66D; }
+.light .code { border-color: var(--cream-rule); background: var(--cream-panel); color: var(--ink); }
+.light .code .k { color: var(--ink); font-weight: 800; }
+.light .code .c { color: #8A8170; }
+.light .code .s { color: #4A6800; }
+.light .code .n { color: #9A4A00; }
+
+/* 본문 영역 안 그림·스크린샷: <figure class="media"><img><figcaption> */
+.media { height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.media img { max-width: 100%; max-height: 630px; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+.media.center { align-items: center; }
+.media figcaption { margin-top: 20px; font-size: 28px; line-height: 1.4; color: var(--soft); }
+.light .media figcaption { color: var(--cream-sub); }
+
+/* ---------- 05 이미지 전체 .photo ---------- */
+.photo { background: #1C1C1C; }
+.photo > img.fill { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.photo > img.fit { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: contain; }
+.photo .hint { position: absolute; left: 0; top: 520px; width: 1920px; font-size: 28px; line-height: 40px; color: var(--gray); text-align: center; }
+.photo .caption { position: absolute; left: var(--side); top: 984px; width: 1400px; font-size: 28px; line-height: 40px; color: var(--white); white-space: nowrap; }
+
+/* ---------- 06 마무리 .closing ---------- */
+.closing .thanks-zone { position: absolute; left: var(--side); top: 440px; width: 1200px; height: 256px; display: flex; flex-direction: column; justify-content: flex-end; }
+.closing .thanks-zone .label { font-size: 32px; }
+.closing .thanks { margin-top: 30px; font-family: var(--f-title); font-weight: 400; font-size: 160px; line-height: 1.16; letter-spacing: -2px; color: var(--white); white-space: nowrap; }
+.closing .speaker { width: 1200px; }
+.closing .qr { position: absolute; left: 1504px; top: 452px; width: 320px; height: 320px; border: 3px dashed var(--lime); display: flex; align-items: center; justify-content: center; }
+.closing .qr img { width: 100%; height: 100%; object-fit: contain; }
+.closing .qr:has(img) { border: 0; }
+.closing .qr-label { font-weight: 600; font-size: 28px; line-height: 1; color: var(--lime); white-space: nowrap; }
+.closing .qr-caption { position: absolute; left: 1504px; top: 796px; width: 320px; font-size: 28px; line-height: 1.3; color: var(--soft); text-align: center; }
+
+/* ---------- 07 강조 문장 .statement ---------- */
+.center-zone { position: absolute; left: var(--side); top: 96px; width: 1728px; height: 860px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.statement .kicker { margin-bottom: 28px; font-size: 40px; line-height: 1.4; color: var(--soft); }
+.statement h2 { font-family: var(--f-title); font-weight: 400; font-size: 80px; line-height: 1.35; letter-spacing: -1px; color: var(--white); }
+.statement .after { margin-top: 36px; font-size: 36px; line-height: 1.5; color: var(--soft); }
+
+/* ---------- 08 큰 숫자 .stat ---------- */
+.stat .num { font-family: var(--f-label); font-weight: 700; font-size: 320px; line-height: 1; letter-spacing: -8px; color: var(--lime); white-space: nowrap; }
+.stat .num small { margin-left: 8px; font-size: 0.34em; letter-spacing: 0; }
+.stat .cap { margin-top: 40px; font-size: 40px; line-height: 1.5; color: var(--white); }
+.stat .cap.sub { margin-top: 12px; font-size: 32px; color: var(--soft); }
+.stats { display: flex; gap: 160px; align-items: flex-end; }
+.stats .num { font-size: 220px; letter-spacing: -6px; }
+.stats .num.dim { color: var(--soft); }
+
+/* =========================================================================
+   화면 도구: 쪽 표시, 전체 보기(O), 안전영역 가이드(G)
+   ========================================================================= */
+#hud { position: fixed; right: 16px; bottom: 12px; font: 500 13px/1 "JetBrains Mono", monospace; color: rgba(255, 255, 255, 0.45); pointer-events: none; transition: opacity 0.6s; z-index: 10; }
+
+/* 전체 보기 */
+body.overview { overflow-y: auto; }
+body.overview #deck { position: static; transform: none !important; width: auto; height: auto; display: grid; grid-template-columns: repeat(var(--cols, 3), max-content); justify-content: center; gap: 20px; padding: 24px; }
+body.overview .slide { display: block; position: relative; zoom: var(--ovz, 0.2); cursor: pointer; }
+body.overview .slide.on { outline: calc(4px / var(--ovz, 0.2)) solid var(--lime); }
+body.overview .slide:hover { outline: calc(2px / var(--ovz, 0.2)) solid var(--gray); }
+body.overview .slide.on:hover { outline-color: var(--lime); }
+body.overview #hud, body.overview #guides { display: none; }
+
+/* 안전영역 가이드 */
+#guides { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 5; display: none; font: 600 24px/1 "IBM Plex Sans KR", sans-serif; }
+body.guides #guides { display: block; }
+#guides div { position: absolute; }
+#guides .g-side { top: 0; bottom: 0; left: 96px; right: 96px; border-left: 2px dashed #FFB400; border-right: 2px dashed #FFB400; }
+#guides .g-title { left: 96px; top: 96px; width: 1728px; height: 84px; border: 2px dashed #19C3FF; }
+#guides .g-body { left: 96px; top: 260px; width: 1728px; height: 700px; border: 2px dashed #FF4FCB; }
+#guides .g-band { left: 0; right: 0; top: 1003px; height: 0; border-top: 2px solid #FFB400; }
+#guides span { position: absolute; right: 8px; bottom: -32px; white-space: nowrap; }
+#guides .g-title span { color: #19C3FF; }
+#guides .g-body span { color: #FF4FCB; bottom: 8px; }
+
+/* =========================================================================
+   인쇄 → PDF (Chrome 인쇄 · 배경 그래픽 켜기)
+   ========================================================================= */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: none; }
+  #deck { position: static; transform: none !important; width: 1920px; height: auto; display: block !important; padding: 0 !important; }
+  .slide { position: relative; display: block !important; zoom: 1 !important; outline: 0 !important; break-after: page; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide:last-of-type { break-after: auto; page-break-after: auto; }
+  #hud, #guides { display: none !important; }
+}

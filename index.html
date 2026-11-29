@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU, TPU, NPU - 이게 다 뭐예요? · 바쁘다 바빠 AI 사회</title>
+<meta name="description" content="바쁘다 바빠 AI 사회 SESSION 01 · 슬램슬램(Tenstorrent) 발표 자료 · 2026.11.30 ICT 콤플렉스 커뮤니티 라운지">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GPU, TPU, NPU - 이게 다 뭐예요?">
+<meta property="og:description" content="바쁘다 바빠 AI 사회 SESSION 01 · 슬램슬램(Tenstorrent)">
+<meta property="og:image" content="https://changh95.github.io/seminar-busy-ai-society/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Crect x='14' y='14' width='16' height='16' fill='%23C6FF00'/%3E%3Crect x='14' y='40' width='36' height='6' fill='%23C6FF00'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/GasoekOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexSansKR-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/deck.css">
+</head>
+<body>
+<!--
+  바쁘다 바빠 AI 사회 · 웹 발표 덱
+  - <section class="slide ..."> 하나가 한 장입니다. 순서대로 쪽 번호가 매겨집니다
+  - 아래 띠(행사 이름 · SESSION · 쪽 번호)는 자동으로 붙습니다. SESSION 번호와 연사 표기는 #deck 의 data-* 에서 한 번만 고치세요
+  - 레이아웃: cover 표지 · chapter 간지 · content 본문(다크) · content light 본문(라이트)
+              photo 이미지 전체 · closing 마무리 · statement 강조 문장 · stat 큰 숫자
+  - 본문 글자 28px 이상, 글과 그림은 아래 띠 위쪽 선(y 1004) 위에. G 키로 안전영역 가이드를 켜고 끌 수 있습니다
+-->
+<div id="deck"
+     data-session="SESSION 01"
+     data-who="슬램슬램 · Tenstorrent"
+     data-date="2026.11.30"
+     data-day="(월)"
+     data-venue="ICT 콤플렉스 커뮤니티 라운지">
+
+<!-- 01 표지 -->
+<section class="slide cover">
+  <div class="logotype head"><span class="w">바쁘다 바빠</span><span class="g">AI 사회</span></div>
+  <div class="title-zone">
+    <div class="label" data-session>SESSION 01</div>
+    <h1>GPU, TPU, NPU -<br>이게 다 뭐예요?</h1>
+  </div>
+  <div class="accent"></div>
+  <div class="speaker">
+    <div class="name">슬램슬램</div>
+    <div class="org">Tenstorrent 차장</div>
+  </div>
+</section>
+
+<!-- 02 간지 -->
+<section class="slide chapter">
+  <div class="chapter-no">01</div>
+  <div class="accent"></div>
+  <h2>여기에 장 제목을 입력하세요</h2>
+</section>
+
+<!-- 03 본문 다크 -->
+<section class="slide content">
+  <h2>여기에 제목을 입력하세요</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <ul class="bullets">
+      <li>여기에 내용을 입력하세요</li>
+      <li>글머리 한 줄에는 내용 한 가지만 적어 주세요</li>
+      <li class="sub">본문 글자는 28px(14pt) 이상으로 써 주세요</li>
+      <li class="sub">그림과 표도 이 본문 영역 안에 놓아 주세요</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 04 강조 문장 -->
+<section class="slide statement">
+  <div class="center-zone">
+    <p class="kicker">작은 머리글(선택)</p>
+    <h2>여기에 <em>강조할 문장</em>을<br>한두 줄로 입력하세요</h2>
+  </div>
+</section>
+
+<!-- 05 큰 숫자 -->
+<section class="slide stat">
+  <div class="center-zone">
+    <div class="num">42<small>%</small></div>
+    <p class="cap">큰 숫자 하나와 설명 한 줄로 보여 주세요</p>
+    <p class="cap sub">출처나 보충 설명(선택)</p>
+  </div>
+</section>
+
+<!-- 06 본문 다크 · 3단 비교 -->
+<section class="slide content">
+  <h2>나란히 비교하기</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <div class="cols three">
+      <div class="col">
+        <h3>A</h3>
+        <p>비교할 대상을<br>나란히 놓을 때 쓰세요</p>
+      </div>
+      <div class="col">
+        <h3>B</h3>
+        <p>열은 2개나 3개가<br>보기 좋습니다</p>
+      </div>
+      <div class="col">
+        <h3>C</h3>
+        <ul class="bullets">
+          <li>글머리도 쓸 수 있어요</li>
+          <li>열마다 3줄 이하로</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 본문 라이트 -->
+<section class="slide content light">
+  <h2>여기에 제목을 입력하세요</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <ul class="bullets">
+      <li>여기에 내용을 입력하세요</li>
+      <li class="sub">코드와 스크린샷은 이 밝은 장에 놓아 주세요</li>
+      <li class="sub">코드 글자도 28px(14pt) 이상으로 써 주세요</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 본문 라이트 · 코드 -->
+<section class="slide content light">
+  <h2>코드 보여 주기</h2>
+  <div class="accent"></div>
+  <div class="body">
+<pre class="code"><code><span class="k">import</span> torch
+
+<span class="c"># 코드는 밝은 장에, 글자는 28px 이상으로</span>
+a = torch.randn(<span class="n">4096</span>, <span class="n">4096</span>)
+b = torch.randn(<span class="n">4096</span>, <span class="n">4096</span>)
+c = a @ b
+<span class="k">print</span>(c.shape, <span class="s">"done"</span>)</code></pre>
+  </div>
+</section>
+
+<!-- 09 이미지 전체 -->
+<section class="slide photo">
+  <!-- 그림을 넣을 때: <img class="fill" src="assets/img/파일.jpg" alt="설명"> (화면 꽉 채움, 잘림 허용)
+                      <img class="fit"  src="..." alt="..."> (그림 전체 보이기) 를 넣고 아래 hint 줄은 지우세요 -->
+  <div class="hint">여기에 이미지를 넣으세요</div>
+  <div class="caption">여기에 캡션을 입력하세요</div>
+</section>
+
+<!-- 10 마무리 -->
+<section class="slide closing">
+  <div class="logotype head"><span class="w">바쁘다 바빠</span><span class="g">AI 사회</span></div>
+  <div class="thanks-zone">
+    <div class="label" data-session>SESSION 01</div>
+    <div class="thanks">감사합니다</div>
+  </div>
+  <div class="accent"></div>
+  <div class="speaker">
+    <div class="name">슬램슬램</div>
+    <div class="org">Tenstorrent 차장</div>
+  </div>
+  <!-- QR을 넣을 때: 안의 qr-label 을 지우고 <img src="assets/img/qr.png" alt="QR"> 를 넣으세요. 안 쓰면 qr 상자를 지우세요 -->
+  <div class="qr"><div class="qr-label">QR·링크(선택)</div></div>
+</section>
+
+</div>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

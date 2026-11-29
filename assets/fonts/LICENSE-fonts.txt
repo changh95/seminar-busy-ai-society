@@ -1,0 +1,31 @@
+이 폴더의 글꼴은 모두 SIL Open Font License 1.1 글꼴입니다. 아래는 각 글꼴 파일 안의 저작권·라이선스 기록입니다.
+
+[Gasoek One 400] GasoekOne-Regular.woff2
+  Copyright 2022 The Gasoek Project Authors (https://github.com/JAMO-TYPEFACE/Gasoek)
+  This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  https://scripts.sil.org/OFL
+
+[IBM Plex Sans KR 500] IBMPlexSansKR-Medium.woff2
+  Copyright 2018 IBM Corp. All rights reserved.
+  This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+  http://scripts.sil.org/OFL
+
+[IBM Plex Sans KR 600] IBMPlexSansKR-SemiBold.woff2
+  Copyright 2018 IBM Corp. All rights reserved.
+  This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+  http://scripts.sil.org/OFL
+
+[IBM Plex Sans KR 700] IBMPlexSansKR-Bold.woff2
+  Copyright 2018 IBM Corp. All rights reserved.
+  This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+  http://scripts.sil.org/OFL
+
+[Space Grotesk 300 700] SpaceGrotesk-Variable.woff2
+  Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+  This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  https://scripts.sil.org/OFL
+
+[JetBrains Mono 100 800] JetBrainsMono-Variable.woff2
+  Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+  This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  https://scripts.sil.org/OFL
