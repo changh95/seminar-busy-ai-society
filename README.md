@@ -1,6 +1,6 @@
 # 바쁘다 바빠 AI 사회 · SESSION 01 발표 자료
 
-**GPU, TPU, NPU - 이게 다 뭐예요?** · 슬램슬램 (Tenstorrent)
+**AI 인프라, 다 알려드림** · 슬램슬램 (Tenstorrent)
 2026. 11. 30.(월) 18:00 · ICT 콤플렉스 커뮤니티 라운지
 
 웹 브라우저에서 바로 보는 발표 자료입니다. 디자인은 공냥이 님이 만든 행사 공통 발표 템플릿을 그대로 따르고, 웹에 올리기 좋게 다듬었습니다. 빌드 없이 정적 파일만으로 동작합니다.
@@ -31,7 +31,28 @@ assets/js/deck.js     넘기기, 아래 띠 자동 생성, 화면 맞춤
 assets/fonts/         글꼴 (SIL OFL 1.1)
 assets/img/           배경 속도선(KV), ICT CoC 로고, 링크 미리보기 이미지
 docs/                 원본 템플릿의 안전영역 가이드와 레이아웃 시트 (참고용)
+animations/           manim 애니메이션 장면 (style.py: 덱과 같은 색·글꼴, manim.cfg: 1920x1080)
+requirements.txt      manim 버전 고정
 ```
+
+## 애니메이션 (manim)
+
+처음 한 번 venv를 만듭니다. cairo, pango, ffmpeg가 필요합니다(macOS: `brew install cairo pango pkg-config ffmpeg`).
+
+```sh
+uv venv .venv --python 3.13
+uv pip install --python .venv/bin/python -r requirements.txt
+```
+
+장면 파일은 `animations/` 안에 두고 `from style import *` 로 덱의 색(`LIME`, `BG` 등)과 글꼴(`TITLE`, `BODY`, `LABEL`, `MONO`)을 씁니다. `animations/` 폴더에서 빌드합니다.
+
+```sh
+cd animations
+../.venv/bin/manim -ql 장면파일.py 장면이름   # 빠른 미리보기 (480p)
+../.venv/bin/manim 장면파일.py 장면이름       # 최종 1920x1080 30fps → animations/media/
+```
+
+수식(`MathTex`, `Tex`)을 쓰려면 LaTeX가 따로 필요합니다(지금은 설치되어 있지 않음). 글자는 `Text`로 쓰면 LaTeX 없이 됩니다.
 
 ## 장 만들기
 
