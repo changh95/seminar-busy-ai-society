@@ -111,6 +111,7 @@ cd animations
   - 제프리 힌튼: [Geoffrey Hinton in 2026](https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg) · Cmichel67 · CC BY-SA 4.0
   - 얀 르쿤: [Laura Chaubard & Yann Le Cun - 2024](https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg) · Jérémy Barande / École polytechnique · CC BY-SA 2.0
   - 요슈아 벤지오: [ICLR 2025 - Yoshua Bengio 02](https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg) · Xuthoria · CC BY-SA 4.0
+- AlexNet 장 구조 그림 (`assets/img/alexnet/`): Krizhevsky, Sutskever, Hinton, [“ImageNet Classification with Deep Convolutional Neural Networks”](https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html), NIPS 2012, Figure 2. 덱 바탕에 맞게 색만 뒤집음. 자유 라이선스 아님, 출처를 밝혀 발표용으로 씀
 - 데이터 장 (`assets/img/data/`)
   - 카메라폰 사진: [CameraPhoneMpegMan](https://commons.wikimedia.org/wiki/File:CameraPhoneMpegMan.jpg) (2005년, 노키아 3650 계열) · Bill/MpegMan · CC BY-SA 3.0
   - 사진 수 인포그래픽: [Statista, Smartphones Cause Photography Boom](https://www.statista.com/chart/10913/number-of-photos-taken-worldwide/) · 자료 InfoTrends via Bitkom · CC BY-ND 3.0 (고치지 않고 그대로 씀)

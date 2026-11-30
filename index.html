@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Crect x='14' y='14' width='16' height='16' fill='%23C6FF00'/%3E%3Crect x='14' y='40' width='36' height='6' fill='%23C6FF00'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/GasoekOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansKR-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/deck.css?v=20261130151235">
+<link rel="stylesheet" href="assets/css/deck.css?v=20261130153943">
 </head>
 <body>
 <!--
@@ -138,6 +138,31 @@
     그런데 그때까지는 이게 그냥 '컨셉'이었어요.
 
     신경망은 사실 GPU가 아니라 CPU에서도 돌아갑니다. 돌릴 수는 있어요. 근데 너무 느리고 효율이 안 좋으니까, 사람들이 "이건 못 쓰겠다" 해서 그때까지는 뜨지 못했던 거죠.
+  </aside>
+</section>
+
+<!-- 5 2012년, 게이밍 GPU 2장 (AlexNet) -->
+<section class="slide content">
+  <h2>2012년, 게이밍 GPU 2장</h2>
+  <div class="accent"></div>
+  <div class="body alexnet">
+    <div class="label">ALEXNET · 2012</div>
+    <figure class="arch">
+      <img src="assets/img/alexnet/alexnet-architecture.png" alt="AlexNet 구조 그림: 신경망이 위아래 두 줄기로 나뉘어 GPU 두 장에서 나눠 계산됨">
+      <span class="gpu g1">GPU 1</span>
+      <span class="gpu g2">GPU 2</span>
+    </figure>
+    <p class="cite">Krizhevsky, Sutskever, Hinton, “ImageNet Classification with Deep Convolutional Neural Networks”, NIPS 2012 (Figure 2)</p>
+    <p class="takeaway">GPU로 연산을 <em>빠르게</em>.</p>
+  </div>
+  <aside class="notes">
+    그런데 2012년에 무슨 일이 생기냐면요.
+
+    한 박사과정 학생이 게이밍용 엔비디아 GPU를, 그것도 한 대도 아니고 두 대를 가지고, 신경망을 GPU에 올려서 돌려 봤더니, 똑같은 연산인데 CPU에서 돌리는 것보다 훨씬 빨랐던 겁니다.
+
+    모델을 학습시키려면 엄청나게 많은 데이터를 모델이 소화하게 해야 하는데, 이 과정을 GPU로 엄청나게 빠르게 가속할 수 있다는 걸 보여 준 거죠.
+
+    이걸 만든 사람이 Alex 크리젭스키... 라는 분인데. 일리야 수츠케버랑 제프리 힌튼이랑 같이 있던 분이에요.
   </aside>
 </section>
 
@@ -582,6 +607,6 @@ c = a @ b
 </section>
 
 </div>
-<script src="assets/js/deck.js?v=20261130151235"></script>
+<script src="assets/js/deck.js?v=20261130153943"></script>
 </body>
 </html>
