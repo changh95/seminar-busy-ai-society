@@ -143,3 +143,5 @@ cd animations
   - 액체 냉각 열 경로 인포그래픽 (`liquid-cooling-thermal-path.jpg`, 30장): 액체 냉각 열 경로 인포그래픽 · 발표자 제공 · 자유 라이선스 아님
   - 스케일업·스케일아웃 네트워크 그림 (`nv-scale-up-out-in.jpg` 의 위쪽을 잘라 `g29-nv-scale-up-out-crop.jpg` 로 씀, 31장), CPU 서버 트레이 (`nv-cpu-server-tray.jpg`, 32장), 베라 루빈 랙 5종 (`nv-vera-rubin-racks.jpg`, 33장, 아래 영문 설명 줄은 가리고 한국어로 다시 붙임): NVIDIA 자료 그림 (발표자 제공), 자유 라이선스 아님
   - 노드 격자·칩 카드·지원 서버 아이콘 등 나머지 그림은 덱에서 직접 그림
+<!-- credits g19 -->
+- CUDA 장 소프트웨어 스택 그림 (`assets/img/cuda/nv-cuda-stack.jpg`): NVIDIA CUDA 스택 그림 · NVIDIA 자료 (발표자 제공) · 자유 라이선스 아님. 덱에서 그 위에 공개/비공개 표시만 겹쳐 그림

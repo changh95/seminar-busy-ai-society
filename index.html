@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Crect x='14' y='14' width='16' height='16' fill='%23C6FF00'/%3E%3Crect x='14' y='40' width='36' height='6' fill='%23C6FF00'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/GasoekOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansKR-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/deck.css?v=20261130182319">
+<link rel="stylesheet" href="assets/css/deck.css?v=20261130182412">
 </head>
 <body>
 <!--
@@ -618,6 +618,199 @@ int main() {
     맞는 말이었어요. CUDA가 있었기 때문에 엔비디아 GPU가 게임용으로 끝나지 않았고, 처음 몇 년 동안은 AI를 하려면 CUDA밖에 답이 없었으니까요.
 
     그런데 저는 지금 이 말에는 조금 반대하는 입장입니다. 왜 그런지 말씀드릴게요.
+  </aside>
+</section>
+
+<!-- 19 CUDA, 정확히 뭘까? (NVIDIA CUDA 스택 그림 위에 짚기 · 다음 키: 1 진짜 CUDA = 드라이버·툴킷 줄, 2 CUDA 생태계 = 라이브러리까지, 3 공개(라임 테두리)·비공개(회색)) -->
+<section class="slide content s19" data-steps="3">
+  <h2>CUDA, 정확히 뭘까?</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <div class="fig">
+      <img src="assets/img/cuda/nv-cuda-stack.jpg" alt="NVIDIA CUDA 소프트웨어 스택: 위에서부터 사용 분야, 앱과 프레임워크(TensorFlow, PyTorch 등), CUDA-X 라이브러리(cuDF, cuML, cuGRAPH, cuDNN, CUTLASS, TensorRT, CUDA Math Libraries), CUDA(툴킷과 드라이버), OS 플랫폼">
+      <svg class="ov" viewBox="0 0 1211 585" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <filter id="s19-gray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".82"/><feFuncG type="linear" slope=".82"/><feFuncB type="linear" slope=".82"/></feComponentTransfer></filter>
+          <clipPath id="s19-shut-clip"><rect x="509" y="297" width="82" height="60"/><rect x="682" y="297" width="97" height="60"/><rect x="779" y="297" width="180" height="60"/></clipPath>
+        </defs>
+        <path class="scrim sc1" fill-rule="evenodd" d="M0 0 H1211 V585 H0 Z M184 381 H1185 V516 H184 Z "/>
+        <path class="scrim sc2" fill-rule="evenodd" d="M0 0 H1211 V585 H0 Z M184 245 H1185 V516 H184 Z "/>
+        <path class="scrim sc3" data-at="3" fill-rule="evenodd" d="M0 0 H1211 V585 H0 Z M188 133 H334 V166 H188 Z M290 175 H442 V202 H290 Z M201 297 H475 V357 H201 Z M509 297 H959 V357 H509 Z "/>
+        <g class="shut" data-at="3" clip-path="url(#s19-shut-clip)"><image href="assets/img/cuda/nv-cuda-stack.jpg" width="1211" height="585" filter="url(#s19-gray)"/></g>
+        <rect class="ol-eco" x="180" y="242" width="1009" height="278" rx="10"/>
+        <rect class="ol-cuda" data-at="1" x="184" y="381" width="1001" height="135" rx="8"/>
+        <g class="opn" data-at="3"><rect x="188" y="133" width="146" height="33" rx="5"/><rect x="290" y="175" width="152" height="27" rx="5"/><rect x="201" y="297" width="274" height="60" rx="5"/><rect x="591" y="297" width="91" height="60" rx="5"/></g>
+      </svg>
+    </div>
+    <div class="legend" data-at="3"><span><i class="sw open"></i>공개 · 오픈소스</span><span><i class="sw shut"></i>비공개</span></div>
+    <div class="eco"><b>← CUDA 생태계</b><span>라이브러리까지</span></div>
+    <div class="nccl" data-at="3"><b>+ NCCL</b><span>GPU끼리 통신</span><span class="o">오픈소스</span><span class="g">(그림에는 없음)</span></div>
+    <div class="real" data-at="1">← “진짜 CUDA”</div>
+  </div>
+  <aside class="notes">
+    먼저, CUDA가 정확히 뭘까요?
+
+    [다음] 엄밀히 말하면 CUDA는 GPU를 돌리는 프로그램과, 그걸 쓸 수 있게 만든 API예요. CUDA 런타임 API라고 부릅니다.
+
+    [다음] 사람들이 "CUDA 생태계"라고 부르는 건 그 위에 쌓인 라이브러리들까지 포함한 거고요.
+
+    [다음] 그런데 이 생태계, 생각보다 많이 열려 있어요. 행렬 연산을 빠르게 하는 CUTLASS, GPU끼리 통신하는 NCCL 같은 건 깃허브에 코드가 다 공개돼 있습니다. 물론 cuBLAS, cuDNN처럼 닫혀 있는 것도 있고요.
+
+    그러니까 "뭘 해야 하는지"는 꽤 많이 보이는 상태라는 거죠.
+  </aside>
+</section>
+
+<!-- 20 CUDA로 직접 프로그래밍 해본 적 있으신 분? (다음 키: 1 100명 중 1~2명 손 듦, 2 대부분은 → PyTorch, 3 백엔드만 갈아 끼우면 다른 칩) -->
+<section class="slide content s20" data-steps="3">
+  <h2>CUDA로 직접 프로그래밍 해본 적 있으신 분? <svg class="hand" viewBox="0 0 48 56" aria-hidden="true"><circle cx="24" cy="15" r="11"/><path d="M4 56 V46 C4 35 13 30 24 30 C35 30 44 35 44 46 V56 Z"/><path d="M39 40 L42 3"/></svg></h2>
+  <div class="accent"></div>
+  <div class="body">
+    <svg class="crowd" viewBox="0 0 660 660" aria-label="AI 엔지니어 100명 중 1~2명만 손을 듦">
+      <defs><symbol id="s20-person" viewBox="0 0 48 56"><circle cx="24" cy="15" r="11"/><path d="M4 56 V46 C4 35 13 30 24 30 C35 30 44 35 44 46 V56 Z"/></symbol></defs>
+      <use class="p" href="#s20-person" x="10" y="6" width="46" height="54" style="--k:0"/><use class="p" href="#s20-person" x="76" y="6" width="46" height="54" style="--k:10"/><use class="p" href="#s20-person" x="142" y="6" width="46" height="54" style="--k:20"/><use class="p" href="#s20-person" x="208" y="6" width="46" height="54" style="--k:30"/><use class="p" href="#s20-person" x="274" y="6" width="46" height="54" style="--k:40"/><use class="p" href="#s20-person" x="340" y="6" width="46" height="54" style="--k:50"/><use class="p" href="#s20-person" x="406" y="6" width="46" height="54" style="--k:60"/><use class="p" href="#s20-person" x="472" y="6" width="46" height="54" style="--k:70"/><use class="p" href="#s20-person" x="538" y="6" width="46" height="54" style="--k:80"/><use class="p" href="#s20-person" x="604" y="6" width="46" height="54" style="--k:90"/>
+      <use class="p" href="#s20-person" x="10" y="72" width="46" height="54" style="--k:1"/><use class="p" href="#s20-person" x="76" y="72" width="46" height="54" style="--k:11"/><use class="p" href="#s20-person" x="142" y="72" width="46" height="54" style="--k:21"/><use class="p" href="#s20-person" x="208" y="72" width="46" height="54" style="--k:31"/><use class="p" href="#s20-person" x="274" y="72" width="46" height="54" style="--k:41"/><use class="p" href="#s20-person" x="340" y="72" width="46" height="54" style="--k:51"/><use class="p" href="#s20-person" x="406" y="72" width="46" height="54" style="--k:61"/><use class="p" href="#s20-person" x="472" y="72" width="46" height="54" style="--k:71"/><use class="p" href="#s20-person" x="538" y="72" width="46" height="54" style="--k:81"/><use class="p" href="#s20-person" x="604" y="72" width="46" height="54" style="--k:91"/>
+      <use class="p" href="#s20-person" x="10" y="138" width="46" height="54" style="--k:2"/><use class="p" href="#s20-person" x="76" y="138" width="46" height="54" style="--k:12"/><use class="p" href="#s20-person" x="142" y="138" width="46" height="54" style="--k:22"/><use class="p" href="#s20-person" x="208" y="138" width="46" height="54" style="--k:32"/><use class="p" href="#s20-person" x="274" y="138" width="46" height="54" style="--k:42"/><use class="p" href="#s20-person" x="340" y="138" width="46" height="54" style="--k:52"/><use class="p" href="#s20-person" x="406" y="138" width="46" height="54" style="--k:62"/><svg class="raiser" x="472" y="138" width="46" height="54" viewBox="0 0 48 56" overflow="visible"><circle cx="24" cy="15" r="11"/><path d="M4 56 V46 C4 35 13 30 24 30 C35 30 44 35 44 46 V56 Z"/><path class="arm" d="M39 40 L42 3"/></svg><use class="p" href="#s20-person" x="538" y="138" width="46" height="54" style="--k:82"/><use class="p" href="#s20-person" x="604" y="138" width="46" height="54" style="--k:92"/>
+      <use class="p" href="#s20-person" x="10" y="204" width="46" height="54" style="--k:3"/><use class="p" href="#s20-person" x="76" y="204" width="46" height="54" style="--k:13"/><use class="p" href="#s20-person" x="142" y="204" width="46" height="54" style="--k:23"/><use class="p" href="#s20-person" x="208" y="204" width="46" height="54" style="--k:33"/><use class="p" href="#s20-person" x="274" y="204" width="46" height="54" style="--k:43"/><use class="p" href="#s20-person" x="340" y="204" width="46" height="54" style="--k:53"/><use class="p" href="#s20-person" x="406" y="204" width="46" height="54" style="--k:63"/><use class="p" href="#s20-person" x="472" y="204" width="46" height="54" style="--k:73"/><use class="p" href="#s20-person" x="538" y="204" width="46" height="54" style="--k:83"/><use class="p" href="#s20-person" x="604" y="204" width="46" height="54" style="--k:93"/>
+      <use class="p" href="#s20-person" x="10" y="270" width="46" height="54" style="--k:4"/><use class="p" href="#s20-person" x="76" y="270" width="46" height="54" style="--k:14"/><use class="p" href="#s20-person" x="142" y="270" width="46" height="54" style="--k:24"/><use class="p" href="#s20-person" x="208" y="270" width="46" height="54" style="--k:34"/><use class="p" href="#s20-person" x="274" y="270" width="46" height="54" style="--k:44"/><use class="p" href="#s20-person" x="340" y="270" width="46" height="54" style="--k:54"/><use class="p" href="#s20-person" x="406" y="270" width="46" height="54" style="--k:64"/><use class="p" href="#s20-person" x="472" y="270" width="46" height="54" style="--k:74"/><use class="p" href="#s20-person" x="538" y="270" width="46" height="54" style="--k:84"/><use class="p" href="#s20-person" x="604" y="270" width="46" height="54" style="--k:94"/>
+      <use class="p" href="#s20-person" x="10" y="336" width="46" height="54" style="--k:5"/><use class="p" href="#s20-person" x="76" y="336" width="46" height="54" style="--k:15"/><use class="p" href="#s20-person" x="142" y="336" width="46" height="54" style="--k:25"/><use class="p" href="#s20-person" x="208" y="336" width="46" height="54" style="--k:35"/><use class="p" href="#s20-person" x="274" y="336" width="46" height="54" style="--k:45"/><use class="p" href="#s20-person" x="340" y="336" width="46" height="54" style="--k:55"/><use class="p" href="#s20-person" x="406" y="336" width="46" height="54" style="--k:65"/><use class="p" href="#s20-person" x="472" y="336" width="46" height="54" style="--k:75"/><use class="p" href="#s20-person" x="538" y="336" width="46" height="54" style="--k:85"/><use class="p" href="#s20-person" x="604" y="336" width="46" height="54" style="--k:95"/>
+      <use class="p" href="#s20-person" x="10" y="402" width="46" height="54" style="--k:6"/><use class="p" href="#s20-person" x="76" y="402" width="46" height="54" style="--k:16"/><svg class="raiser" x="142" y="402" width="46" height="54" viewBox="0 0 48 56" overflow="visible"><circle cx="24" cy="15" r="11"/><path d="M4 56 V46 C4 35 13 30 24 30 C35 30 44 35 44 46 V56 Z"/><path class="arm" d="M39 40 L42 3"/></svg><use class="p" href="#s20-person" x="208" y="402" width="46" height="54" style="--k:36"/><use class="p" href="#s20-person" x="274" y="402" width="46" height="54" style="--k:46"/><use class="p" href="#s20-person" x="340" y="402" width="46" height="54" style="--k:56"/><use class="p" href="#s20-person" x="406" y="402" width="46" height="54" style="--k:66"/><use class="p" href="#s20-person" x="472" y="402" width="46" height="54" style="--k:76"/><use class="p" href="#s20-person" x="538" y="402" width="46" height="54" style="--k:86"/><use class="p" href="#s20-person" x="604" y="402" width="46" height="54" style="--k:96"/>
+      <use class="p" href="#s20-person" x="10" y="468" width="46" height="54" style="--k:7"/><use class="p" href="#s20-person" x="76" y="468" width="46" height="54" style="--k:17"/><use class="p" href="#s20-person" x="142" y="468" width="46" height="54" style="--k:27"/><use class="p" href="#s20-person" x="208" y="468" width="46" height="54" style="--k:37"/><use class="p" href="#s20-person" x="274" y="468" width="46" height="54" style="--k:47"/><use class="p" href="#s20-person" x="340" y="468" width="46" height="54" style="--k:57"/><use class="p" href="#s20-person" x="406" y="468" width="46" height="54" style="--k:67"/><use class="p" href="#s20-person" x="472" y="468" width="46" height="54" style="--k:77"/><use class="p" href="#s20-person" x="538" y="468" width="46" height="54" style="--k:87"/><use class="p" href="#s20-person" x="604" y="468" width="46" height="54" style="--k:97"/>
+      <use class="p" href="#s20-person" x="10" y="534" width="46" height="54" style="--k:8"/><use class="p" href="#s20-person" x="76" y="534" width="46" height="54" style="--k:18"/><use class="p" href="#s20-person" x="142" y="534" width="46" height="54" style="--k:28"/><use class="p" href="#s20-person" x="208" y="534" width="46" height="54" style="--k:38"/><use class="p" href="#s20-person" x="274" y="534" width="46" height="54" style="--k:48"/><use class="p" href="#s20-person" x="340" y="534" width="46" height="54" style="--k:58"/><use class="p" href="#s20-person" x="406" y="534" width="46" height="54" style="--k:68"/><use class="p" href="#s20-person" x="472" y="534" width="46" height="54" style="--k:78"/><use class="p" href="#s20-person" x="538" y="534" width="46" height="54" style="--k:88"/><use class="p" href="#s20-person" x="604" y="534" width="46" height="54" style="--k:98"/>
+      <use class="p" href="#s20-person" x="10" y="600" width="46" height="54" style="--k:9"/><use class="p" href="#s20-person" x="76" y="600" width="46" height="54" style="--k:19"/><use class="p" href="#s20-person" x="142" y="600" width="46" height="54" style="--k:29"/><use class="p" href="#s20-person" x="208" y="600" width="46" height="54" style="--k:39"/><use class="p" href="#s20-person" x="274" y="600" width="46" height="54" style="--k:49"/><use class="p" href="#s20-person" x="340" y="600" width="46" height="54" style="--k:59"/><use class="p" href="#s20-person" x="406" y="600" width="46" height="54" style="--k:69"/><use class="p" href="#s20-person" x="472" y="600" width="46" height="54" style="--k:79"/><use class="p" href="#s20-person" x="538" y="600" width="46" height="54" style="--k:89"/><use class="p" href="#s20-person" x="604" y="600" width="46" height="54" style="--k:99"/>
+    </svg>
+    <div class="few" data-at="1"><span class="k">손 든 사람</span><p><span class="big">1~2</span><span class="unit">명</span><span class="of">/ 100명</span></p></div>
+    <div class="most" data-at="2">
+      <p class="k">대부분은 →</p>
+      <div class="pt">PyTorch</div>
+      <div class="be"><span class="lb">그 밑에서</span><span class="bk cuda">CUDA</span><svg class="swap" data-at="3" viewBox="0 0 64 48" aria-label="갈아 끼우기"><path d="M6 16 H54 M42 4 L56 16 L42 28 M58 34 H10 M22 22 L8 34 L22 46"/></svg><span class="bk other" data-at="3">다른 칩</span></div>
+    </div>
+    <p class="note" data-at="3">백엔드만 갈아 끼우면 → <b>다른 칩에서도</b></p>
+  </div>
+  <aside class="notes">
+    그리고 하나 여쭤볼게요.
+
+    AI 엔지니어 100명을 모아 놓고 "CUDA로 직접 프로그래밍 해 보신 분?" 하고 물어보면 몇 명이나 손을 들까요?
+
+    [다음] 제 체감상으로는 한국이든 실리콘밸리든 정말 몇 명 안 됩니다.
+
+    [다음] 대부분은 PyTorch 같은 프레임워크를 써요. PyTorch로 코드를 짜면, 그 밑에서 CUDA가 알아서 돌아가는 거죠.
+
+    [다음] 그런데 PyTorch는 엔비디아 전용이 아니에요. 밑에 있는 백엔드만 갈아 끼우면 다른 칩에서도 돌릴 수 있습니다.
+  </aside>
+</section>
+
+<!-- 21 다른 칩이 CUDA를 따라잡기 어려웠던 이유 3가지 (인터페이스 그림 · 다음 키: 1 이빨 맞추기, 2 속도계, 3 다른 구조 → 꼬인 어댑터, 4 시니어 전문가 수십~수백 명) -->
+<section class="slide content s21" data-steps="4">
+  <h2>다른 칩이 CUDA를 따라잡기 어려웠던 이유 3가지</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <svg class="iface" viewBox="0 0 1728 600" aria-label="PyTorch 아래쪽의 연산 인터페이스에 NVIDIA의 CUDA 백엔드는 딱 맞게 꽂히고, 새 칩은 새 백엔드를 만들어 이빨을 맞추고, 엔비디아보다 빨라야 하고, 구조가 다르면 꼬인 연결이 필요함. 그걸 시니어 전문가 수십 명이 붙어 만듦">
+      <defs><symbol id="s21-senior" viewBox="0 0 48 56"><circle cx="24" cy="15" r="11"/><path d="M4 56 V46 C4 35 13 30 24 30 C35 30 44 35 44 46 V56 Z"/><g fill="none" stroke="#0B0B0B" stroke-width="2.4"><circle cx="19" cy="15" r="4.6"/><circle cx="29" cy="15" r="4.6"/><path d="M23.6 15 H24.4"/></g></symbol></defs>
+      <!-- 새 칩 쪽: 빈 자리 (0단계) -->
+      <g class="ph"><rect x="520" y="120" width="420" height="340" rx="12"/><text x="730" y="304">새 백엔드 = ?</text></g>
+      <!-- 단계1: 새 백엔드(어댑터) 윗부분 — 이빨을 맞춰 꽂힘 -->
+      <g class="ad" data-at="1"><rect class="ad-top" x="520" y="108" width="420" height="184" rx="12"/><g class="slots"><rect x="564" y="106" width="20" height="29" rx="3"/><rect x="588" y="106" width="20" height="19" rx="3"/><rect x="612" y="106" width="20" height="35" rx="3"/><rect x="636" y="106" width="20" height="19" rx="3"/><rect x="660" y="106" width="20" height="29" rx="3"/><rect x="684" y="106" width="20" height="35" rx="3"/><rect x="708" y="106" width="20" height="19" rx="3"/><rect x="732" y="106" width="20" height="29" rx="3"/><rect x="756" y="106" width="20" height="19" rx="3"/><rect x="780" y="106" width="20" height="35" rx="3"/><rect x="804" y="106" width="20" height="29" rx="3"/><rect x="828" y="106" width="20" height="19" rx="3"/><rect x="852" y="106" width="20" height="35" rx="3"/><rect x="876" y="106" width="20" height="29" rx="3"/></g><text class="ad-t" x="544" y="194">새 백엔드</text></g>
+      <!-- PyTorch + 인터페이스 이빨 -->
+      <rect class="pt" x="0" y="0" width="940" height="108" rx="14"/>
+      <text class="pt-t" x="32" y="70">PyTorch</text>
+      <text class="ops" x="300" y="48">matmul · conv2d · softmax · …</text>
+      <text class="ops2" x="300" y="90">aten:: 연산 수천 개 = 인터페이스</text>
+      <g class="pegs r mark" data-at="1"><rect x="567" y="108" width="14" height="24" rx="2"/><rect x="591" y="108" width="14" height="14" rx="2"/><rect x="615" y="108" width="14" height="30" rx="2"/><rect x="639" y="108" width="14" height="14" rx="2"/><rect x="663" y="108" width="14" height="24" rx="2"/><rect x="687" y="108" width="14" height="30" rx="2"/><rect x="711" y="108" width="14" height="14" rx="2"/><rect x="735" y="108" width="14" height="24" rx="2"/><rect x="759" y="108" width="14" height="14" rx="2"/><rect x="783" y="108" width="14" height="30" rx="2"/><rect x="807" y="108" width="14" height="24" rx="2"/><rect x="831" y="108" width="14" height="14" rx="2"/><rect x="855" y="108" width="14" height="30" rx="2"/><rect x="879" y="108" width="14" height="24" rx="2"/></g>
+      <!-- 왼쪽: CUDA 백엔드 + NVIDIA GPU (원래 딱 맞음) -->
+      <rect class="cuda" x="0" y="108" width="390" height="120" rx="12"/>
+      <g class="pegs ok"><rect x="32" y="108" width="14" height="24" rx="2"/><rect x="56" y="108" width="14" height="14" rx="2"/><rect x="80" y="108" width="14" height="30" rx="2"/><rect x="104" y="108" width="14" height="14" rx="2"/><rect x="128" y="108" width="14" height="24" rx="2"/><rect x="152" y="108" width="14" height="30" rx="2"/><rect x="176" y="108" width="14" height="14" rx="2"/><rect x="200" y="108" width="14" height="24" rx="2"/><rect x="224" y="108" width="14" height="14" rx="2"/><rect x="248" y="108" width="14" height="30" rx="2"/><rect x="272" y="108" width="14" height="24" rx="2"/><rect x="296" y="108" width="14" height="14" rx="2"/><rect x="320" y="108" width="14" height="30" rx="2"/><rect x="344" y="108" width="14" height="24" rx="2"/></g>
+      <text class="blk" x="24" y="208">CUDA 백엔드</text>
+      <rect class="gpu" x="0" y="244" width="390" height="96" rx="12"/>
+      <text class="blk lbl" x="24" y="305">NVIDIA GPU</text>
+      <g class="okmark"><circle cx="420" cy="132" r="20"/><path d="M410 132 L417 139 L431 124"/></g>
+      <!-- 새 칩 (구조가 다름: 위쪽이 동그란 돌기) -->
+      <rect class="chip" x="520" y="480" width="420" height="92" rx="10"/>
+      <g class="bumps mark" data-at="3"><circle cx="548" cy="480" r="10"/><circle cx="586" cy="480" r="10"/><circle cx="624" cy="480" r="10"/><circle cx="662" cy="480" r="10"/><circle cx="700" cy="480" r="10"/><circle cx="738" cy="480" r="10"/><circle cx="776" cy="480" r="10"/><circle cx="814" cy="480" r="10"/><circle cx="852" cy="480" r="10"/><circle cx="890" cy="480" r="10"/></g>
+      <text class="blk" x="544" y="545">새 칩</text>
+      <!-- 단계2: 속도계 — NVIDIA 눈금보다 더 -->
+      <g class="gauge" data-at="2">
+        <path class="arc" d="M804.0 270.0 A56 56 0 0 1 916.0 270.0"/>
+        <path class="arc win" d="M869.7 214.9 A56 56 0 0 1 916.0 270.0"/>
+        <path class="tick" d="M867.6 226.7 L871.8 203.0"/>
+        <text class="gl" x="872" y="196">NVIDIA</text>
+        <path class="needle" d="M860 270 H906"/><circle class="hub" cx="860" cy="270" r="7"/>
+      </g>
+      <!-- 단계3: 구조가 다르면 → 키 크고 꼬인 연결 -->
+      <g class="twist" data-at="3"><rect class="ad-low" x="520" y="292" width="420" height="176" rx="0"/><path pathLength="1" style="--k:0" d="M560 292 C560 400 776 362 776 468"/><path pathLength="1" style="--k:1" d="M604 292 C604 400 624 362 624 468"/><path pathLength="1" style="--k:2" d="M648 292 C648 400 890 362 890 468"/><path pathLength="1" style="--k:3" d="M692 292 C692 400 548 362 548 468"/><path pathLength="1" style="--k:4" d="M736 292 C736 400 738 362 738 468"/><path pathLength="1" style="--k:5" d="M780 292 C780 400 586 362 586 468"/><path pathLength="1" style="--k:6" d="M824 292 C824 400 852 362 852 468"/><path pathLength="1" style="--k:7" d="M868 292 C868 400 662 362 662 468"/></g>
+      <!-- 번호 표시 -->
+      <g class="nb" data-at="1"><circle cx="944" cy="124" r="22"/><text x="944" y="134">1</text></g>
+      <g class="nb" data-at="2"><circle cx="944" cy="236" r="22"/><text x="944" y="246">2</text></g>
+      <g class="nb" data-at="3"><circle cx="944" cy="384" r="22"/><text x="944" y="394">3</text></g>
+      <!-- 단계4: 시니어 전문가들이 어댑터에 붙음 -->
+      <g class="crew" data-at="4"><use href="#s21-senior" x="404" y="300" width="30" height="35" style="--k:0"/><use href="#s21-senior" x="438" y="300" width="30" height="35" style="--k:7"/><use href="#s21-senior" x="472" y="300" width="30" height="35" style="--k:14"/><use href="#s21-senior" x="404" y="336" width="30" height="35" style="--k:21"/><use href="#s21-senior" x="438" y="336" width="30" height="35" style="--k:28"/><use href="#s21-senior" x="472" y="336" width="30" height="35" style="--k:35"/><use href="#s21-senior" x="404" y="372" width="30" height="35" style="--k:42"/><use href="#s21-senior" x="438" y="372" width="30" height="35" style="--k:1"/><use href="#s21-senior" x="472" y="372" width="30" height="35" style="--k:8"/><use href="#s21-senior" x="404" y="408" width="30" height="35" style="--k:15"/><use href="#s21-senior" x="438" y="408" width="30" height="35" style="--k:22"/><use href="#s21-senior" x="472" y="408" width="30" height="35" style="--k:29"/><use href="#s21-senior" x="404" y="444" width="30" height="35" style="--k:36"/><use href="#s21-senior" x="438" y="444" width="30" height="35" style="--k:43"/><use href="#s21-senior" x="472" y="444" width="30" height="35" style="--k:2"/><use href="#s21-senior" x="404" y="480" width="30" height="35" style="--k:9"/><use href="#s21-senior" x="438" y="480" width="30" height="35" style="--k:16"/><use href="#s21-senior" x="472" y="480" width="30" height="35" style="--k:23"/><use href="#s21-senior" x="404" y="516" width="30" height="35" style="--k:30"/><use href="#s21-senior" x="438" y="516" width="30" height="35" style="--k:37"/><use href="#s21-senior" x="472" y="516" width="30" height="35" style="--k:44"/><use href="#s21-senior" x="404" y="552" width="30" height="35" style="--k:3"/><use href="#s21-senior" x="438" y="552" width="30" height="35" style="--k:10"/><use href="#s21-senior" x="472" y="552" width="30" height="35" style="--k:17"/><use href="#s21-senior" x="966" y="300" width="30" height="35" style="--k:24"/><use href="#s21-senior" x="1000" y="300" width="30" height="35" style="--k:31"/><use href="#s21-senior" x="1034" y="300" width="30" height="35" style="--k:38"/><use href="#s21-senior" x="966" y="336" width="30" height="35" style="--k:45"/><use href="#s21-senior" x="1000" y="336" width="30" height="35" style="--k:4"/><use href="#s21-senior" x="1034" y="336" width="30" height="35" style="--k:11"/><use href="#s21-senior" x="966" y="372" width="30" height="35" style="--k:18"/><use href="#s21-senior" x="1000" y="372" width="30" height="35" style="--k:25"/><use href="#s21-senior" x="1034" y="372" width="30" height="35" style="--k:32"/><use href="#s21-senior" x="966" y="408" width="30" height="35" style="--k:39"/><use href="#s21-senior" x="1000" y="408" width="30" height="35" style="--k:46"/><use href="#s21-senior" x="1034" y="408" width="30" height="35" style="--k:5"/><use href="#s21-senior" x="966" y="444" width="30" height="35" style="--k:12"/><use href="#s21-senior" x="1000" y="444" width="30" height="35" style="--k:19"/><use href="#s21-senior" x="1034" y="444" width="30" height="35" style="--k:26"/><use href="#s21-senior" x="966" y="480" width="30" height="35" style="--k:33"/><use href="#s21-senior" x="1000" y="480" width="30" height="35" style="--k:40"/><use href="#s21-senior" x="1034" y="480" width="30" height="35" style="--k:47"/><use href="#s21-senior" x="966" y="516" width="30" height="35" style="--k:6"/><use href="#s21-senior" x="1000" y="516" width="30" height="35" style="--k:13"/><use href="#s21-senior" x="1034" y="516" width="30" height="35" style="--k:20"/><use href="#s21-senior" x="966" y="552" width="30" height="35" style="--k:27"/><use href="#s21-senior" x="1000" y="552" width="30" height="35" style="--k:34"/><use href="#s21-senior" x="1034" y="552" width="30" height="35" style="--k:41"/></g>
+    </svg>
+    <ol class="why">
+      <li class="c1" data-at="1"><b>1</b><p>상위 프레임워크가 뭘 요구하는지<br><em>정확히 맞춰야</em> 함</p></li>
+      <li class="c2" data-at="2"><b>2</b><p>엔비디아보다 <em>성능이 좋아야</em> 함</p></li>
+      <li class="c3" data-at="3"><b>3</b><p>아키텍처가 다르면 <em>난이도 ↑↑</em></p></li>
+    </ol>
+    <p class="need" data-at="4">→ 시니어 전문가 <em>수십~수백 명</em> 필요</p>
+  </div>
+  <aside class="notes">
+    그럼 왜 지금까지 다른 칩들은 이걸 못 따라왔을까요?
+
+    PyTorch 백엔드를 새로 만든다는 건, [다음] PyTorch가 요구하는 수천 개의 연산을 내 칩에서 정확하게 돌아가게 만들고, [다음] 그걸 엔비디아보다 빠르게 만들어야 한다는 뜻이에요.
+
+    [다음] 내 칩 구조가 GPU랑 다르면 난이도는 더 올라가고요.
+
+    [다음] 이걸 하려면 하드웨어도 알고 소프트웨어도 아는 시니어 전문가가 정말 많이 필요했어요. 그런 사람은 귀하고, 비싸고, 시간도 오래 걸리죠.
+
+    그러니까 진짜 해자는 CUDA 코드 자체가 아니라, "포팅이 너무 어렵다"는 사실이었던 겁니다.
+  </aside>
+</section>
+
+<!-- 22 포팅: 2015 vs 2026 (다음 키: 1 2026 = 전문가 + AI 코딩 에이전트, 2 단서: 새 커널은 CUDA 먼저, 3 결론: CUDA는 해자'였다') -->
+<section class="slide content s22" data-steps="3">
+  <h2>포팅: 2015 vs 2026</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s22-person" viewBox="0 0 48 56"><circle cx="24" cy="15" r="11"/><path d="M4 56 V46 C4 35 13 30 24 30 C35 30 44 35 44 46 V56 Z"/></symbol></svg>
+    <div class="era then">
+      <div class="yr">2015</div>
+      <svg class="pic" viewBox="0 0 330 124" aria-label="시니어 전문가 여러 명과 모래시계"><use href="#s22-person" x="0" y="0" width="48" height="56"/><use href="#s22-person" x="58" y="0" width="48" height="56"/><use href="#s22-person" x="116" y="0" width="48" height="56"/><use href="#s22-person" x="174" y="0" width="48" height="56"/><use href="#s22-person" x="0" y="62" width="48" height="56"/><use href="#s22-person" x="58" y="62" width="48" height="56"/><use href="#s22-person" x="116" y="62" width="48" height="56"/><use href="#s22-person" x="174" y="62" width="48" height="56"/><g class="glass" transform="translate(262 4)"><path d="M0 2 H52 M0 114 H52 M6 2 C6 40 46 40 46 58 C46 76 6 76 6 114 M46 2 C46 40 6 40 6 58 C6 76 46 76 46 114"/><path class="sand" d="M14 22 H38 L26 46 Z M26 84 L40 106 H12 Z"/></g></svg>
+      <p class="eq"><span class="lhs">포팅 =</span><b>시니어 전문가 × 수년</b></p>
+    </div>
+    <div class="go" data-at="1" aria-hidden="true">→</div>
+    <div class="era now" data-at="1">
+      <div class="yr">2026</div>
+      <svg class="pic" viewBox="0 0 330 124" aria-label="전문가 한 명과 AI 코딩 에이전트">
+        <use href="#s22-person" x="0" y="34" width="72" height="84"/><path class="plus" d="M104 76 H136 M120 60 V92"/><g class="bot" transform="translate(150 0)"><path class="ant" d="M44 18 V4"/><circle class="ant-dot" cx="44" cy="4" r="5"/><rect class="head" x="4" y="18" width="80" height="62" rx="16"/><circle class="eye" cx="30" cy="46" r="7"/><circle class="eye" cx="58" cy="46" r="7"/><path class="mouth" d="M30 64 H58"/><rect class="torso" x="16" y="86" width="56" height="26" rx="8"/></g>
+      </svg>
+      <p class="eq"><span class="lhs">포팅 =</span><b>전문가 + <em>AI 코딩 에이전트</em></b></p>
+    </div>
+    <p class="but" data-at="2"><b>단,</b> 새 커널(FlashAttention 등)은 여전히 CUDA에서 먼저 나옴</p>
+    <div class="verdict" data-at="3"><p class="big">CUDA는 해자<em>‘였다’</em></p><p class="sub">지금은 그 해자가 빠르게 얕아지고 있다</p></div>
+  </div>
+  <aside class="notes">
+    그런데 이게 지금 바뀌고 있어요.
+
+    [다음] AI 코딩 에이전트가 정말 좋아지면서, 커널을 다른 칩으로 옮기는 작업을 AI가 상당 부분 도와줄 수 있게 됐거든요. 예전에 몇 달 걸리던 일이 훨씬 빨라졌습니다.
+
+    [다음] 물론 공정하게 말씀드리면, 아직 남아 있는 장벽도 있어요. 새로운 핵심 기술, 예를 들어 FlashAttention 같은 건 여전히 엔비디아 GPU 기준으로 먼저 나오거든요. 다른 칩들은 늘 한 발짝 뒤에서 쫓아가야 하죠.
+
+    그래도 제 결론은 이겁니다.
+
+    [다음] CUDA는 해자'였다'. 지금은 그 해자가 빠르게 얕아지고 있다.
+  </aside>
+</section>
+
+<!-- 23 그럼 엔비디아의 진짜 해자는? (큰 물음표, 들어올 때 자동 애니메이션) -->
+<section class="slide statement s23">
+  <div class="center-zone">
+    <div class="q" aria-hidden="true">?</div>
+    <h2>그럼 엔비디아의 <em>진짜 해자</em>는?</h2>
+  </div>
+  <aside class="notes">
+    그럼 엔비디아는 이제 별거 아닌 걸까요? 전혀 아닙니다.
+
+    엔비디아의 진짜 해자는 다른 곳에 있어요. 그리고 그건 대부분의 사람들이 잘 안 보는 곳에 있습니다.
+
+    바로 AI 데이터센터예요.
   </aside>
 </section>
 
@@ -1373,6 +1566,6 @@ int main() {
 </section>
 
 </div>
-<script src="assets/js/deck.js?v=20261130182319"></script>
+<script src="assets/js/deck.js?v=20261130182412"></script>
 </body>
 </html>
