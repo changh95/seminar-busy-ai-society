@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Crect x='14' y='14' width='16' height='16' fill='%23C6FF00'/%3E%3Crect x='14' y='40' width='36' height='6' fill='%23C6FF00'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/GasoekOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansKR-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/deck.css?v=202611301511">
+<link rel="stylesheet" href="assets/css/deck.css?v=20261130151235">
 </head>
 <body>
 <!--
@@ -326,6 +326,38 @@
   </aside>
 </section>
 
+<!-- 12 GPU는 원래 게임용 (manim 영상: animations/rendering.py) -->
+<section class="slide content">
+  <h2>GPU는 원래 게임용</h2>
+  <div class="accent"></div>
+  <div class="body gpu-game">
+    <div class="side">
+      <img class="photo-gpu" src="assets/img/gpu/rtx4090-gaming-pc.jpg" alt="게이밍 PC 안에 꽂힌 그래픽카드 (RTX 4090)">
+      <div class="fact"><div class="label">RENDERING</div><p>렌더링: 3D 세상 → 2D 화면 <span class="soft">(촘촘한 삼각형)</span></p></div>
+      <div class="fact"><div class="big">4K 240 FPS</div><p class="soft">8백만개의 픽셀 이미지를 초당 240번 새롭게 그리기</p></div>
+    </div>
+    <div class="vid" style="width: 960px; height: 620px;">
+      <video data-autoplay muted playsinline preload="auto" src="assets/video/rendering.mp4" aria-label="3D 물체를 2D 화면에 투영하고, 래스터화와 Z-buffer로 픽셀을 칠하고, 삼각형을 촘촘하게 나누는 렌더링 애니메이션"></video>
+      <img class="poster" src="assets/video/rendering.jpg" alt="">
+    </div>
+  </div>
+  <aside class="notes">
+    그럼 이제 GPU가 뭔지 한번 볼까요?
+
+    GPU는 원래 게임을 할 때 더 현실적인 그래픽을 만들어 내고, 그걸 빠르게 모니터에 띄우기 위해 만든 장치입니다.
+
+    그래서 GPU 안에서는 '렌더링'이라는 작업이 필요해요.
+
+    게임 안에는 3D 세상이 만들어져 있는데, 이걸 2D 화면에 그리려면 내 시점에서 무엇이 가깝고 무엇이 먼지, 어떤 물체가 앞에 있고 뒤에 있는지를 다 알아야 합니다. 그래서 래스터화, Z-buffer 렌더링 같은 여러 작업이 들어가요.
+
+    게임 엔진을 만드는 분들이 3D 공간을 어떻게 표현해야 연산이 빠를지 고민을 많이 했는데, 삼각형이 제일 다루기 쉽다고 해서 세상을 삼각형으로 만듭니다. 그래픽이 좋아지려면 이 삼각형이 정말 촘촘해야 하고요.
+
+    이 촘촘한 삼각형들을 연산해서 모니터에 띄우려면, 예를 들어 4K 모니터면 3840 * 2160, 대략 800만 픽셀이에요.
+
+    게임 최저 사양을 30fps라고 하면, 800만 개 픽셀을 1초에 30번 새로 그려야 합니다. 마우스를 움직이면 그 입력을 받아서 연산을 다 끝내고 화면을 그려 내는 것까지 그 안에 끝내야 하니까, 반응 속도와 연산 속도가 정말 빨라야 하죠.
+  </aside>
+</section>
+
 <!-- 14 CPU 코어 vs CUDA 코어 (다음 키: 1 어려운 문제, 2 쉬운 문제가 쏟아짐) -->
 <section class="slide content cores" data-steps="2">
   <h2>CPU 코어 vs CUDA 코어</h2>
@@ -550,6 +582,6 @@ c = a @ b
 </section>
 
 </div>
-<script src="assets/js/deck.js?v=202611301511"></script>
+<script src="assets/js/deck.js?v=20261130151235"></script>
 </body>
 </html>

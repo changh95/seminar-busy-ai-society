@@ -294,6 +294,16 @@ body.overview .arcs path { stroke-dashoffset: 0; transition: none; }
 .turn.a .bubble { min-width: 560px; min-height: 92px; border: 3px dashed var(--lime); color: var(--white); border-bottom-left-radius: 6px; }
 .turn.a .bubble:has(.typing.shown) { border-style: solid; }
 
+/* 12장: GPU 사진 + 사실 두 줄 (왼쪽) / 렌더링 영상 (오른쪽) */
+.gpu-game .side { position: absolute; left: 0; top: 0; width: 700px; }
+.gpu-game .photo-gpu { display: block; width: 700px; height: 408px; object-fit: cover; border-radius: 8px; }
+.gpu-game .fact { margin-top: 30px; }
+.gpu-game .fact .label { font-size: 28px; }
+.gpu-game .fact p { margin-top: 10px; font-weight: 600; font-size: 32px; line-height: 1.4; }
+.gpu-game .fact .soft { color: var(--soft); font-weight: 500; }
+.gpu-game .fact .big { font-family: var(--f-label); font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -0.01em; color: var(--lime); }
+.gpu-game .vid { position: absolute; left: 768px; top: 40px; }
+
 /* 14장: CPU 코어(박사) vs CUDA 코어(초등학생들) — 1 어려운 문제, 2 쉬운 문제가 쏟아짐 */
 .cores-body .problem { position: absolute; left: 0; top: 0; width: 100%; height: 76px; }
 .cores-body .hard, .cores-body .easy { position: absolute; left: 0; top: 0; width: 100%; height: 76px; display: flex; align-items: center; gap: 28px; }
