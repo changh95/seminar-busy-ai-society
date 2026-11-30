@@ -90,7 +90,7 @@
   hud.id = "hud";
   body.appendChild(hud);
 
-  var cur = 0;
+  var cur = 0, step = 0;
   var hudTimer = 0;
 
   function isOverview() { return body.classList.contains("overview"); }
@@ -118,16 +118,53 @@
     hudTimer = setTimeout(function () { hud.style.opacity = 0; }, 1500);
   }
 
-  function go(n) {
+  /* ---------- 단계 (한 장 안에서 차례로 나타나기) ----------
+     <section data-steps="2"> 안에서 data-at="1" 인 요소는 다음 키 한 번, data-at="2" 는 두 번 누르면 나타남.
+     나타난 요소에는 .shown 이 붙고, 장에는 data-step="n" 이 붙음. 전체 보기와 인쇄에서는 마지막 단계로 보임 */
+  function maxStep(s) { return parseInt(s.getAttribute("data-steps"), 10) || 0; }
+  function applyStep(s, n) {
+    s.setAttribute("data-step", n);
+    [].forEach.call(s.querySelectorAll("[data-at]"), function (e) {
+      e.classList.toggle("shown", parseInt(e.getAttribute("data-at"), 10) <= n);
+    });
+  }
+
+  /* ---------- 영상: <video data-autoplay muted playsinline> 는 장에 들어올 때 처음부터 재생 ---------- */
+  function syncMedia(entered, atEnd) {
+    slides.forEach(function (s, i) {
+      [].forEach.call(s.querySelectorAll("video"), function (v) {
+        if (i !== cur) { v.pause(); return; }
+        if (!entered || !v.hasAttribute("data-autoplay")) return;
+        if (atEnd && v.duration) { v.pause(); v.currentTime = v.duration; return; }
+        try { v.currentTime = 0; } catch (err) {}
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      });
+    });
+  }
+
+  function go(n, atEnd) {
+    var prev = cur;
     cur = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach(function (s, i) {
       var on = i === cur;
       s.classList.toggle("on", on);
       if (on) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
     });
+    step = atEnd ? maxStep(slides[cur]) : 0;
+    applyStep(slides[cur], step);
+    syncMedia(true, atEnd);
     showHud();
     var h = "#" + (cur + 1);
     if (location.hash !== h) history.replaceState(null, "", h);
+  }
+
+  function next() {
+    if (step < maxStep(slides[cur])) { step++; applyStep(slides[cur], step); return; }
+    if (cur < slides.length - 1) go(cur + 1);
+  }
+  function prev() {
+    if (step > 0) { step--; applyStep(slides[cur], step); return; }
+    if (cur > 0) go(cur - 1, true);
   }
 
   function setOverview(on) {
@@ -164,8 +201,9 @@
     if (k === "g" || k === "G") { body.classList.toggle("guides"); return; }
     if (isOverview()) return;
 
-    if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey)) { go(cur + 1); e.preventDefault(); }
-    else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey)) { go(cur - 1); e.preventDefault(); }
+    if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey)) { next(); e.preventDefault(); }
+    else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey)) { prev(); e.preventDefault(); }
+    else if (k === "r" || k === "R") { go(cur); }
     else if (k === "Home") { go(0); e.preventDefault(); }
     else if (k === "End") { go(slides.length - 1); e.preventDefault(); }
   });
@@ -182,7 +220,7 @@
     touch = null;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
       lastSwipe = Date.now();
-      go(dx < 0 ? cur + 1 : cur - 1);
+      if (dx < 0) next(); else prev();
     }
   }, { passive: true });
 
@@ -194,11 +232,55 @@
       if (s) { go(slides.indexOf(s)); setOverview(false); }
       return;
     }
-    if (e.target.closest("a, button, pre, input, textarea, select, video, audio, [data-no-nav]")) return;
+    if (e.target.closest("a, button, pre, input, textarea, select, audio, [data-no-nav]")) return;
     var sel = window.getSelection && String(window.getSelection());
     if (sel) return;
-    go(e.clientX > window.innerWidth / 2 ? cur + 1 : cur - 1);
+    if (e.clientX > window.innerWidth / 2) next(); else prev();
   });
+
+  /* ---------- 글자가 하나씩 써지는 효과: <span class="typing" data-at="1">…</span> ---------- */
+  [].forEach.call(deck.querySelectorAll(".typing"), function (t) {
+    var chars = Array.from(t.textContent);
+    t.setAttribute("aria-label", t.textContent);
+    t.textContent = "";
+    chars.forEach(function (c, i) {
+      var sp = document.createElement("span");
+      sp.textContent = c;
+      sp.style.setProperty("--i", i);
+      sp.setAttribute("aria-hidden", "true");
+      t.appendChild(sp);
+    });
+  });
+
+  /* ---------- 단어 사이 연결선: <svg class="arcs"><path data-a="3" data-b="6"></svg>
+     같은 장의 [data-tok="3"] 과 [data-tok="6"] 위쪽 가운데를 곡선으로 이음 (글꼴을 다 불러온 뒤 위치 계산) ---------- */
+  function drawArcs(svg) {
+    var host = svg.parentNode, slide = svg.closest(".slide");
+    var hb = host.getBoundingClientRect();
+    var k = hb.width / host.offsetWidth || 1;
+    [].forEach.call(svg.querySelectorAll("path[data-a]"), function (p) {
+      var a = slide.querySelector('[data-tok="' + p.getAttribute("data-a") + '"]');
+      var b = slide.querySelector('[data-tok="' + p.getAttribute("data-b") + '"]');
+      if (!a || !b) return;
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      var ax = (ra.left + ra.width / 2 - hb.left) / k, bx = (rb.left + rb.width / 2 - hb.left) / k;
+      var ay = (ra.top - hb.top) / k - 10, by = (rb.top - hb.top) / k - 10;
+      var h = Math.min(260, 50 + Math.abs(bx - ax) * 0.42);
+      p.setAttribute("d", "M" + ax.toFixed(1) + " " + ay.toFixed(1) + " C" + ax.toFixed(1) + " " + (ay - h).toFixed(1) + " " + bx.toFixed(1) + " " + (by - h).toFixed(1) + " " + bx.toFixed(1) + " " + by.toFixed(1));
+      p.setAttribute("pathLength", "1");
+    });
+  }
+  function drawArcsWhenVisible() {
+    /* 숨은 장은 크기가 0 이라 잠깐 보이게 해서 잼 */
+    [].forEach.call(deck.querySelectorAll("svg.arcs"), function (svg) {
+      var s = svg.closest(".slide");
+      var hidden = !s.classList.contains("on");
+      if (hidden) { s.style.visibility = "hidden"; s.style.display = "block"; }
+      drawArcs(svg);
+      if (hidden) { s.style.visibility = ""; s.style.display = ""; }
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawArcsWhenVisible); else drawArcsWhenVisible();
 
   window.addEventListener("resize", fit);
   window.addEventListener("hashchange", fromHash);

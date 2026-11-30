@@ -19,6 +19,7 @@
 | 전체 보기 (장 목록) | `O` (`Esc` 로 닫기, 장을 누르면 그 장으로 이동) |
 | 안전영역 가이드 | `G` |
 | 특정 장 바로 가기 | 주소 끝에 `#5` |
+| 영상·단계 처음부터 다시 | `R` |
 
 PDF로 저장하려면 Chrome에서 인쇄(`Cmd/Ctrl + P`) → 대상 「PDF로 저장」 → 「배경 그래픽」을 켜면 한 장에 한 쪽씩 1920×1080 크기로 저장됩니다.
 
@@ -78,6 +79,15 @@ cd animations
 - `figure.media` 그림 + `figcaption`
 - 글자 강조: `<em>` 라임 글자(밝은 판에서는 라임 형광펜), `<u>` 라임 밑줄
 
+한 장 안에서 차례로 보여 주기 (발표 중 `→` 를 누를 때마다 한 단계씩):
+
+- `<section class="slide ..." data-steps="2">` 처럼 단계 수를 적고, 나타날 요소에 `data-at="1"`, `data-at="2"` 를 붙입니다. 마지막 단계까지 보여 준 뒤에 다음 장으로 넘어갑니다. 뒤로 가면 단계를 거꾸로 되돌리고, 이전 장으로 돌아가면 그 장의 마지막 단계가 보입니다
+- 나타난 요소에는 `.shown`, 장에는 `data-step="n"` 이 붙으니 CSS로 원하는 효과를 줄 수 있습니다. 숨기지 않고 모양만 바꿀 요소는 `class="mark"`
+- `<span class="typing" data-at="1">…</span>` 글자가 하나씩 써짐
+- `<svg class="arcs"><path data-a="3" data-b="6" data-at="2"></svg>` 같은 장의 `[data-tok="3"]` 과 `[data-tok="6"]` 을 곡선으로 이음 (어텐션 연결선)
+- 전체 보기(`O`)와 인쇄에서는 마지막 단계 상태로 보입니다
+- 영상: `<video data-autoplay muted playsinline src="..." poster="...">` 는 그 장에 들어올 때 처음부터 재생됩니다
+
 ## 디자인 규칙 (원본 템플릿과 같음)
 
 - 화면 1920×1080 (16:9). 창 크기에 맞춰 자동으로 줄어듭니다
@@ -96,7 +106,8 @@ cd animations
 - 발표 템플릿 디자인: 공냥이 (GNWORKS)
 - 행사: 바쁘다 바빠 AI 사회 · ICT CoC
 - 글꼴: Gasoek One, IBM Plex Sans KR, Space Grotesk, JetBrains Mono — 모두 SIL Open Font License 1.1 (`assets/fonts/LICENSE-fonts.txt`)
-- 3장 인물 사진 (`assets/img/people/`, Wikimedia Commons 원본을 잘라 씀. 화면에서는 흑백으로 보여 줌)
+- 신경망 장 인물 사진 (`assets/img/people/`, Wikimedia Commons 원본을 잘라 씀. 화면에서는 흑백으로 보여 줌)
   - 제프리 힌튼: [Geoffrey Hinton in 2026](https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg) · Cmichel67 · CC BY-SA 4.0
   - 얀 르쿤: [Laura Chaubard & Yann Le Cun - 2024](https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg) · Jérémy Barande / École polytechnique · CC BY-SA 2.0
   - 요슈아 벤지오: [ICLR 2025 - Yoshua Bengio 02](https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg) · Xuthoria · CC BY-SA 4.0
+- 트랜스포머 장 논문 첫 페이지와 구조 그림 (`assets/img/transformer/`): Vaswani et al., “Attention Is All You Need”, NIPS 2017, [arXiv:1706.03762](https://arxiv.org/abs/1706.03762). 논문에 적힌 대로 출처를 밝히는 조건으로 그림을 학술 목적에 씀

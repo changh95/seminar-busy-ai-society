@@ -22,6 +22,10 @@ RULE = "#2A2A2A"
 CREAM = "#F9F2E2"
 INK = "#0B0B0B"
 
+# 애니메이션 강조색 (manim의 같은 이름 상수를 덮어쓰므로 `from manim import *` 뒤에 불러올 것)
+PURPLE = "#B388FF"            # 행렬 곱셈
+GREEN = LIME                  # 벡터 연산 (덱의 라임을 초록으로 씀)
+
 # 글꼴 이름 (Text(..., font=TITLE) 처럼 사용)
 TITLE = "Gasoek One"          # 제목
 BODY = "IBM Plex Sans KR"     # 본문 (weight=MEDIUM / SEMIBOLD / BOLD)

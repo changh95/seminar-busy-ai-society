@@ -141,6 +141,95 @@
   </aside>
 </section>
 
+<!-- 8 트랜스포머 등장 -->
+<section class="slide content">
+  <h2>CNN · RNN → 트랜스포머</h2>
+  <div class="accent"></div>
+  <div class="body paper-pair">
+    <figure class="sheet">
+      <div class="label">2017 · ATTENTION IS ALL YOU NEED</div>
+      <img src="assets/img/transformer/paper-p1.jpg" alt="논문 'Attention Is All You Need' 첫 페이지">
+    </figure>
+    <figure class="sheet">
+      <div class="label">TRANSFORMER</div>
+      <img src="assets/img/transformer/architecture.jpg" alt="트랜스포머 모델 구조 그림 (논문 Figure 1)">
+    </figure>
+    <p class="cite">Vaswani et al., “Attention Is All You Need”, NIPS 2017 · arXiv:1706.03762 (그림: 논문 Figure 1)</p>
+  </div>
+  <aside class="notes">
+    그러다가 2017년에 'Attention Is All You Need'라는 논문이 나오면서, 트랜스포머라는 새로운 구조가 등장합니다.
+
+    2012년부터 2017년까지 많이 쓰던 CNN이나 RNN 같은 네트워크와는 다른, 새로운 형태의 구조예요.
+
+    트랜스포머는, 뭐랄까요, 앞에 나온 정보들을 조합해서 서로 어떤 관계인지 분석한 다음, 그다음에 나올 걸 추측하는 방법이라고 보시면 됩니다.
+
+    이렇게 앞의 것들을 보고 다음 것을 하나씩 예측하는 방식을 '자기회귀(autoregressive)'라고 하고요.
+
+    LLM이 바로 이 자기회귀 트랜스포머를 정말 잘 쓰는 모델입니다.
+  </aside>
+</section>
+
+<!-- 9 빈칸 채우기 · 어텐션 (다음 키: 1 후보 단어, 2 연결선) -->
+<section class="slide content attn" data-steps="2">
+  <div class="body attn-body">
+    <div class="label attn-label">ATTENTION</div>
+    <div class="sentence">
+      <svg class="arcs" aria-hidden="true">
+        <path class="w3" data-a="3" data-b="6" data-at="2" style="--d: 0s"/>
+        <path class="w3" data-a="3" data-b="4" data-at="2" style="--d: .7s"/>
+        <path class="w2" data-a="3" data-b="1" data-at="2" style="--d: 1.4s"/>
+        <path class="w1" data-a="3" data-b="2" data-at="2" style="--d: 2s"/>
+        <path class="w1" data-a="3" data-b="5" data-at="2" style="--d: 2s"/>
+      </svg>
+      <span class="tok mark" data-tok="1" data-at="2" style="--d: 1.4s">나는</span>
+      <span class="tok" data-tok="2">어제</span>
+      <span class="tok blank" data-tok="3">○○○을</span>
+      <span class="tok mark" data-tok="4" data-at="2" style="--d: .7s">먹었는데,</span>
+      <span class="tok" data-tok="5">너무너무</span>
+      <span class="tok mark" data-tok="6" data-at="2" style="--d: 0s">맛있었다</span>
+    </div>
+    <div class="cands" data-at="1"><span>떡볶이</span><i>·</i><span>국밥</span><i>·</i><span>제육볶음</span></div>
+  </div>
+  <aside class="notes">
+    예를 들어 이런 문장이 있다고 해 볼게요.
+
+    "나는 어제 ○○○을 먹었는데, 너무너무 맛있었다."
+
+    ○○○에 들어갈 수 있는 말이 뭘까요? 사실 AI는 사람 말을 이해하지 못해요. 대신 정말 수많은 데이터로부터 ○○○에 들어갈 적절한 단어가 무엇인지를 학습할 수 있습니다.
+
+    [다음] 떡볶이를 먹었다, 맛있었다. 국밥을 먹었다, 맛있었다. 제육볶음을 먹었다, 맛있었다. 다 될 수 있는 거죠.
+
+    [다음] 근데 ○○○에 '음식'이 들어간다는 걸 알려면, '맛있었다'를 보고 맛에 대한 얘기라는 걸 알아야 하고, '먹었다'를 보고 음식이라는 걸 알아야 해요. '나는'이라고 했으니까 사람이 먹을 만한 거여야 하고요.
+
+    이렇게 여러 정보의 의미를 이해할 수 있을 만큼 학습이 잘 되어 있고, 단어들의 조합으로부터 무엇이 나와야 하는지를 알 수 있게 되는 겁니다.
+
+    트랜스포머에서는 이걸 셀프 어텐션, 크로스 어텐션 같은 개념으로 설명하는데, 오늘은 그런 게 있다 정도로만 넘어갈게요.
+  </aside>
+</section>
+
+<!-- 10 인스트럭트 → 챗봇 (다음 키: 1 답 채우기, 2 다음 질문, 3 답 채우기) -->
+<section class="slide content chat" data-steps="3">
+  <h2>챗봇 → ChatGPT</h2>
+  <div class="accent"></div>
+  <div class="body chat-body">
+    <div class="turn q"><div class="who">질문</div><p class="bubble">1 더하기 1은 뭐야?</p></div>
+    <div class="turn a"><div class="who">답변 · <em>AI가 채우는 빈칸</em></div><p class="bubble blank"><span class="typing" data-at="1">1 더하기 1은 2야.</span></p></div>
+    <div class="turn q" data-at="2"><div class="who">질문</div><p class="bubble">그럼 거기에 3을 더하면?</p></div>
+    <div class="turn a" data-at="2"><div class="who">답변 · <em>AI가 채우는 빈칸</em></div><p class="bubble blank"><span class="typing" data-at="3">2에 3을 더하면 5야.</span></p></div>
+  </div>
+  <aside class="notes">
+    LLM은 원래 이렇게 사람이 쓴 글에서 빈칸을 채워 넣는 용도로 만들었는데, 이걸 '인스트럭트(instruct)'라는 형태로 바꿉니다.
+
+    질문을 넘겨요. "1 더하기 1은 뭐야?" 그리고 답변이 들어갈 자리를 빈칸으로 만들어 두면, [다음] AI가 그 답변을 채워 넣는 거죠.
+
+    [다음] 그러면 마치 사람이 말을 걸면 AI가 답하고, 거기에 사람이 또 이어서 말을 걸면 [다음] AI가 또 답하는, 대화 형태가 됩니다.
+
+    이렇게 챗봇이 나왔고, 이게 ChatGPT가 된 거죠.
+
+    그래서 지금의 LLM은 대부분 챗봇 형태로 서비스되고 있고, 학습이 정말 잘 돼서 코딩도, 수학도, 과학도, 일상 대화도 잘하는, 정말 수준 높은 AI가 됐다고 볼 수 있습니다.
+  </aside>
+</section>
+
 <!-- 02 간지 -->
 <section class="slide chapter">
   <div class="chapter-no">01</div>
