@@ -136,3 +136,10 @@ cd animations
     - Microsoft: [Microsoft logo (2012)](https://commons.wikimedia.org/wiki/File:Microsoft_logo_(2012).svg) · Microsoft · 퍼블릭 도메인 (상표)
     - SambaNova, Tenstorrent 는 Commons 에 로고 파일이 없어 글자(Space Grotesk)로 적음
   - OpenAI Jalapeño vs GB300 그래프 (`jalapeno-vs-gb300.jpg`) · 발표자 제공 (GB300 수치: SemiAnalysis InferenceX, 2026년 7월) · 자유 라이선스 아님
+<!-- credits g29 -->
+- 데이터센터 장 (`assets/img/datacenter/`, 29~33장)
+  - 공랭 서버실 통로 (`g29-air-cooled-aisle.jpg`, 30장): [Datacenter cold aisle](https://commons.wikimedia.org/wiki/File:Datacenter_cold_aisle.jpg) · ItsNyoty · CC BY-SA 4.0 (잘라 씀)
+  - 랙 뒷면 케이블 (`g29-rack-back-cables.jpg`, 31장): [Back of Rack](https://commons.wikimedia.org/wiki/File:Back_of_Rack_(147973192).jpg) (2006) · Kim Scarborough · CC BY-SA 2.0 (잘라 씀)
+  - 액체 냉각 열 경로 인포그래픽 (`liquid-cooling-thermal-path.jpg`, 30장): 액체 냉각 열 경로 인포그래픽 · 발표자 제공 · 자유 라이선스 아님
+  - 스케일업·스케일아웃 네트워크 그림 (`nv-scale-up-out-in.jpg` 의 위쪽을 잘라 `g29-nv-scale-up-out-crop.jpg` 로 씀, 31장), CPU 서버 트레이 (`nv-cpu-server-tray.jpg`, 32장), 베라 루빈 랙 5종 (`nv-vera-rubin-racks.jpg`, 33장, 아래 영문 설명 줄은 가리고 한국어로 다시 붙임): NVIDIA 자료 그림 (발표자 제공), 자유 라이선스 아님
+  - 노드 격자·칩 카드·지원 서버 아이콘 등 나머지 그림은 덱에서 직접 그림

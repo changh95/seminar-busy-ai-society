@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Crect x='14' y='14' width='16' height='16' fill='%23C6FF00'/%3E%3Crect x='14' y='40' width='36' height='6' fill='%23C6FF00'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/GasoekOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansKR-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/deck.css?v=20261130182213">
+<link rel="stylesheet" href="assets/css/deck.css?v=20261130182319">
 </head>
 <body>
 <!--
@@ -621,6 +621,198 @@ int main() {
   </aside>
 </section>
 
+<!-- 29 제일 무서운 건 다운타임 (다음 키: 1 고장 X, 2 80개 + 예비 20개, 3 예비 노드로 넘김, 4 다운타임 = 💸) -->
+<section class="slide content s29" data-steps="4">
+  <h2>제일 무서운 건 다운타임</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <div class="grid main" aria-label="GPU 노드 80개(가동)"><i class="n" style="--i:0"></i><i class="n" style="--i:1"></i><i class="n" style="--i:2"></i><i class="n" style="--i:3"></i><i class="n" style="--i:4"></i><i class="n" style="--i:5"></i><i class="n" style="--i:6"></i><i class="n" style="--i:7"></i><i class="n" style="--i:8"></i><i class="n" style="--i:9"></i><i class="n" style="--i:10"></i><i class="n" style="--i:11"></i><i class="n" style="--i:12"></i><i class="n" style="--i:13"></i><i class="n" style="--i:14"></i><i class="n" style="--i:15"></i><i class="n" style="--i:16"></i><i class="n" style="--i:17"></i><i class="n" style="--i:18"></i><i class="n" style="--i:19"></i><i class="n" style="--i:20"></i><i class="n" style="--i:21"></i><i class="n" style="--i:22"></i><i class="n" style="--i:23"></i><i class="n" style="--i:24"></i><i class="n" style="--i:25"></i><i class="n" style="--i:26"><i class="x" data-at="1"><svg viewBox="0 0 58 48"><path d="M19 10 L39 38 M39 10 L19 38"/></svg></i></i><i class="n" style="--i:27"></i><i class="n" style="--i:28"></i><i class="n" style="--i:29"></i><i class="n" style="--i:30"></i><i class="n" style="--i:31"></i><i class="n" style="--i:32"></i><i class="n" style="--i:33"></i><i class="n" style="--i:34"></i><i class="n" style="--i:35"></i><i class="n" style="--i:36"></i><i class="n" style="--i:37"></i><i class="n" style="--i:38"></i><i class="n" style="--i:39"></i><i class="n" style="--i:40"></i><i class="n" style="--i:41"></i><i class="n" style="--i:42"></i><i class="n" style="--i:43"></i><i class="n" style="--i:44"></i><i class="n" style="--i:45"></i><i class="n" style="--i:46"></i><i class="n" style="--i:47"></i><i class="n" style="--i:48"></i><i class="n" style="--i:49"></i><i class="n" style="--i:50"></i><i class="n" style="--i:51"></i><i class="n" style="--i:52"></i><i class="n" style="--i:53"></i><i class="n" style="--i:54"></i><i class="n" style="--i:55"></i><i class="n" style="--i:56"></i><i class="n" style="--i:57"></i><i class="n" style="--i:58"></i><i class="n" style="--i:59"></i><i class="n" style="--i:60"></i><i class="n" style="--i:61"></i><i class="n" style="--i:62"></i><i class="n" style="--i:63"></i><i class="n" style="--i:64"></i><i class="n" style="--i:65"></i><i class="n" style="--i:66"></i><i class="n" style="--i:67"></i><i class="n" style="--i:68"></i><i class="n" style="--i:69"></i><i class="n" style="--i:70"></i><i class="n" style="--i:71"></i><i class="n" style="--i:72"></i><i class="n" style="--i:73"></i><i class="n" style="--i:74"></i><i class="n" style="--i:75"></i><i class="n" style="--i:76"></i><i class="n" style="--i:77"></i><i class="n" style="--i:78"></i><i class="n" style="--i:79"></i></div>
+    <div class="grid spare" aria-label="예비 GPU 노드 20개"><i class="n" style="--i:80"></i><i class="n" style="--i:81"></i><i class="n" style="--i:82"></i><i class="n" style="--i:83"></i><i class="n" style="--i:84"></i><i class="n" style="--i:85"></i><i class="n" style="--i:86"><i class="lit" data-at="3" style="--d:.85s"></i></i><i class="n" style="--i:87"></i><i class="n" style="--i:88"></i><i class="n" style="--i:89"></i><i class="n" style="--i:90"></i><i class="n" style="--i:91"></i><i class="n" style="--i:92"></i><i class="n" style="--i:93"></i><i class="n" style="--i:94"></i><i class="n" style="--i:95"></i><i class="n" style="--i:96"></i><i class="n" style="--i:97"></i><i class="n" style="--i:98"></i><i class="n" style="--i:99"></i></div>
+    <div class="brk b80" data-at="2"><b>80</b><span>가동</span></div>
+    <div class="brk b20" data-at="2"><b>20</b><span>예비</span></div>
+    <svg class="hop" viewBox="0 0 700 700" data-at="3" aria-hidden="true"><path class="halo" d="M478 194 Q610 381 455 546"/><path class="arc" d="M478 194 Q610 381 455 546"/><path class="head" d="M472 541 L455 546 L459 529"/></svg>
+    <i class="job" data-at="3"></i>
+    <div class="side">
+      <p class="broke" data-at="1"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 10 L30 30 M30 10 L10 30"/></svg>어딘가 하나는 반드시 고장</p>
+      <p class="need" data-at="2">최소 <em>80개</em>면 돌아감<br>→ 일부러 <em>100개</em></p>
+      <p class="move" data-at="3">하나가 죽으면 → 바로 예비 노드로</p>
+      <p class="money" data-at="4">다운타임 1시간 = <span class="m" style="--k:0">💸</span><span class="m" style="--k:1">💸</span><span class="m" style="--k:2">💸</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    이렇게 비싼 걸 깔아 놓으면 제일 무서운 게 뭘까요? 다운타임이에요.
+
+    GPU가 놀고 있으면, 그 GPU를 산 돈이 그냥 물로 흘러가는 거거든요.
+
+    [다음] 그런데 GPU가 수천 개면 어딘가 하나는 반드시 고장 납니다. 그때마다 서비스가 멈추면 안 되잖아요.
+
+    [다음] 그래서 예를 들어 모델을 돌리는 데 노드 80개면 충분해도, 일부러 100개를 꽂아 둡니다. [다음] 하나가 죽으면 바로 다른 노드로 넘겨서 서비스가 계속 돌아가게요.
+
+    [다음] 20개를 놀리는 비용보다 서비스가 멈추는 비용이 훨씬 크다는 거죠. 이것만 봐도 다운타임이 얼마나 비싼지 아실 수 있어요.
+  </aside>
+</section>
+
+<!-- 30 전력과 냉각: 공기로는 못 식혀요 (다음 키: 1 ❌, 2 수냉 NVL72 랙, 3 전력) -->
+<section class="slide content s30" data-steps="3">
+  <h2>전력과 냉각: 공기로는 못 식혀요</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <figure class="air">
+      <div class="hd"><span class="label">AIR COOLING</span><h3>일반 서버실 · 에어컨</h3></div>
+      <div class="ph">
+        <img src="assets/img/datacenter/g29-air-cooled-aisle.jpg" alt="공기로 식히는 일반 데이터센터 통로: 양쪽에 서버 랙, 바닥에 찬 공기가 올라오는 구멍 뚫린 타일">
+        <i class="shade" data-at="1"></i>
+        <p class="quote">“에어컨 몇 대면 돼요”</p>
+        <svg class="nope" data-at="1" viewBox="0 0 120 120" aria-label="아니요"><circle cx="60" cy="60" r="54"/><path d="M38 38 L82 82 M82 38 L38 82"/></svg>
+      </div>
+    </figure>
+    <p class="takeaway" data-at="3">전력: 랙 하나가<br>일반 서버 랙 <em>수십 개</em> 분량</p>
+    <figure class="liquid" data-at="2">
+      <div class="hd"><span class="label">LIQUID COOLING</span><h3>수냉 · 칩 위로 냉각수 파이프</h3></div>
+      <div class="card">
+        <img src="assets/img/datacenter/liquid-cooling-thermal-path.jpg" alt="액체 냉각 열 경로 인포그래픽: GPU 냉각판에서 랙 매니폴드, FDU, 2차 냉각수망, CDU, 시설 냉각수망, 냉각 설비를 거쳐 드라이 쿨러·냉각탑으로 열을 내보냄">
+        <i class="pick racks" data-at="2" style="--d:.5s"></i>
+        <i class="pick plate" data-at="2" style="--d:.9s"></i>
+      </div>
+    </figure>
+  </div>
+  <aside class="notes">
+    다음은 전력이랑 냉각이에요.
+
+    CPU 데이터센터를 운영해 보신 분들은 이렇게 말씀하시는 경우가 있어요. "에어컨 몇 대 틀면 돼요, 그렇게 시끄럽지도 않아요."
+
+    [다음] AI 데이터센터는 완전히 다릅니다. GPU가 좁은 공간에 빽빽하게 들어가서 엄청난 전력을 쓰고, 엄청난 열을 냅니다. 공기로는 못 식혀요.
+
+    [다음] 그래서 NVL72 같은 랙은 아예 물로 식히는 수냉 방식이에요. 칩 위로 냉각수가 지나가는 파이프가 직접 연결돼 있습니다.
+
+    [다음] 데이터센터를 어디에 지을지도 결국 전기를 얼마나 끌어올 수 있느냐로 정해지는 시대가 됐어요.
+  </aside>
+</section>
+
+<!-- 31 네트워크: 스케일업 vs 스케일아웃 (다음 키: 1 스케일업, 2 스케일아웃, 3 구리 → 수냉, 4 케이블 배치) -->
+<section class="slide content s31" data-steps="4">
+  <h2>네트워크: 스케일업 vs 스케일아웃</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <p class="row out" data-at="2"><b>스케일아웃:</b> 랙 사이 (InfiniBand / Spectrum-X, 광케이블)</p>
+    <div class="card">
+      <div class="crop"><img src="assets/img/datacenter/g29-nv-scale-up-out-crop.jpg" alt="엔비디아 네트워크 그림: 위쪽 Scale-Out 스위치 패브릭에 세 개의 Scale-Up(NVLink) 도메인이 연결됨. 각 도메인은 NVLink 스위치와 GPU, CX(ConnectX), BF(BlueField)로 이루어짐"></div>
+      <i class="hl o" data-at="2"></i>
+      <i class="hl u1" data-at="1"></i><i class="hl u2" data-at="1"></i><i class="hl u3" data-at="1"></i>
+    </div>
+    <p class="row up" data-at="1"><b>스케일업:</b> 랙 안 (NVLink, 구리 케이블)</p>
+    <figure class="cables">
+      <p class="cap">랙 뒷면 케이블</p>
+      <img src="assets/img/datacenter/g29-rack-back-cables.jpg" alt="서버 랙 뒷면을 가득 메운 색색의 네트워크 케이블">
+      <span class="tag" data-at="4">배치 = 냉각 · 유지보수 · 성능</span>
+    </figure>
+    <p class="takeaway" data-at="3">NVLink = 구리 → 멀리 못 감 → 빽빽하게 → 열 ↑ → <em>수냉</em></p>
+  </div>
+  <aside class="notes">
+    네트워크도 두 종류가 있어요.
+
+    [다음] 랙 안에서 GPU끼리 연결하는 걸 '스케일업'이라고 하고, NVLink로 연결합니다. [다음] 랙과 랙 사이를 연결하는 걸 '스케일아웃'이라고 하고, 인피니밴드나 이더넷 기반의 Spectrum-X를 써요.
+
+    [다음] 재밌는 건, NVLink는 구리 케이블이라 멀리 못 간다는 거예요. 그래서 GPU를 최대한 가까이, 빽빽하게 붙여야 하고, 그러니까 열이 더 나고, 그러니까 수냉이 필요해지는 거죠.
+
+    [다음] 케이블을 어떻게 배치할지도 냉각, 유지보수, 성능을 다 따져서 설계해야 하는 큰 문제가 됩니다.
+  </aside>
+</section>
+
+<!-- 32 에이전틱 AI에 필요한 것들 (다음 키: 1 CPU 팜, 2 스토리지 서버, 3 DPU, 4 GPU가 놀지 않게) -->
+<section class="slide content s32" data-steps="4">
+  <h2>에이전틱 AI에 필요한 것들</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <div class="tasks">
+      <span class="lead">에이전틱 AI가 하는 일</span>
+      <span class="chip">코드 실행<i class="hl" data-at="1"></i></span>
+      <span class="chip">컨테이너<i class="hl" data-at="1"></i></span>
+      <span class="chip">파일 생성<i class="hl" data-at="2"></i></span>
+      <span class="chip">이미지 생성<i class="hl" data-at="2"></i></span>
+    </div>
+    <div class="gpu">
+      <div class="name"><span class="label">GPU CLUSTER</span><b>GPU 클러스터</b></div>
+      <div class="tiles idle" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i><i style="--i:72"></i><i style="--i:73"></i><i style="--i:74"></i></div>
+      <div class="tiles lit" data-at="4" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i><i style="--i:72"></i><i style="--i:73"></i><i style="--i:74"></i></div>
+    </div>
+    <p class="need-lead" data-at="1">필요한 것</p>
+    <div class="sup cpu" data-at="1">
+      <i class="post"></i>
+      <div class="pic"><img src="assets/img/datacenter/nv-cpu-server-tray.jpg" alt="CPU 서버 트레이: CPU 두 개를 메모리 모듈이 둘러싸고, 앞쪽에 드라이브 칸"><span class="tag">CPU 서버 트레이</span></div>
+      <div class="txt"><h3>CPU 팜</h3><p>코드 실행,<br>컨테이너 띄우기</p></div>
+    </div>
+    <span class="plus p1" data-at="2">+</span>
+    <div class="sup st" data-at="2">
+      <i class="post"></i>
+      <svg class="ic" viewBox="0 0 88 88" aria-hidden="true"><ellipse cx="44" cy="18" rx="30" ry="10"/><path d="M14 18 V70 A30 10 0 0 0 74 70 V18"/><path d="M14 36 A30 10 0 0 0 74 36"/><path d="M14 53 A30 10 0 0 0 74 53"/></svg>
+      <h3>스토리지 서버</h3>
+      <p>만든 결과물 저장</p>
+    </div>
+    <span class="plus p2" data-at="3">+</span>
+    <div class="sup dpu" data-at="3">
+      <i class="post"></i>
+      <svg class="ic" viewBox="0 0 88 88" aria-hidden="true"><rect class="die" x="22" y="22" width="44" height="44" rx="6"/><rect x="31" y="31" width="26" height="26" rx="3"/><path d="M32 22 V10 M44 22 V10 M56 22 V10 M32 66 V78 M44 66 V78 M56 66 V78 M22 32 H10 M22 44 H10 M22 56 H10 M66 32 H78 M66 44 H78 M66 56 H78"/></svg>
+      <h3>DPU</h3>
+      <p>네트워크 · 스토리지 · 보안을<br>CPU 대신 처리</p>
+    </div>
+    <p class="takeaway" data-at="4">GPU가 <em>놀지 않게</em> 받쳐 주는 것들</p>
+  </div>
+  <aside class="notes">
+    그리고 요즘은 에이전틱 AI 시대잖아요.
+
+    AI가 대답만 하는 게 아니라, 코드를 실행하고, 컨테이너를 띄우고, 파일을 만들고, 이미지를 생성합니다.
+
+    그런데 코드를 실행하고 컨테이너를 띄우는 건 GPU가 하는 일이 아니에요. [다음] CPU가 해야 합니다. 그래서 GPU 옆에 CPU 팜이 따로 필요해지고, [다음] 사람들이 만든 결과물을 저장할 스토리지 서버도 필요해져요.
+
+    [다음] 또 데이터가 오가는 과정에서 네트워크, 스토리지, 보안 처리를 CPU 대신 떠맡는 DPU라는 칩도 들어갑니다.
+
+    [다음] 결국 GPU가 놀지 않게 하려면, 그 주변이 다 받쳐 줘야 하는 거예요.
+  </aside>
+</section>
+
+<!-- 33 엔비디아 베라 루빈 플랫폼 (다음 키: 1 랙 5종, 2 데이터센터 회사) -->
+<section class="slide content s33" data-steps="2">
+  <h2>엔비디아 베라 루빈 플랫폼</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="s33-chip" viewBox="0 0 56 56"><path d="M18 8 V3 M28 8 V3 M38 8 V3 M18 48 V53 M28 48 V53 M38 48 V53 M8 18 H3 M8 28 H3 M8 38 H3 M48 18 H53 M48 28 H53 M48 38 H53" fill="none"/><rect x="8" y="8" width="40" height="40" rx="6"/><rect x="17" y="17" width="22" height="22" rx="3" fill="currentColor" stroke="none"/></symbol>
+    </svg>
+    <div class="pane chips">
+      <p class="lead"><em>칩</em> 7종</p>
+      <ul>
+        <li style="--k:0"><svg viewBox="0 0 56 56"><use href="#s33-chip"/></svg><div><b>Vera CPU</b><span>CPU</span></div></li>
+        <li class="gpu" style="--k:1"><svg viewBox="0 0 56 56"><use href="#s33-chip"/></svg><div><b>Rubin GPU</b><span>GPU</span></div></li>
+        <li style="--k:2"><svg viewBox="0 0 56 56"><use href="#s33-chip"/></svg><div><b>NVLink 6 Switch</b><span>NVLink 스위치</span></div></li>
+        <li style="--k:3"><svg viewBox="0 0 56 56"><use href="#s33-chip"/></svg><div><b>ConnectX-9 SuperNIC</b><span>네트워크 카드</span></div></li>
+        <li style="--k:4"><svg viewBox="0 0 56 56"><use href="#s33-chip"/></svg><div><b>BlueField-4 DPU</b><span>DPU</span></div></li>
+        <li style="--k:5"><svg viewBox="0 0 56 56"><use href="#s33-chip"/></svg><div><b>Spectrum-6</b><span>이더넷 스위치</span></div></li>
+        <li style="--k:6"><svg viewBox="0 0 56 56"><use href="#s33-chip"/></svg><div><b>Groq 3 LPU</b><span>그록에서 가져온 LPU</span></div></li>
+      </ul>
+    </div>
+    <div class="pane racks" data-at="1">
+      <p class="lead"><em>랙</em> 5종</p>
+      <div class="card">
+        <div class="crop"><img src="assets/img/datacenter/nv-vera-rubin-racks.jpg" alt="엔비디아 랙 다섯 종류: Vera Rubin NVL72, Groq 3 LPX, Vera CPU Rack, Vera BlueField-4 STX Storage, Spectrum-6 SPX Networking"></div>
+        <ul class="roles"><li style="--x:8.85%">GPU 랙</li><li style="--x:28.35%">LPU 랙 · 디코드</li><li style="--x:47.75%">CPU 랙</li><li style="--x:69%">스토리지 랙</li><li style="--x:90.1%">이더넷 랙</li></ul>
+      </div>
+    </div>
+    <div class="verdict" data-at="2">
+      <p>엔비디아는 GPU 회사가 아니다.<br><em>데이터센터 회사다.</em></p>
+    </div>
+  </div>
+  <aside class="notes">
+    그래서 처음에 말씀드렸던 거예요. 엔비디아는 GPU만 만들지 않는다.
+
+    엔비디아의 베라 루빈 플랫폼을 보면 칩이 7종류예요. CPU, GPU, NVLink 스위치, 네트워크 카드, DPU, 이더넷 스위치, 그리고 그록에서 가져온 LPU까지.
+
+    [다음] 랙도 5종류가 있어요. GPU 랙, CPU 랙, 디코드를 빠르게 하는 그록 LPU 랙, 스토리지 랙 등등.
+
+    [다음] 건물 하나를 통째로 AI 공장으로 만들 때 필요한 걸 엔비디아가 다 만들어서 팝니다.
+  </aside>
+</section>
+
 <!-- 34 GPU를 몇 개 쓸까? 속도 vs 비용 (다음 키: 1 양 끝 설명, 2 '어디에 점을 찍을 것인가') -->
 <section class="slide content s34" data-steps="2">
   <h2>GPU를 몇 개 쓸까? 속도 vs 비용</h2>
@@ -1181,6 +1373,6 @@ int main() {
 </section>
 
 </div>
-<script src="assets/js/deck.js?v=20261130182213"></script>
+<script src="assets/js/deck.js?v=20261130182319"></script>
 </body>
 </html>
