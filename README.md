@@ -8,7 +8,8 @@
 ## 보기
 
 - 온라인: GitHub Pages를 켜면 `https://changh95.github.io/seminar-busy-ai-society/` 에서 볼 수 있습니다
-- 내 컴퓨터: `index.html`을 브라우저로 열거나, 이 폴더에서 `python3 -m http.server` 를 실행한 뒤 `http://localhost:8000` 을 엽니다
+- 내 컴퓨터: 이 폴더에서 `python3 serve.py` 를 실행한 뒤 `http://127.0.0.1:8000` 을 엽니다 (캐시를 끈 서버라 고친 내용이 바로 보임). `index.html`을 브라우저로 바로 열어도 됩니다
+- `assets/css/deck.css`, `assets/js/deck.js` 를 고치면 `index.html` 의 `?v=` 숫자도 바꿔 주세요. 그래야 이미 본 사람의 브라우저도 새 파일을 받습니다
 
 | 동작 | 키 |
 |---|---|
