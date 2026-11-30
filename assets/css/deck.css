@@ -619,6 +619,221 @@ body.overview .s38 .s38-stock .ln { animation: none; stroke-dasharray: none; }
 }
 /* ===== g34 끝 ===== */
 
+/* ===== g39 시작 ===== */
+/* ===== 39~45장 (g39): NPU 전략 · TPU · HBM 스펙트럼 · 플레이어 · 기준 · 벽 · 요약 ===== */
+
+/* ---------- 39 길을 넓히지 말고, 덜 다니게 하자: 전략 카드 3장 ---------- */
+.s39 .body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+.s39 .card { position: relative; height: 700px; padding: 30px 32px; border: 2px solid var(--rule); border-radius: 18px; background: rgba(21, 21, 21, .6); transition: border-color .4s ease, background-color .4s ease; }
+.s39 .card .no { font-weight: 700; font-size: 32px; line-height: 1; color: var(--gray); transition: color .4s ease; }
+.s39 .card.shown .no { color: var(--lime); }
+.s39 .card .rv { opacity: 0; transition: opacity .45s ease; }
+.s39 .card.shown .rv { opacity: 1; }
+.s39 .card.shown h3.rv { transition-delay: .1s; }
+.s39 .card.shown p.rv { transition-delay: .2s; }
+.s39[data-step="1"] .card:nth-child(1),
+.s39[data-step="2"] .card:nth-child(2),
+.s39[data-step="3"] .card:nth-child(3) { border-color: var(--lime); background: rgba(198, 255, 0, .05); }
+.s39 .dg { display: block; width: 476px; height: 317px; margin-top: 46px; overflow: visible; }
+.s39 h3 { margin-top: 56px; font-weight: 700; font-size: 42px; line-height: 1.3; color: var(--white); white-space: nowrap; }
+.s39 .card p { margin-top: 16px; font-weight: 500; font-size: 30px; line-height: 1.35; color: var(--soft); white-space: nowrap; }
+/* 그림 공통 */
+.s39 .dg text { font-family: var(--f-label); font-weight: 700; }
+.s39 .dg .chip { fill: #121212; stroke: var(--gray); stroke-width: 2.5; }
+.s39 .dg .t-chip { font-family: var(--f-body); font-size: 28px; fill: var(--gray); }
+.s39 .dg .cores rect { fill: #2A2A2A; stroke: var(--soft); stroke-width: 2; }
+/* 전략 1: SRAM */
+.s39 .dg .sram { fill: rgba(198, 255, 0, .16); stroke: var(--lime); stroke-width: 3; }
+.s39 .dg .t-sram { font-size: 38px; fill: var(--lime); text-anchor: middle; }
+.s39 .dg .pk circle { fill: var(--lime); }
+.s39 .dg .far { fill: none; stroke: var(--gray); stroke-width: 3; stroke-dasharray: 6 7; }
+.s39 .dg .hbm rect { fill: #222; stroke: var(--gray); stroke-width: 2.5; }
+.s39 .dg .hbm .back { fill: #161616; }
+.s39 .dg .t-hbm { font-size: 28px; fill: var(--soft); text-anchor: middle; }
+.s39.on .card.shown .pk circle { animation: s39-hop .9s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -.3s); }
+@keyframes s39-hop { from { transform: translateX(0); } to { transform: translateX(-50px); } }
+/* 전략 2: NoC */
+.s39 .dg .lnk { fill: none; stroke: #3A3A3A; stroke-width: 4; }
+.s39 .dg .route { fill: none; stroke: var(--lime); stroke-width: 5; stroke-linecap: round; }
+.s39 .dg .route.r2 { stroke: rgba(198, 255, 0, .55); }
+.s39 .dg .cores .src, .s39 .dg .cores .dst { fill: rgba(198, 255, 0, .2); stroke: var(--lime); stroke-width: 2.5; }
+.s39 .dg .pkt { fill: var(--lime); }
+.s39.on .card.shown .pkt.p1 { animation: s39-p1 2.6s ease-in-out infinite; }
+.s39.on .card.shown .pkt.p2 { animation: s39-p2 2.6s ease-in-out infinite .9s; }
+@keyframes s39-p1 { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: 1; } 55% { transform: translate(324px, 0); } 90% { transform: translate(324px, 180px); opacity: 1; } 100% { transform: translate(324px, 180px); opacity: 0; } }
+@keyframes s39-p2 { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: 1; } 60% { transform: translate(216px, 0); } 90% { transform: translate(216px, -90px); opacity: 1; } 100% { transform: translate(216px, -90px); opacity: 0; } }
+/* 전략 3: 시스톨릭 어레이 (보라 = 행렬 연산). 데이터(라임)는 왼→오, 부분합(흰)은 위→아래, 지나가는 연산기가 차례로 번쩍 */
+.s39 .dg .lane { fill: none; stroke: #333; stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+.s39 .dg .pe rect { fill: rgba(179, 136, 255, .18); stroke: var(--purple); stroke-width: 2.5; }
+.s39 .dg .act circle { fill: var(--lime); }
+.s39 .dg .psum circle { fill: var(--white); }
+.s39.on .card.shown .act circle { animation: s39-act 3.2s linear infinite; animation-delay: calc(var(--r) * .4s); }
+.s39.on .card.shown .pe rect { animation: s39-pe 3.2s linear infinite; animation-delay: calc(var(--r) * .4s + var(--c) * .5726s + .95s); }
+.s39.on .card.shown .psum circle { animation: s39-psum 3.2s linear infinite; animation-delay: calc(var(--c) * .5726s + .835s); }
+@keyframes s39-act { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateX(380px); opacity: 0; } }
+@keyframes s39-pe { 0% { fill: rgba(179, 136, 255, .18); } 4% { fill: var(--purple); } 16%, 100% { fill: rgba(179, 136, 255, .18); } }
+@keyframes s39-psum { 0% { transform: translateY(0); opacity: 0; } 5% { opacity: 1; } 51% { opacity: 1; } 55% { transform: translateY(300px); opacity: 0; } 100% { transform: translateY(300px); opacity: 0; } }
+body.overview .s39 .card .rv { opacity: 1; }
+body.overview .s39 .card .no { color: var(--lime); }
+
+/* ---------- 40 Google TPU: 사진 + 글머리 ---------- */
+.s40 .photo { position: absolute; left: 0; top: 0; width: 812px; height: 700px; border-radius: 10px; overflow: hidden; background: #FFF; }
+.s40 .photo img { width: 812px; height: 700px; object-fit: cover; }
+.s40 .photo .tag { position: absolute; left: 20px; top: 20px; padding: 8px 18px; border-radius: 8px; background: var(--ink); color: var(--lime); font-family: var(--f-label); font-weight: 700; font-size: 28px; line-height: 1.2; letter-spacing: .04em; white-space: nowrap; }
+.s40 .pts { position: absolute; left: 892px; top: 128px; width: 836px; }
+.s40 .pts > li { font-weight: 600; font-size: 44px; line-height: 1.6; white-space: nowrap; }
+.s40 .pts > li::before { top: 29px; width: 16px; height: 16px; }
+.s40 .pts b { font-family: var(--f-label); font-weight: 700; color: var(--lime); }
+.s40 .pts .pp { color: var(--purple); }
+.s40 .pts .sub { display: block; font-weight: 500; font-size: 36px; line-height: 1.4; color: var(--soft); }
+
+/* ---------- 41 HBM 의존도 스펙트럼 ---------- */
+.s41 .ends { position: absolute; left: 0; top: 28px; width: 100%; display: flex; justify-content: space-between; font-weight: 700; font-size: 36px; line-height: 44px; white-space: nowrap; }
+.s41 .ends .l { color: var(--white); }
+.s41 .ends .r { color: var(--lime); }
+.s41 .axis { position: absolute; left: 0; top: 86px; width: 1728px; height: 48px; overflow: visible; }
+.s41 .axis .hl { fill: var(--soft); }
+.s41 .axis .hr { fill: var(--lime); }
+.s41 .grp { position: absolute; top: 0; width: 520px; height: 700px; }
+.s41 .g1 { left: 0; }
+.s41 .g2 { left: 604px; }
+.s41 .g3 { left: 1208px; }
+.s41 .dot { position: absolute; left: 246px; top: 96px; width: 28px; height: 28px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 8px rgba(198, 255, 0, .18); }
+.s41 .stem { position: absolute; left: 259px; top: 124px; width: 2px; height: 60px; background: var(--gray); }
+.s41 .card { position: absolute; left: 0; top: 184px; width: 520px; height: 516px; padding: 28px 30px 30px; border: 2px solid var(--rule); border-radius: 16px; background: var(--panel); display: flex; flex-direction: column; transition: border-color .4s ease; }
+.s41[data-step="1"] .g1 .card, .s41[data-step="2"] .g2 .card, .s41[data-step="3"] .g3 .card { border-color: var(--lime); }
+.s41 .card b { display: block; font-family: var(--f-label); font-weight: 700; font-size: 46px; line-height: 1.2; color: var(--white); white-space: nowrap; }
+.s41 .card p { margin-top: 12px; font-weight: 600; font-size: 30px; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+.s41 .gl { display: block; margin-top: auto; width: 456px; height: 228px; overflow: visible; }
+.s41 .gl text { font-family: var(--f-label); font-weight: 700; font-size: 28px; text-anchor: middle; fill: var(--soft); }
+.s41 .gl .pkg { fill: #101010; stroke: var(--rule); stroke-width: 2; }
+.s41 .gl .hbm rect { fill: #262626; stroke: var(--soft); stroke-width: 2.5; }
+.s41 .gl .hbm .back { fill: #1A1A1A; stroke: var(--gray); }
+.s41 .gl .die { fill: #1A1A1A; stroke: var(--soft); stroke-width: 2.5; }
+.s41 .gl .t { font-family: var(--f-body); font-weight: 600; }
+.s41 .gl .sr { fill: rgba(198, 255, 0, .3); stroke: var(--lime); stroke-width: 2.5; }
+.s41 .gl .wire { stroke: var(--gray); stroke-width: 3; }
+.s41 .gl .gd rect { fill: #262626; stroke: var(--soft); stroke-width: 2.5; }
+.s41 .gl .noc { stroke: var(--lime); stroke-width: 3; }
+.s41 .gl .tile rect { fill: rgba(198, 255, 0, .22); stroke: var(--lime); stroke-width: 2; }
+.s41 .gl .big { fill: rgba(198, 255, 0, .14); stroke: var(--lime); stroke-width: 3; }
+.s41 .gl .grid { stroke: rgba(198, 255, 0, .3); stroke-width: 2; }
+.s41 .gl .t-sram { font-size: 50px; fill: var(--lime); paint-order: stroke; stroke: #1A2105; stroke-width: 12px; stroke-linejoin: round; }
+.s41 .grp.shown .dot { animation: s41-ping .6s ease-out both; }
+@keyframes s41-ping { 0% { transform: scale(.3); box-shadow: 0 0 0 0 rgba(198, 255, 0, .6); } 70% { transform: scale(1.15); } 100% { transform: scale(1); box-shadow: 0 0 0 8px rgba(198, 255, 0, .18); } }
+
+/* ---------- 42 플레이어별 한 줄 요약 ---------- */
+.s42 .players { list-style: none; display: flex; flex-direction: column; gap: 17px; height: 700px; }
+.s42 .row { display: flex; align-items: center; height: 110px; padding: 0 36px; border: 2px solid var(--rule); border-radius: 14px; background: var(--panel); opacity: .4; transition: opacity .4s ease, border-color .4s ease; }
+.s42 .row.r1, .s42 .row.r5 { height: 150px; }
+.s42 .row.shown { opacity: 1; }
+.s42[data-step="1"] .r1, .s42[data-step="2"] .r2, .s42[data-step="3"] .r3, .s42[data-step="4"] .r4, .s42[data-step="5"] .r5 { border-color: var(--lime); }
+.s42 .who { flex: none; width: 400px; display: flex; align-items: center; gap: 18px; }
+.s42 .logo { display: block; width: auto; filter: brightness(0) invert(1); }
+.s42 .logo.groq { height: 52px; }
+.s42 .logo.cerebras { height: 66px; }
+.s42 .logo.meta { height: 36px; }
+.s42 .logo.ms { height: 38px; }
+.s42 .prod { font-family: var(--f-label); font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: .02em; color: var(--soft); white-space: nowrap; }
+.s42 .wm { font-family: var(--f-label); font-weight: 700; font-size: 48px; line-height: 1; letter-spacing: -.01em; color: var(--white); white-space: nowrap; }
+.s42 .pair { flex-direction: column; align-items: flex-start; gap: 16px; }
+.s42 .pair .one { display: flex; align-items: center; gap: 16px; }
+.s42 .pair .prod { font-size: 34px; }
+.s42 .what { flex: 1; min-width: 0; }
+.s42 .what b { display: block; font-weight: 700; font-size: 38px; line-height: 1.3; white-space: nowrap; }
+.s42 .what span { display: block; margin-top: 8px; font-weight: 500; font-size: 30px; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+.s42 .r4 .what b { display: inline; }
+.s42 .what .me { display: inline-block; margin-left: 22px; padding: 4px 16px; border: 2px solid var(--gray); border-radius: 999px; font-style: normal; font-weight: 600; font-size: 28px; line-height: 1.2; color: var(--gray); vertical-align: 4px; white-space: nowrap; }
+body.overview .s42 .row { opacity: 1; }
+
+/* ---------- 43 "엔비디아보다 빠르다!" → 무엇을 기준으로? + Jalapeño vs GB300 그래프 ---------- */
+.s43 .crit { position: absolute; left: 0; width: 540px; display: flex; align-items: center; gap: 24px; }
+.s43 .c1 { top: 8px; }
+.s43 .c2 { top: 178px; }
+.s43 .chk, .s43 .cbc { flex: none; width: 80px; height: 80px; overflow: visible; }
+.s43 .crit b { display: block; font-weight: 700; font-size: 44px; line-height: 1.25; white-space: nowrap; }
+.s43 .c2 b { font-size: 36px; }
+.s43 .crit span { display: block; margin-top: 6px; font-weight: 600; font-size: 30px; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+.s43 .c2 span { font-size: 34px; color: var(--white); }
+.s43 .cbc circle { fill: none; stroke: var(--soft); stroke-width: 3; }
+.s43 .cbc path { fill: none; stroke: var(--soft); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.s43 .bigtech { position: absolute; left: 0; top: 352px; width: 540px; height: 348px; padding-top: 30px; border-top: 2px solid var(--rule); }
+.s43 .bigtech .lab { font-weight: 700; font-size: 32px; line-height: 1.2; color: var(--lime); }
+.s43 .bigtech p { margin-top: 10px; font-weight: 700; font-size: 40px; line-height: 1.35; white-space: nowrap; }
+.s43 .card-q { margin-top: 26px; display: flex; align-items: center; gap: 18px; }
+.s43 .card-q span { font-size: 40px; color: var(--gray); }
+.s43 .card-q b { display: inline-block; padding: 12px 28px 16px; border-radius: 14px; background: var(--lime); color: var(--ink); font-family: var(--f-title); font-weight: 400; font-size: 50px; line-height: 1; white-space: nowrap; transform: rotate(-4deg); box-shadow: 0 14px 32px rgba(0, 0, 0, .5); }
+.s43 .bigtech.shown .card-q b { animation: s43-pop .45s cubic-bezier(.3, 1.6, .5, 1) both .35s; }
+@keyframes s43-pop { from { transform: rotate(-4deg) scale(.4); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
+.s43 .ex { position: absolute; left: 588px; top: 0; width: 1140px; }
+.s43 .ex .label { font-size: 28px; }
+.s43 .chart { position: relative; margin-top: 16px; width: 1140px; height: 539px; }
+.s43 .chart img { width: 1140px; height: 539px; border-radius: 10px; }
+.s43 .ax { position: absolute; border-radius: 3px; background: var(--lime); box-shadow: 0 0 0 2px var(--ink), 0 0 16px rgba(198, 255, 0, .9); opacity: 0; transition: opacity .4s ease; }
+.s43 .ax.shown { opacity: 1; }
+.s43 .ax-x { left: 71px; top: 479px; width: 1030px; height: 6px; }
+.s43 .ax-y { left: 68px; top: 117px; width: 6px; height: 366px; }
+.s43 .axes { list-style: none; margin-top: 18px; }
+.s43 .axes li { font-weight: 600; font-size: 28px; line-height: 1.4; color: var(--gray); white-space: nowrap; transition: color .4s ease; }
+.s43 .axes li.shown { color: var(--white); }
+.s43 .axes li.shown span { color: var(--lime); }
+/* 그린 체크 표시 (43·44장 공통 모양) */
+.s43 .chk circle, .s44 .chk circle { fill: var(--lime); }
+.s43 .chk path, .s44 .chk path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 46; stroke-dashoffset: 0; }
+.s43 .c1.shown .chk path { animation: s43-draw .45s ease-out both .3s; }
+.slide.s44.on .ok li .chk path { animation: s43-draw .45s ease-out both; animation-delay: calc(var(--i, 0) * .35s + .3s); }
+@keyframes s43-draw { from { stroke-dashoffset: 46; } to { stroke-dashoffset: 0; } }
+body.overview .s43 .ax { opacity: 1; }
+body.overview .s43 .axes li { color: var(--white); }
+
+/* ---------- 44 NPU 회사들이 넘어야 할 벽 ---------- */
+.s44 .ok { position: absolute; left: 0; top: 96px; width: 500px; list-style: none; }
+.s44 .ok li { display: flex; align-items: flex-start; gap: 24px; }
+.s44 .ok li + li { margin-top: 64px; --i: 1; }
+.s44 .ok .chk { flex: none; width: 76px; height: 76px; }
+.s44 .ok b { display: block; font-weight: 700; font-size: 52px; line-height: 76px; white-space: nowrap; }
+.s44 .ok span { display: block; margin-top: 4px; font-weight: 500; font-size: 30px; line-height: 1.4; color: var(--soft); white-space: nowrap; }
+.s44 .gate { position: absolute; left: 548px; top: 70px; width: 760px; height: 630px; }
+.s44 .wall { position: absolute; left: 0; top: 0; width: 760px; height: 560px; overflow: visible; }
+.s44 .wall rect { fill: #1F1F1F; stroke: #333; stroke-width: 2; }
+.s44 .wall.shown .brow { animation: s44-rise .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * .06s); }
+@keyframes s44-rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.s44 .gtag { position: absolute; left: 24px; top: 20px; padding: 8px 22px; border-radius: 999px; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 30px; line-height: 1.2; white-space: nowrap; }
+.s44 .q { position: absolute; left: 60px; top: 150px; width: 640px; padding: 30px 36px; border: 3px solid var(--lime); border-radius: 16px; background: rgba(11, 11, 11, .93); text-align: center; font-weight: 700; font-size: 48px; line-height: 1.35; white-space: nowrap; }
+.s44 .moat { position: absolute; left: 0; top: 578px; width: 760px; text-align: center; font-weight: 600; font-size: 32px; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+.s44 .leap { position: absolute; left: 0; top: 0; width: 1728px; height: 700px; overflow: visible; pointer-events: none; }
+.s44 .leap .arc { fill: none; stroke: var(--lime); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.s44 .leap .head { fill: none; stroke: var(--lime); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.s44 .leap.shown .arc { animation: s44-arc .8s ease-in-out both; }
+.s44 .leap.shown .head { animation: s44-head .2s ease both .75s; }
+@keyframes s44-arc { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes s44-head { from { opacity: 0; } to { opacity: 1; } }
+.s44 .over { position: absolute; left: 1344px; top: 250px; width: 384px; }
+.s44 .over span { display: block; font-weight: 600; font-size: 32px; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+.s44 .over b { display: block; margin-top: 6px; font-family: var(--f-label); font-weight: 700; font-size: 60px; line-height: 1.1; color: var(--lime); white-space: nowrap; }
+.s44 .over.shown { transition-delay: .7s; }
+
+/* ---------- 45 오늘의 요약 ---------- */
+.s45 .sum { list-style: none; margin-top: 10px; }
+.s45 .sum li { display: flex; align-items: center; gap: 48px; height: 220px; border-top: 2px solid var(--rule); }
+.s45 .sum li:last-child { border-bottom: 2px solid var(--rule); }
+.s45 .sum .no { flex: none; width: 150px; font-family: var(--f-mono); font-weight: 500; font-size: 104px; line-height: 1; letter-spacing: -2px; color: #333; transition: color .4s ease; }
+.s45 .sum li.shown .no { color: var(--lime); }
+.s45 .sum p { font-weight: 700; font-size: 54px; line-height: 1.3; white-space: nowrap; }
+.s45 .sum .d { font-weight: 600; color: var(--soft); }
+body.overview .s45 .sum .no { color: var(--lime); }
+
+/* 인쇄: 마지막 단계 모습 */
+@media print {
+  .s39 .card .rv { opacity: 1 !important; }
+  .s39 .card .no { color: var(--lime) !important; }
+  .s42 .row { opacity: 1 !important; }
+  .s43 .ax { opacity: 1 !important; }
+  .s43 .axes li { color: var(--white) !important; }
+  .s45 .sum .no { color: var(--lime) !important; }
+}
+/* ===== g39 끝 ===== */
+
 /* ---------- 05 이미지 전체 .photo ---------- */
 .photo { background: #1C1C1C; }
 .photo > img.fill { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }

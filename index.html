@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Crect x='14' y='14' width='16' height='16' fill='%23C6FF00'/%3E%3Crect x='14' y='40' width='36' height='6' fill='%23C6FF00'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/GasoekOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansKR-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/deck.css?v=20261130181859">
+<link rel="stylesheet" href="assets/css/deck.css?v=20261130182213">
 </head>
 <body>
 <!--
@@ -859,6 +859,312 @@ int main() {
   </aside>
 </section>
 
+<!-- 39 길을 넓히지 말고, 덜 다니게 하자 (다음 키: 1 SRAM, 2 NoC, 3 시스톨릭 어레이) -->
+<section class="slide content s39" data-steps="3">
+  <h2>“길을 넓히지 말고, <em>덜 다니게</em> 하자”</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <div class="card mark" data-at="1">
+      <div class="no">전략 1</div>
+      <svg class="dg rv" viewBox="0 0 480 320" role="img" aria-label="칩 안에 코어 바로 옆으로 큰 SRAM. 칩 밖 HBM은 점선으로 멀리 이어짐">
+        <rect class="chip" x="4" y="20" width="340" height="280" rx="16"/>
+        <text class="t-chip" x="24" y="62">칩</text>
+        <g class="cores"><rect x="24" y="84" width="58" height="40" rx="6"/><rect x="24" y="136" width="58" height="40" rx="6"/><rect x="24" y="188" width="58" height="40" rx="6"/><rect x="24" y="240" width="58" height="40" rx="6"/></g>
+        <rect class="sram" x="150" y="40" width="174" height="240" rx="10"/>
+        <text class="t-sram" x="237" y="172">SRAM</text>
+        <g class="pk"><circle cx="140" cy="104" r="8" style="--k:0"/><circle cx="140" cy="156" r="8" style="--k:1"/><circle cx="140" cy="208" r="8" style="--k:2"/><circle cx="140" cy="260" r="8" style="--k:3"/></g>
+        <path class="far" d="M344 160 H392"/>
+        <g class="hbm"><rect class="back" x="400" y="92" width="76" height="112" rx="8"/><rect x="392" y="100" width="76" height="112" rx="8"/></g>
+        <text class="t-hbm" x="430" y="252">HBM</text>
+      </svg>
+      <h3 class="rv">칩 안의<br>SRAM을 크게</h3>
+      <p class="rv">HBM보다 훨씬 빠른 메모리</p>
+    </div>
+    <div class="card mark" data-at="2">
+      <div class="no">전략 2</div>
+      <svg class="dg rv" viewBox="0 0 480 320" role="img" aria-label="코어 12개가 바둑판처럼 이어진 칩 안 도로망. 데이터가 코어에서 코어로 바로 이동">
+        <rect class="chip" x="4" y="20" width="472" height="280" rx="16"/>
+        <path class="lnk" d="M100 70H144M208 70H252M316 70H360M100 160H144M208 160H252M316 160H360M100 250H144M208 250H252M316 250H360M68 96V134M68 186V224M176 96V134M176 186V224M284 96V134M284 186V224M392 96V134M392 186V224"/>
+        <path class="route" d="M100 70H144M208 70H252M316 70H360M392 96V134M392 186V224"/>
+        <path class="route r2" d="M100 250H144M208 250H252M284 224V186"/>
+        <g class="cores">
+          <rect class="src" x="36" y="44" width="64" height="52" rx="7"/><rect x="144" y="44" width="64" height="52" rx="7"/><rect x="252" y="44" width="64" height="52" rx="7"/><rect x="360" y="44" width="64" height="52" rx="7"/>
+          <rect x="36" y="134" width="64" height="52" rx="7"/><rect x="144" y="134" width="64" height="52" rx="7"/><rect class="dst r2" x="252" y="134" width="64" height="52" rx="7"/><rect x="360" y="134" width="64" height="52" rx="7"/>
+          <rect class="src r2" x="36" y="224" width="64" height="52" rx="7"/><rect x="144" y="224" width="64" height="52" rx="7"/><rect x="252" y="224" width="64" height="52" rx="7"/><rect class="dst" x="360" y="224" width="64" height="52" rx="7"/>
+        </g>
+        <circle class="pkt p1" cx="68" cy="70" r="11"/>
+        <circle class="pkt p2" cx="68" cy="250" r="11"/>
+      </svg>
+      <h3 class="rv">코어끼리<br>직접 데이터 전달</h3>
+      <p class="rv">Network-on-Chip, NoC</p>
+    </div>
+    <div class="card mark" data-at="3">
+      <div class="no">전략 3</div>
+      <svg class="dg rv" viewBox="0 0 480 320" role="img" aria-label="4×4 시스톨릭 어레이. 데이터가 왼쪽에서 오른쪽으로, 부분합이 위에서 아래로 흐르며 여러 연산기를 거쳐 재사용됨">
+        <path class="lane" d="M24 54H452M24 122H452M24 190H452M24 258H452"/>
+        <path class="lane v" d="M190 6V312M258 6V312M326 6V312M394 6V312"/>
+        <g class="pe">
+          <rect x="164" y="28" width="52" height="52" rx="7" style="--r:0;--c:0"/><rect x="232" y="28" width="52" height="52" rx="7" style="--r:0;--c:1"/><rect x="300" y="28" width="52" height="52" rx="7" style="--r:0;--c:2"/><rect x="368" y="28" width="52" height="52" rx="7" style="--r:0;--c:3"/>
+          <rect x="164" y="96" width="52" height="52" rx="7" style="--r:1;--c:0"/><rect x="232" y="96" width="52" height="52" rx="7" style="--r:1;--c:1"/><rect x="300" y="96" width="52" height="52" rx="7" style="--r:1;--c:2"/><rect x="368" y="96" width="52" height="52" rx="7" style="--r:1;--c:3"/>
+          <rect x="164" y="164" width="52" height="52" rx="7" style="--r:2;--c:0"/><rect x="232" y="164" width="52" height="52" rx="7" style="--r:2;--c:1"/><rect x="300" y="164" width="52" height="52" rx="7" style="--r:2;--c:2"/><rect x="368" y="164" width="52" height="52" rx="7" style="--r:2;--c:3"/>
+          <rect x="164" y="232" width="52" height="52" rx="7" style="--r:3;--c:0"/><rect x="232" y="232" width="52" height="52" rx="7" style="--r:3;--c:1"/><rect x="300" y="232" width="52" height="52" rx="7" style="--r:3;--c:2"/><rect x="368" y="232" width="52" height="52" rx="7" style="--r:3;--c:3"/>
+        </g>
+        <g class="act"><circle cx="60" cy="54" r="10" style="--r:0"/><circle cx="60" cy="122" r="10" style="--r:1"/><circle cx="60" cy="190" r="10" style="--r:2"/><circle cx="60" cy="258" r="10" style="--r:3"/></g>
+        <g class="psum"><circle cx="190" cy="10" r="6" style="--c:0"/><circle cx="258" cy="10" r="6" style="--c:1"/><circle cx="326" cy="10" r="6" style="--c:2"/><circle cx="394" cy="10" r="6" style="--c:3"/></g>
+      </svg>
+      <h3 class="rv">행렬 연산 중<br>데이터 재사용 극대화</h3>
+      <p class="rv">시스톨릭 어레이</p>
+    </div>
+  </div>
+  <aside class="notes">
+    그래서 다른 회사들은 이렇게 생각합니다.
+
+    "길을 넓히지 말고, 아예 덜 다니게 하면 되잖아?"
+
+    방법은 크게 세 가지예요.
+
+    [다음] 첫째, 칩 안에 있는 SRAM이라는 메모리를 엄청 크게 만든다. SRAM은 HBM보다 훨씬 빨라요. 여기에 데이터를 최대한 많이 올려 두면 멀리 있는 메모리에 덜 다녀와도 되죠.
+
+    [다음] 둘째, 코어끼리 데이터를 직접 주고받게 만든다. GPU는 한 SM에서 계산한 걸 다른 SM으로 넘기려면 보통 L2를 거쳐야 하는데, 칩 안에 도로망을 깔아서 옆 코어로 바로 쏴 주는 거예요. 이걸 Network-on-Chip, NoC라고 합니다.
+
+    [다음] 셋째, 행렬 연산을 할 때 한 번 가져온 데이터를 최대한 여러 번 재사용하는 구조를 만든다. 이게 시스톨릭 어레이예요.
+  </aside>
+</section>
+
+<!-- 40 Google TPU (다음 키: 1 2015년부터, 2 시스톨릭 어레이 + HBM, 3 외부 대형 고객) -->
+<section class="slide content s40" data-steps="3">
+  <h2>Google TPU</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <figure class="photo">
+      <img src="assets/img/npu/tpu-v4.jpg" alt="Google TPU v4 보드 사진. 초록 기판 위에 수랭 배관이 이어진 칩 네 개">
+      <span class="tag">TPU v4 보드</span>
+    </figure>
+    <ul class="bullets spaced pts">
+      <li data-at="1"><b>2015년</b>부터 구글 내부에서 사용</li>
+      <li data-at="2"><span class="pp">시스톨릭 어레이</span> + HBM</li>
+      <li data-at="3"><em>외부 대형 고객</em>까지 확보<span class="sub">(Anthropic 등)</span></li>
+    </ul>
+  </div>
+  <aside class="notes">
+    가장 먼저, 가장 크게 성공한 게 구글 TPU예요.
+
+    [다음] 구글은 2015년부터 TPU를 만들어서 자기 서비스에 써 왔어요. [다음] 시스톨릭 어레이로 행렬 연산을 아주 효율적으로 하고, 메모리는 HBM을 씁니다.
+
+    [다음] 그리고 TPU가 특별한 건, 구글 내부에서만 쓰는 게 아니라 Anthropic 같은 외부 대형 고객까지 대규모로 쓴다는 거예요. 엔비디아가 아닌 칩으로, 프론티어 모델을, 초대형 규모로 돌린다는 걸 증명한 거죠.
+  </aside>
+</section>
+
+<!-- 41 HBM 의존도 스펙트럼 (다음 키: 1 NVIDIA GPU·Google TPU, 2 Tenstorrent, 3 Groq·Cerebras) -->
+<section class="slide content s41" data-steps="3">
+  <h2>HBM 의존도 스펙트럼</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <div class="ends"><span class="l">HBM 의존 ↑</span><span class="r">SRAM 중심</span></div>
+    <svg class="axis" viewBox="0 0 1728 48" aria-hidden="true">
+      <defs><linearGradient id="s41-grad" gradientUnits="userSpaceOnUse" x1="0" x2="1728" y1="24" y2="24"><stop offset="0" stop-color="#CFCFCF"/><stop offset=".5" stop-color="#8F8F8F"/><stop offset="1" stop-color="#C6FF00"/></linearGradient></defs>
+      <path d="M22 24H1706" stroke="url(#s41-grad)" stroke-width="6"/>
+      <path class="hl" d="M0 24L28 8V40Z"/><path class="hr" d="M1728 24L1700 8V40Z"/>
+    </svg>
+    <div class="grp g1" data-at="1">
+      <i class="dot"></i><i class="stem"></i>
+      <div class="card">
+        <b>NVIDIA GPU</b><b>Google TPU</b>
+        <p>HBM이 꼭 필요한 구조</p>
+        <svg class="gl" viewBox="0 0 460 230" role="img" aria-label="칩 옆에 HBM 네 개가 붙은 패키지, 칩 안 SRAM은 작음">
+          <rect class="pkg" x="4" y="4" width="452" height="222" rx="14"/>
+          <g class="hbm"><rect class="back" x="34" y="32" width="96" height="64" rx="6"/><rect x="26" y="40" width="96" height="64" rx="6"/><text x="74" y="82">HBM</text></g>
+          <g class="hbm"><rect class="back" x="34" y="126" width="96" height="64" rx="6"/><rect x="26" y="134" width="96" height="64" rx="6"/><text x="74" y="176">HBM</text></g>
+          <g class="hbm"><rect class="back" x="346" y="32" width="96" height="64" rx="6"/><rect x="338" y="40" width="96" height="64" rx="6"/><text x="386" y="82">HBM</text></g>
+          <g class="hbm"><rect class="back" x="346" y="126" width="96" height="64" rx="6"/><rect x="338" y="134" width="96" height="64" rx="6"/><text x="386" y="176">HBM</text></g>
+          <rect class="die" x="152" y="34" width="160" height="164" rx="8"/>
+          <text class="t" x="232" y="100">칩</text>
+          <rect class="sr" x="168" y="140" width="128" height="40" rx="5"/>
+        </svg>
+      </div>
+    </div>
+    <div class="grp g2" data-at="2">
+      <i class="dot"></i><i class="stem"></i>
+      <div class="card">
+        <b>Tenstorrent</b>
+        <p>GDDR6 + 큰 SRAM + NoC</p>
+        <svg class="gl" viewBox="0 0 460 230" role="img" aria-label="칩 밖에 GDDR6 네 개, 칩 안은 SRAM을 품은 코어들이 NoC로 이어짐">
+          <path class="wire" d="M114 72H126M114 158H126M334 72H346M334 158H346"/>
+          <g class="gd"><rect x="2" y="44" width="112" height="56" rx="6"/><text x="58" y="82">GDDR6</text></g>
+          <g class="gd"><rect x="2" y="130" width="112" height="56" rx="6"/><text x="58" y="168">GDDR6</text></g>
+          <g class="gd"><rect x="346" y="44" width="112" height="56" rx="6"/><text x="402" y="82">GDDR6</text></g>
+          <g class="gd"><rect x="346" y="130" width="112" height="56" rx="6"/><text x="402" y="168">GDDR6</text></g>
+          <rect class="die" x="126" y="6" width="208" height="218" rx="10"/>
+          <path class="noc" d="M185 48H205M251 48H271M185 114H205M251 114H271M185 180H205M251 180H271M162 71V91M228 71V91M294 71V91M162 137V157M228 137V157M294 137V157"/>
+          <g class="tile"><rect x="139" y="25" width="46" height="46" rx="6"/><rect x="205" y="25" width="46" height="46" rx="6"/><rect x="271" y="25" width="46" height="46" rx="6"/><rect x="139" y="91" width="46" height="46" rx="6"/><rect x="205" y="91" width="46" height="46" rx="6"/><rect x="271" y="91" width="46" height="46" rx="6"/><rect x="139" y="157" width="46" height="46" rx="6"/><rect x="205" y="157" width="46" height="46" rx="6"/><rect x="271" y="157" width="46" height="46" rx="6"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="grp g3" data-at="3">
+      <i class="dot"></i><i class="stem"></i>
+      <div class="card">
+        <b>Groq</b><b>Cerebras</b>
+        <p>거의 SRAM만으로 승부</p>
+        <svg class="gl" viewBox="0 0 460 230" role="img" aria-label="칩 전체가 SRAM, 바깥 메모리 없음">
+          <rect class="big" x="60" y="6" width="340" height="218" rx="12"/>
+          <path class="grid" d="M117 6V224M173 6V224M230 6V224M287 6V224M343 6V224M60 60H400M60 115H400M60 170H400"/>
+          <text class="t-sram" x="230" y="131">SRAM</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    이 칩들을 HBM에 얼마나 의존하느냐로 한 줄에 세워 보면 이렇게 돼요.
+
+    [다음] 한쪽 끝에는 엔비디아 GPU랑 TPU가 있어요. 성능을 내려면 HBM이 꼭 필요한 구조죠.
+
+    [다음] 가운데에는 텐스토렌트가 있어요. 비싼 HBM 대신 GDDR6라는 일반 그래픽 메모리를 쓰고, 칩 안의 SRAM과 NoC를 적극적으로 활용합니다.
+
+    [다음] 반대쪽 끝에는 그록이랑 세레브라스가 있어요. 거의 SRAM만으로 승부하는 구조예요.
+  </aside>
+</section>
+
+<!-- 42 플레이어별 한 줄 요약 (다음 키: 1 Groq, 2 Cerebras, 3 SambaNova, 4 Tenstorrent, 5 Meta·Microsoft) -->
+<section class="slide content s42" data-steps="5">
+  <h2>플레이어별 한 줄 요약</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <ol class="players">
+      <li class="row r1 mark" data-at="1">
+        <div class="who"><img class="logo groq" src="assets/img/npu/groq.svg" alt="Groq"><span class="prod">LPU</span></div>
+        <div class="what" data-at="1"><b>SRAM 전용, 압도적인 디코드 속도</b><span>→ 엔비디아와 기술 라이선스 계약, Vera Rubin에 Groq 3 LPU로 합류</span></div>
+      </li>
+      <li class="row r2 mark" data-at="2">
+        <div class="who"><img class="logo cerebras" src="assets/img/npu/cerebras.svg" alt="Cerebras"><span class="prod">WSE</span></div>
+        <div class="what" data-at="2"><b>웨이퍼 한 장 = 칩 하나, 거대한 SRAM</b></div>
+      </li>
+      <li class="row r3 mark" data-at="3">
+        <div class="who"><span class="wm">SambaNova</span><span class="prod">RDU</span></div>
+        <div class="what" data-at="3"><b>데이터플로우 구조</b></div>
+      </li>
+      <li class="row r4 mark" data-at="4">
+        <div class="who"><span class="wm">Tenstorrent</span></div>
+        <div class="what" data-at="4"><b>RISC-V + NoC + GDDR6, 소프트웨어 전부 오픈소스</b><i class="me">발표자 소속</i></div>
+      </li>
+      <li class="row r5 mark" data-at="5">
+        <div class="who pair">
+          <span class="one"><img class="logo meta" src="assets/img/npu/meta.svg" alt="Meta"><span class="prod">MTIA</span></span>
+          <span class="one"><img class="logo ms" src="assets/img/npu/microsoft.svg" alt="Microsoft"><span class="prod">Maia</span></span>
+        </div>
+        <div class="what" data-at="5"><b>빅테크 자체 칩</b></div>
+      </li>
+    </ol>
+  </div>
+  <aside class="notes">
+    플레이어별로 빠르게 볼게요.
+
+    [다음] 그록은 SRAM만으로 칩을 만들어서 디코드 속도, 그러니까 답변이 나오는 속도가 압도적이에요. 결국 엔비디아가 그록과 기술 라이선스 계약을 맺었고, 지금은 베라 루빈 플랫폼 안에 디코드 전용 랙으로 들어갔습니다. 엔비디아도 이 구조가 디코드에 강하다는 걸 인정한 셈이죠.
+
+    [다음] 세레브라스는 정말 과감해요. 보통은 웨이퍼 한 장을 잘라서 칩 수십 개를 만드는데, 웨이퍼 한 장을 통째로 칩 하나로 씁니다. 그만큼 SRAM이 거대하죠.
+
+    [다음] 삼바노바는 데이터가 흐르는 길을 미리 설계해 놓고 그대로 흘려보내는 데이터플로우 구조예요.
+
+    [다음] 그리고 텐스토렌트가 있습니다. 제가 다니는 회사라서 이 부분은 감안하고 들어 주세요. 텐스토렌트는 RISC-V 기반에 NoC를 쓰고, HBM 대신 GDDR6를 쓰고, 소프트웨어를 전부 오픈소스로 공개하고 있어요.
+
+    [다음] 메타의 MTIA, 마이크로소프트의 Maia 같은 빅테크 자체 칩도 비슷한 방향이고요.
+  </aside>
+</section>
+
+<!-- 43 "엔비디아보다 빠르다!" → 무엇을 기준으로? (다음 키: 1 디코드 속도 ✅·가로축, 2 처리량·비용 케이스 바이 케이스·세로축, 3 빅테크 협상 카드) -->
+<section class="slide content s43" data-steps="3">
+  <h2>“엔비디아보다 빠르다!” → <em>무엇을 기준으로?</em></h2>
+  <div class="accent"></div>
+  <div class="body">
+    <div class="crit c1" data-at="1">
+      <svg class="chk" viewBox="0 0 64 64" aria-label="맞음"><circle cx="32" cy="32" r="30"/><path d="M18 33L28 43L47 22"/></svg>
+      <div><b>디코드 속도</b><span>(사용자당 토큰/초)</span></div>
+    </div>
+    <div class="crit c2" data-at="2">
+      <svg class="cbc" viewBox="0 0 64 64" aria-label="상황에 따라 다름"><circle cx="32" cy="32" r="29"/><path d="M32 16V48M22 48H42M14 22H50"/><path d="M14 22L8 36H20ZM50 22L44 36H56Z"/></svg>
+      <div><b>전체 처리량, 토큰당 비용</b><span>→ 케이스 바이 케이스</span></div>
+    </div>
+    <div class="bigtech" data-at="3">
+      <div class="lab">빅테크:</div>
+      <p>자체 칩 만들면서<br>엔비디아도 계속 구매</p>
+      <div class="card-q"><span>→</span><b>“협상 카드?”</b></div>
+    </div>
+    <figure class="ex">
+      <figcaption class="label">예: OpenAI Jalapeño vs GB300</figcaption>
+      <div class="chart">
+        <img src="assets/img/npu/jalapeno-vs-gb300.jpg" alt="출력 토큰 처리량(전력 MW당) 대 사용자당 토큰/초 그래프. 파란 선 Jalapeño STP, 초록 선 GB300 NVL72 MTP (SemiAnalysis InferenceX, 2026년 7월)">
+        <i class="ax ax-x mark" data-at="1"></i>
+        <i class="ax ax-y mark" data-at="2"></i>
+      </div>
+      <ul class="axes">
+        <li class="mark" data-at="1">가로축 = 사용자당 토큰/초 <span>(디코드 속도)</span></li>
+        <li class="mark" data-at="2">세로축 = 전력 MW당 출력 토큰/초 <span>(처리량)</span></li>
+      </ul>
+    </figure>
+  </div>
+  <aside class="notes">
+    이 회사들이 "우리 칩이 엔비디아보다 빠르다"고 하는 거, [다음] 실제로 디코드 속도 기준으로는 맞는 경우가 많아요.
+
+    [다음] 다만 어떤 기준이냐에 따라 얘기가 달라집니다. 사용자 한 명이 체감하는 답변 속도는 SRAM 칩들이 앞서는 경우가 많지만, 전체 처리량이나 토큰당 비용으로 보면 케이스 바이 케이스예요.
+
+    [다음] 그리고 재밌는 게 있어요. 메타, 마이크로소프트는 자체 칩을 만들면서도 엔비디아 GPU를 계속 대량으로 삽니다. 그래서 자체 칩은 엔비디아와 가격 협상을 하기 위한 카드라는 해석도 있어요. 저는 충분히 말이 된다고 봅니다.
+  </aside>
+</section>
+
+<!-- 44 NPU 회사들이 넘어야 할 벽 (다음 키: 1 벽, 2 질문, 3 엔비디아의 해자, 4 Google TPU) -->
+<section class="slide content s44" data-steps="4">
+  <h2>NPU 회사들이 넘어야 할 벽</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <ul class="ok">
+      <li><svg class="chk" viewBox="0 0 64 64" aria-label="통과"><circle cx="32" cy="32" r="30"/><path d="M18 33L28 43L47 22"/></svg><div><b>칩 성능</b></div></li>
+      <li><svg class="chk" viewBox="0 0 64 64" aria-label="통과"><circle cx="32" cy="32" r="30"/><path d="M18 33L28 43L47 22"/></svg><div><b>소프트웨어 포팅</b><span>AI 덕분에 빠르게<br>좁혀지는 중</span></div></li>
+    </ul>
+    <div class="gate">
+      <svg class="wall" data-at="1" viewBox="0 0 760 560" aria-label="벽돌 벽"><g class="brow" style="--i:0"><rect x="3" y="507" width="121" height="50" rx="3"/><rect x="130" y="507" width="121" height="50" rx="3"/><rect x="257" y="507" width="121" height="50" rx="3"/><rect x="384" y="507" width="121" height="50" rx="3"/><rect x="511" y="507" width="121" height="50" rx="3"/><rect x="638" y="507" width="119" height="50" rx="3"/></g><g class="brow" style="--i:1"><rect x="3" y="451" width="57" height="50" rx="3"/><rect x="66" y="451" width="121" height="50" rx="3"/><rect x="193" y="451" width="121" height="50" rx="3"/><rect x="320" y="451" width="121" height="50" rx="3"/><rect x="447" y="451" width="121" height="50" rx="3"/><rect x="574" y="451" width="121" height="50" rx="3"/><rect x="701" y="451" width="56" height="50" rx="3"/></g><g class="brow" style="--i:2"><rect x="3" y="395" width="121" height="50" rx="3"/><rect x="130" y="395" width="121" height="50" rx="3"/><rect x="257" y="395" width="121" height="50" rx="3"/><rect x="384" y="395" width="121" height="50" rx="3"/><rect x="511" y="395" width="121" height="50" rx="3"/><rect x="638" y="395" width="119" height="50" rx="3"/></g><g class="brow" style="--i:3"><rect x="3" y="339" width="57" height="50" rx="3"/><rect x="66" y="339" width="121" height="50" rx="3"/><rect x="193" y="339" width="121" height="50" rx="3"/><rect x="320" y="339" width="121" height="50" rx="3"/><rect x="447" y="339" width="121" height="50" rx="3"/><rect x="574" y="339" width="121" height="50" rx="3"/><rect x="701" y="339" width="56" height="50" rx="3"/></g><g class="brow" style="--i:4"><rect x="3" y="283" width="121" height="50" rx="3"/><rect x="130" y="283" width="121" height="50" rx="3"/><rect x="257" y="283" width="121" height="50" rx="3"/><rect x="384" y="283" width="121" height="50" rx="3"/><rect x="511" y="283" width="121" height="50" rx="3"/><rect x="638" y="283" width="119" height="50" rx="3"/></g><g class="brow" style="--i:5"><rect x="3" y="227" width="57" height="50" rx="3"/><rect x="66" y="227" width="121" height="50" rx="3"/><rect x="193" y="227" width="121" height="50" rx="3"/><rect x="320" y="227" width="121" height="50" rx="3"/><rect x="447" y="227" width="121" height="50" rx="3"/><rect x="574" y="227" width="121" height="50" rx="3"/><rect x="701" y="227" width="56" height="50" rx="3"/></g><g class="brow" style="--i:6"><rect x="3" y="171" width="121" height="50" rx="3"/><rect x="130" y="171" width="121" height="50" rx="3"/><rect x="257" y="171" width="121" height="50" rx="3"/><rect x="384" y="171" width="121" height="50" rx="3"/><rect x="511" y="171" width="121" height="50" rx="3"/><rect x="638" y="171" width="119" height="50" rx="3"/></g><g class="brow" style="--i:7"><rect x="3" y="115" width="57" height="50" rx="3"/><rect x="66" y="115" width="121" height="50" rx="3"/><rect x="193" y="115" width="121" height="50" rx="3"/><rect x="320" y="115" width="121" height="50" rx="3"/><rect x="447" y="115" width="121" height="50" rx="3"/><rect x="574" y="115" width="121" height="50" rx="3"/><rect x="701" y="115" width="56" height="50" rx="3"/></g><g class="brow" style="--i:8"><rect x="3" y="59" width="121" height="50" rx="3"/><rect x="130" y="59" width="121" height="50" rx="3"/><rect x="257" y="59" width="121" height="50" rx="3"/><rect x="384" y="59" width="121" height="50" rx="3"/><rect x="511" y="59" width="121" height="50" rx="3"/><rect x="638" y="59" width="119" height="50" rx="3"/></g><g class="brow" style="--i:9"><rect x="3" y="3" width="57" height="50" rx="3"/><rect x="66" y="3" width="121" height="50" rx="3"/><rect x="193" y="3" width="121" height="50" rx="3"/><rect x="320" y="3" width="121" height="50" rx="3"/><rect x="447" y="3" width="121" height="50" rx="3"/><rect x="574" y="3" width="121" height="50" rx="3"/><rect x="701" y="3" width="56" height="50" rx="3"/></g></svg>
+      <span class="gtag" data-at="1">남은 관문</span>
+      <p class="q" data-at="2">초대형 클러스터에서<br>검증할 리스크를<br><em>누가 지는가?</em></p>
+      <p class="moat" data-at="3">엔비디아의 진짜 해자 = 바로 이 벽</p>
+    </div>
+    <svg class="leap" data-at="4" viewBox="0 0 1728 700" aria-hidden="true"><path class="arc" pathLength="1" d="M420 170C560 -120 1400 -150 1490 230"/><path class="head" d="M1497.6 201L1490 230L1470.2 207.5"/></svg>
+    <div class="over" data-at="4"><span>이 벽을 넘은 사례</span><b>Google TPU</b></div>
+  </div>
+  <aside class="notes">
+    그래서 저는 NPU 회사들이 칩 성능으로는 엔비디아를 충분히 따라잡을 수 있다고 생각해요. 소프트웨어 격차도 AI 덕분에 빠르게 좁혀지고 있고요.
+
+    [다음] 진짜 문제는 그다음입니다.
+
+    [다음] 수천억, 수조를 들여서 만드는 클러스터에 아직 대규모로 검증 안 된 칩을 넣을 고객이 있을까요? 그 리스크를 누가 질까요?
+
+    [다음] 이게 NPU 회사들이 반드시 넘어야 할 벽이에요. 그리고 아까 말씀드린 엔비디아의 진짜 해자가 바로 이 벽이고요.
+
+    [다음] 이 벽을 넘은 사례가 딱 하나 있습니다. 구글 TPU예요. 그러니까 불가능한 일은 아니라는 거죠.
+  </aside>
+</section>
+
+<!-- 45 오늘의 요약 (다음 키: 1 CUDA는 해자'였다', 2 엔비디아의 진짜 해자, 3 NPU의 진짜 관문) -->
+<section class="slide content s45" data-steps="3">
+  <h2>오늘의 요약</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <ol class="sum">
+      <li class="mark" data-at="1"><span class="no">01</span><p data-at="1">CUDA는 해자<em>'였다'</em> <span class="d">— AI가 포팅 장벽을 낮추는 중</span></p></li>
+      <li class="mark" data-at="2"><span class="no">02</span><p data-at="2">엔비디아의 진짜 해자 = <em>검증된 데이터센터 풀스택</em></p></li>
+      <li class="mark" data-at="3"><span class="no">03</span><p data-at="3">NPU의 진짜 관문 = <span class="d">칩 성능이 아니라,</span> <em>대규모 검증</em></p></li>
+    </ol>
+  </div>
+  <aside class="notes">
+    정리하겠습니다.
+
+    [다음] 첫째, CUDA는 엔비디아를 만든 일등 공신이지만, 해자로서의 힘은 점점 약해지고 있어요.
+
+    [다음] 둘째, 엔비디아의 진짜 해자는 데이터센터 전체를 만들고, 묶고, 초대형 규모로 검증해 온 경험이에요. 엔비디아는 데이터센터 회사입니다.
+
+    [다음] 셋째, 엔비디아를 쫓는 칩들은 구조적으로 분명한 강점이 있어요. 남은 건 대규모 검증이라는 벽이고, 그 벽을 누가 먼저 넘느냐가 앞으로 이 업계에서 제일 재밌는 관전 포인트가 될 겁니다.
+
+    감사합니다.
+  </aside>
+</section>
+
 <!-- 46 마무리 -->
 <section class="slide closing">
   <div class="logotype head"><span class="w">바쁘다 바빠</span><span class="g">AI 사회</span></div>
@@ -875,6 +1181,6 @@ int main() {
 </section>
 
 </div>
-<script src="assets/js/deck.js?v=20261130181859"></script>
+<script src="assets/js/deck.js?v=20261130182213"></script>
 </body>
 </html>
