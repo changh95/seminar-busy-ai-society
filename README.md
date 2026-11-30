@@ -128,13 +128,14 @@ cd animations
 - HBM 장 주가 그래프 자료: [네이버 금융](https://finance.naver.com/) 월봉 종가 (SK하이닉스 000660, 삼성전자 005930), 2023년 1월 ~ 2026년 11월 30일, 2026-11-30 장 마감 뒤 받음. 2023년 1월 종가를 1배로 맞춰 덱에서 SVG로 그림 (Yahoo Finance 월봉과 대조함)
 <!-- credits g39 -->
 - NPU 장 (`assets/img/npu/`)
-  - Google TPU v4 보드 사진 (`tpu-v4.jpg`, 가장자리를 잘라 씀): [TPU v4](https://commons.wikimedia.org/wiki/File:TPU_v4.png) · Norman P. Jouppi 외 (Google), “TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with Hardware Support for Embeddings”, [arXiv:2304.01433](https://arxiv.org/abs/2304.01433) · CC BY 4.0
+  - Google TPU 보드 사진 (`tpu-board.jpg`, 40장) · 발표자 제공 · 자유 라이선스 아님
   - 플레이어 로고 (화면에서는 흰색 단색으로 바꿔 보여 줌)
     - Groq: [Groq logo](https://commons.wikimedia.org/wiki/File:Groq_logo.svg) · Avivweinstein · CC BY-SA 4.0
     - Cerebras: [Cerebras logo](https://commons.wikimedia.org/wiki/File:Cerebras_logo.svg) · Cerebras Systems · 퍼블릭 도메인 (상표)
     - Meta: [Meta Platforms Inc. logo](https://commons.wikimedia.org/wiki/File:Meta_Platforms_Inc._logo.svg) · Meta Platforms · 퍼블릭 도메인 (상표)
     - Microsoft: [Microsoft logo (2012)](https://commons.wikimedia.org/wiki/File:Microsoft_logo_(2012).svg) · Microsoft · 퍼블릭 도메인 (상표)
-    - SambaNova, Tenstorrent 는 Commons 에 로고 파일이 없어 글자(Space Grotesk)로 적음
+    - Tenstorrent: tenstorrent.com 머리글 로고 SVG (`tenstorrent.svg`, 글자색만 흰색으로 바꿈)
+    - SambaNova 는 Commons 에 로고 파일이 없어 글자(Space Grotesk)로 적음
   - OpenAI Jalapeño vs GB300 그래프 (`jalapeno-vs-gb300.jpg`) · 발표자 제공 (GB300 수치: SemiAnalysis InferenceX, 2026년 7월) · 자유 라이선스 아님
 <!-- credits g29 -->
 - 데이터센터 장 (`assets/img/datacenter/`, 29~33장)

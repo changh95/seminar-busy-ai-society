@@ -125,8 +125,19 @@
   function applyStep(s, n) {
     s.setAttribute("data-step", n);
     [].forEach.call(s.querySelectorAll("[data-at]"), function (e) {
-      e.classList.toggle("shown", parseInt(e.getAttribute("data-at"), 10) <= n);
+      var was = e.classList.contains("shown"), now = parseInt(e.getAttribute("data-at"), 10) <= n;
+      e.classList.toggle("shown", now);
+      /* 단계 안에 든 영상: 그 단계가 나타날 때 처음부터 재생, 사라지면 멈춤 */
+      if (was === now || !s.classList.contains("on")) return;
+      [].forEach.call(e.querySelectorAll("video[data-autoplay]"), function (v) {
+        if (now) { try { v.currentTime = 0; } catch (err) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else { v.pause(); try { v.currentTime = 0; } catch (err) {} }
+      });
     });
+  }
+  function hiddenStep(v) {
+    var a = v.closest("[data-at]");
+    return a && !a.classList.contains("shown");
   }
 
   /* ---------- 영상: <video data-autoplay muted playsinline> 는 장에 들어올 때 처음부터 재생 ---------- */
@@ -135,6 +146,7 @@
       [].forEach.call(s.querySelectorAll("video"), function (v) {
         if (i !== cur) { v.pause(); return; }
         if (!entered || !v.hasAttribute("data-autoplay")) return;
+        if (hiddenStep(v)) { v.pause(); return; }
         if (atEnd && v.duration) { v.pause(); v.currentTime = v.duration; return; }
         try { v.currentTime = 0; } catch (err) {}
         var p = v.play(); if (p && p.catch) p.catch(function () {});

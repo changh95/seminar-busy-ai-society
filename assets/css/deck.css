@@ -677,10 +677,10 @@ body.overview .s39 .card .rv { opacity: 1; }
 body.overview .s39 .card .no { color: var(--lime); }
 
 /* ---------- 40 Google TPU: 사진 + 글머리 ---------- */
-.s40 .photo { position: absolute; left: 0; top: 0; width: 812px; height: 700px; border-radius: 10px; overflow: hidden; background: #FFF; }
-.s40 .photo img { width: 812px; height: 700px; object-fit: cover; }
+.s40 .photo { position: absolute; left: 0; top: 30px; width: 960px; height: 640px; border-radius: 10px; overflow: hidden; background: #FFF; }
+.s40 .photo img { width: 960px; height: 640px; object-fit: cover; }
 .s40 .photo .tag { position: absolute; left: 20px; top: 20px; padding: 8px 18px; border-radius: 8px; background: var(--ink); color: var(--lime); font-family: var(--f-label); font-weight: 700; font-size: 28px; line-height: 1.2; letter-spacing: .04em; white-space: nowrap; }
-.s40 .pts { position: absolute; left: 892px; top: 128px; width: 836px; }
+.s40 .pts { position: absolute; left: 1020px; top: 128px; width: 708px; }
 .s40 .pts > li { font-weight: 600; font-size: 44px; line-height: 1.6; white-space: nowrap; }
 .s40 .pts > li::before { top: 29px; width: 16px; height: 16px; }
 .s40 .pts b { font-family: var(--f-label); font-weight: 700; color: var(--lime); }
@@ -734,6 +734,7 @@ body.overview .s39 .card .no { color: var(--lime); }
 .s42 .logo.cerebras { height: 66px; }
 .s42 .logo.meta { height: 36px; }
 .s42 .logo.ms { height: 38px; }
+.s42 .logo.tt { height: 56px; }
 .s42 .prod { font-family: var(--f-label); font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: .02em; color: var(--soft); white-space: nowrap; }
 .s42 .wm { font-family: var(--f-label); font-weight: 700; font-size: 48px; line-height: 1; letter-spacing: -.01em; color: var(--white); white-space: nowrap; }
 .s42 .pair { flex-direction: column; align-items: flex-start; gap: 16px; }
