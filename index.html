@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Crect x='14' y='14' width='16' height='16' fill='%23C6FF00'/%3E%3Crect x='14' y='40' width='36' height='6' fill='%23C6FF00'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/GasoekOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansKR-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/deck.css?v=20261130155234">
+<link rel="stylesheet" href="assets/css/deck.css?v=20261130155432">
 </head>
 <body>
 <!--
@@ -392,6 +392,28 @@
   </aside>
 </section>
 
+<!-- 13 그래픽스 연산 = 대부분 벡터 연산, FP32 (manim 영상: animations/graphics_ops.py) -->
+<section class="slide content">
+  <h2>그래픽스 연산 = 대부분 벡터 연산, FP32</h2>
+  <div class="accent"></div>
+  <div class="body gfx-ops">
+    <div class="vid" style="width: 1728px; height: 560px;">
+      <video data-autoplay muted playsinline preload="auto" src="assets/video/graphics-ops.mp4" aria-label="픽셀 색 벡터에 같은 연산을 한꺼번에 적용하고, 0.7을 FP32 32비트로 나타낸 뒤, 데이터가 CUDA 코어들로 들어가 동시에 계산되는 애니메이션"></video>
+      <img class="poster" src="assets/video/graphics-ops.jpg" alt="">
+    </div>
+    <p class="takeaway">이걸 잘하는 게 <em>CUDA 코어</em></p>
+  </div>
+  <aside class="notes">
+    그런데 이런 그래픽스 연산은 대부분 벡터 연산이에요. 행렬 연산도 있긴 하지만요.
+
+    그리고 그래픽스 연산에서는 보통 FP32라는 데이터를 많이 씁니다. 소수점 숫자를 32비트로 표현하는 방식이에요.
+
+    이 FP32 벡터 연산을 잘하게 만든 게 바로 GPU에 들어 있는 'CUDA 코어'입니다.
+
+    요즘엔 '텐서 코어'라는 얘기도 많이 하죠. 그런데 그 전에 GPU 구조부터 먼저 말씀드릴게요.
+  </aside>
+</section>
+
 <!-- 14 GPU 구조: VRAM → L2 → SM (다음 키: 1 L2, 2 SM, 3 L1, 4 데이터 흐름) -->
 <section class="slide content gpu-flow" data-steps="4">
   <h2>GPU 구조: VRAM → L2 → SM</h2>
@@ -695,6 +717,6 @@ c = a @ b
 </section>
 
 </div>
-<script src="assets/js/deck.js?v=20261130155234"></script>
+<script src="assets/js/deck.js?v=20261130155432"></script>
 </body>
 </html>

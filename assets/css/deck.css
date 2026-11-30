@@ -325,6 +325,9 @@ body.overview .arcs path { stroke-dashoffset: 0; transition: none; }
 .gpu-game .fact .big { font-family: var(--f-label); font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -0.01em; color: var(--lime); }
 .gpu-game .vid { position: absolute; left: 768px; top: 40px; }
 
+/* 13장: 그래픽스 연산 영상 + 요점 */
+.gfx-ops .takeaway { position: absolute; left: 0; bottom: 0; width: 100%; padding: 26px 0 4px; border-top: 2px solid var(--rule); font-weight: 700; font-size: 44px; line-height: 1.4; white-space: nowrap; }
+
 /* 14장: GPU 구조 (SVG) — 1 L2, 2 SM, 3 L1, 4 데이터 흐름 */
 .gpu-arch { display: block; width: 1728px; height: 700px; overflow: visible; }
 .gpu-arch text { font-family: var(--f-label); font-weight: 700; font-size: 40px; fill: var(--white); text-anchor: middle; }
