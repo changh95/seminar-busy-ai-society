@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Crect x='14' y='14' width='16' height='16' fill='%23C6FF00'/%3E%3Crect x='14' y='40' width='36' height='6' fill='%23C6FF00'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/GasoekOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansKR-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/deck.css?v=20261130183022">
+<link rel="stylesheet" href="assets/css/deck.css?v=20261130183231">
 </head>
 <body>
 <!--
@@ -1121,44 +1121,35 @@ int main() {
   </aside>
 </section>
 
-<!-- 32 에이전틱 AI에 필요한 것들 (다음 키: 1 CPU 팜, 2 스토리지 서버, 3 DPU, 4 GPU가 놀지 않게) -->
+<!-- 32 에이전틱 AI에 필요한 것들 (NVIDIA 스케일인 그림 위에 짚기 · 다음 키: 1 CPU 팜, 2 스토리지 서버, 3 DPU, 4 GPU가 놀지 않게) -->
 <section class="slide content s32" data-steps="4">
   <h2>에이전틱 AI에 필요한 것들</h2>
   <div class="accent"></div>
   <div class="body">
     <div class="tasks">
       <span class="lead">에이전틱 AI가 하는 일</span>
-      <span class="chip">코드 실행<i class="hl" data-at="1"></i></span>
-      <span class="chip">컨테이너<i class="hl" data-at="1"></i></span>
-      <span class="chip">파일 생성<i class="hl" data-at="2"></i></span>
-      <span class="chip">이미지 생성<i class="hl" data-at="2"></i></span>
+      <span class="chip">코드 실행</span><span class="chip">컨테이너</span><span class="chip">파일 생성</span><span class="chip">이미지 생성</span>
     </div>
-    <div class="gpu">
-      <div class="name"><span class="label">GPU CLUSTER</span><b>GPU 클러스터</b></div>
-      <div class="tiles idle" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i><i style="--i:72"></i><i style="--i:73"></i><i style="--i:74"></i></div>
-      <div class="tiles lit" data-at="4" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i><i style="--i:72"></i><i style="--i:73"></i><i style="--i:74"></i></div>
+    <div class="fig">
+      <img src="assets/img/datacenter/nv-scale-in-agentic.jpg" alt="NVIDIA 네트워크 구성도: 위쪽 Scale-Out 스위치, 가운데 Scale-Up 으로 묶인 GPU 세 묶음(ConnectX, BlueField), 아래 Scale-In 스위치에 BlueField 를 거쳐 Agentic CPU, Agentic Storage, Cloud Services, Cloud Security, WAN Access, Data Center Orchestration 이 연결됨">
+      <svg class="marks" viewBox="0 0 2000 1131" aria-hidden="true">
+        <g class="m m-cpu" data-at="1"><rect x="104" y="842" width="240" height="246" rx="14"/><rect class="in" x="104" y="842" width="240" height="246" rx="14"/></g>
+        <g class="m m-st" data-at="2"><rect x="337" y="842" width="241" height="246" rx="14"/><rect class="in" x="337" y="842" width="241" height="246" rx="14"/></g>
+        <g class="m m-bf" data-at="3">
+          <rect x="190" y="796" width="67" height="67" rx="8"/><rect class="in" x="190" y="796" width="67" height="67" rx="8"/><rect x="423" y="796" width="69" height="67" rx="8"/><rect class="in" x="423" y="796" width="69" height="67" rx="8"/><rect x="657" y="796" width="69" height="67" rx="8"/><rect class="in" x="657" y="796" width="69" height="67" rx="8"/>
+          <rect x="891" y="796" width="69" height="67" rx="8"/><rect class="in" x="891" y="796" width="69" height="67" rx="8"/><rect x="1125" y="796" width="69" height="67" rx="8"/><rect class="in" x="1125" y="796" width="69" height="67" rx="8"/><rect x="1359" y="796" width="69" height="67" rx="8"/><rect class="in" x="1359" y="796" width="69" height="67" rx="8"/>
+        </g>
+        <g class="m m-gpu" data-at="4">
+          <rect x="182" y="252" width="324" height="352" rx="16"/><rect class="in" x="182" y="252" width="324" height="352" rx="16"/><rect x="687" y="252" width="324" height="352" rx="16"/><rect class="in" x="687" y="252" width="324" height="352" rx="16"/><rect x="1192" y="252" width="324" height="352" rx="16"/><rect class="in" x="1192" y="252" width="324" height="352" rx="16"/>
+        </g>
+      </svg>
     </div>
-    <p class="need-lead" data-at="1">필요한 것</p>
-    <div class="sup cpu" data-at="1">
-      <i class="post"></i>
-      <div class="pic"><img src="assets/img/datacenter/nv-cpu-server-tray.jpg" alt="CPU 서버 트레이: CPU 두 개를 메모리 모듈이 둘러싸고, 앞쪽에 드라이브 칸"><span class="tag">CPU 서버 트레이</span></div>
-      <div class="txt"><h3>CPU 팜</h3><p>코드 실행,<br>컨테이너 띄우기</p></div>
-    </div>
-    <span class="plus p1" data-at="2">+</span>
-    <div class="sup st" data-at="2">
-      <i class="post"></i>
-      <svg class="ic" viewBox="0 0 88 88" aria-hidden="true"><ellipse cx="44" cy="18" rx="30" ry="10"/><path d="M14 18 V70 A30 10 0 0 0 74 70 V18"/><path d="M14 36 A30 10 0 0 0 74 36"/><path d="M14 53 A30 10 0 0 0 74 53"/></svg>
-      <h3>스토리지 서버</h3>
-      <p>만든 결과물 저장</p>
-    </div>
-    <span class="plus p2" data-at="3">+</span>
-    <div class="sup dpu" data-at="3">
-      <i class="post"></i>
-      <svg class="ic" viewBox="0 0 88 88" aria-hidden="true"><rect class="die" x="22" y="22" width="44" height="44" rx="6"/><rect x="31" y="31" width="26" height="26" rx="3"/><path d="M32 22 V10 M44 22 V10 M56 22 V10 M32 66 V78 M44 66 V78 M56 66 V78 M22 32 H10 M22 44 H10 M22 56 H10 M66 32 H78 M66 44 H78 M66 56 H78"/></svg>
-      <h3>DPU</h3>
-      <p>네트워크 · 스토리지 · 보안을<br>CPU 대신 처리</p>
-    </div>
-    <p class="takeaway" data-at="4">GPU가 <em>놀지 않게</em> 받쳐 주는 것들</p>
+    <ol class="needs">
+      <li data-at="1"><div class="row"><b>CPU 팜</b><i>그림: Agentic CPU</i></div><span>코드 실행, 컨테이너 띄우기</span></li>
+      <li data-at="2"><div class="row"><b>스토리지 서버</b><i>그림: Agentic Storage</i></div><span>만든 결과물 저장</span></li>
+      <li data-at="3"><div class="row"><b>DPU</b><i>그림: BF = BlueField DPU</i></div><span>네트워크 · 스토리지 · 보안을 CPU 대신 처리</span></li>
+    </ol>
+    <p class="takeaway" data-at="4">GPU가 <em>놀지 않게</em><br>받쳐 주는 것들</p>
   </div>
   <aside class="notes">
     그리고 요즘은 에이전틱 AI 시대잖아요.
@@ -1775,6 +1766,6 @@ int main() {
 </section>
 
 </div>
-<script src="assets/js/deck.js?v=20261130183022"></script>
+<script src="assets/js/deck.js?v=20261130183231"></script>
 </body>
 </html>

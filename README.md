@@ -141,7 +141,7 @@ cd animations
   - 공랭 서버실 통로 (`g29-air-cooled-aisle.jpg`, 30장): [Datacenter cold aisle](https://commons.wikimedia.org/wiki/File:Datacenter_cold_aisle.jpg) · ItsNyoty · CC BY-SA 4.0 (잘라 씀)
   - 랙 뒷면 케이블 (`g29-rack-back-cables.jpg`, 31장): [Back of Rack](https://commons.wikimedia.org/wiki/File:Back_of_Rack_(147973192).jpg) (2006) · Kim Scarborough · CC BY-SA 2.0 (잘라 씀)
   - 액체 냉각 열 경로 인포그래픽 (`liquid-cooling-thermal-path.jpg`, 30장): 액체 냉각 열 경로 인포그래픽 · 발표자 제공 · 자유 라이선스 아님
-  - 스케일업·스케일아웃 네트워크 그림 (`nv-scale-up-out-in.jpg` 의 위쪽을 잘라 `g29-nv-scale-up-out-crop.jpg` 로 씀, 31장), CPU 서버 트레이 (`nv-cpu-server-tray.jpg`, 32장), 베라 루빈 랙 5종 (`nv-vera-rubin-racks.jpg`, 33장, 아래 영문 설명 줄은 가리고 한국어로 다시 붙임): NVIDIA 자료 그림 (발표자 제공), 자유 라이선스 아님
+  - 스케일업·스케일아웃 네트워크 그림 (`nv-scale-up-out-in.jpg` 의 위쪽을 잘라 `g29-nv-scale-up-out-crop.jpg` 로 씀, 31장), 베라 루빈 랙 5종 (`nv-vera-rubin-racks.jpg`, 33장, 아래 영문 설명 줄은 가리고 한국어로 다시 붙임): NVIDIA 자료 그림 (발표자 제공), 자유 라이선스 아님
   - 노드 격자·칩 카드·지원 서버 아이콘 등 나머지 그림은 덱에서 직접 그림
 <!-- credits g19 -->
 - CUDA 장 소프트웨어 스택 그림 (`assets/img/cuda/nv-cuda-stack.jpg`): NVIDIA CUDA 스택 그림 · NVIDIA 자료 (발표자 제공) · 자유 라이선스 아님. 덱에서 그 위에 공개/비공개 표시만 겹쳐 그림
@@ -150,3 +150,4 @@ cd animations
   - 맥미니 사진 (`g24-mac-mini-m4.jpg`): [M4 Mac mini](https://commons.wikimedia.org/wiki/File:M4_Mac_mini.jpg) (2024) · Kyu3a · CC BY-SA 4.0
   - 랙 사진 (`g24-gb200-nvl72-rack.jpg`): [Nvidia DGX GB200](https://commons.wikimedia.org/wiki/File:Nvidia_DGX_GB200.jpg) (2025, GB200 NVL72 랙. 화면에는 「사진: GB200 NVL72 랙」으로 표기) · Pokiiri · CC BY-SA 4.0
   - 늘어선 랙 사진 (`g24-alps-racks.jpg`): [CSCS Supercomputer Alps 1](https://commons.wikimedia.org/wiki/File:CSCS_Supercomputer_Alps_1.jpg) (스위스 CSCS 슈퍼컴퓨터 Alps. 화면에는 「사진: 슈퍼컴퓨터 Alps (스위스 CSCS)」로 표기) · Marco Abram, CSCS · CC BY-SA 3.0
+- 에이전틱 AI 장 네트워크 그림 (`assets/img/datacenter/nv-scale-in-agentic.jpg`, 32장): NVIDIA Scale-Up / Scale-Out / Scale-In 구성도 · NVIDIA 자료 (발표자 제공) · 자유 라이선스 아님
