@@ -234,6 +234,30 @@ body.overview .typing.tokens > span { animation: none; opacity: 1; background: v
 body.overview .vid video { display: none; }
 body.overview .vid .poster { display: block; }
 
+/* 7장: 분류 → 검출 → 분할 → 자율주행 (한 장면이 단계마다 바뀜) */
+.vision .flow span { color: #4A4A4A; transition: color .4s ease; }
+.vision .flow .f0, .vision[data-step="1"] .flow .f1, .vision[data-step="2"] .flow .f1, .vision[data-step="2"] .flow .f2,
+.vision[data-step="3"] .flow span { color: var(--white); }
+.vision:not([data-step]) .flow .f0, .vision[data-step="0"] .flow .f0, .vision[data-step="1"] .flow .f1, .vision[data-step="2"] .flow .f2, .vision[data-step="3"] .flow .f3 { color: var(--lime); }
+.vision-body .frame { position: absolute; left: 0; top: 0; width: 1040px; height: 684px; overflow: hidden; border-radius: 8px; background: var(--panel); }
+.vision-body .frame > img, .vision-body .frame > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.vision-body .boxes rect { fill: none; stroke: var(--lime); stroke-width: 8; }
+.vision-body .boxes rect.tag { fill: var(--lime); stroke: none; }
+.vision-body .boxes text { font-family: var(--f-body); font-weight: 700; font-size: 46px; fill: var(--ink); }
+.vision-body .boxes.shown rect:not(.tag) { animation: box-in .6s ease both; }
+@keyframes box-in { from { opacity: 0; transform: scale(1.06); transform-origin: center; transform-box: fill-box; } to { opacity: 1; transform: none; } }
+.cls-chip { position: absolute; left: 28px; top: 28px; padding: 14px 26px; border-radius: 12px; background: rgba(11, 11, 11, .82); font-weight: 700; font-size: 40px; line-height: 1.2; color: var(--lime); white-space: nowrap; transition: opacity .4s ease; }
+.cls-chip span { display: block; margin-bottom: 4px; font-weight: 600; font-size: 28px; color: var(--soft); }
+.vision[data-step="1"] .cls-chip, .vision[data-step="2"] .cls-chip, .vision[data-step="3"] .cls-chip { opacity: 0; }
+.vision-body .stages { position: absolute; left: 1104px; top: 0; width: 624px; height: 684px; }
+.vision-body .stage { position: absolute; left: 0; top: 0; width: 100%; padding-top: 28px; border-top: 2px solid var(--rule); opacity: 0; transition: opacity .4s ease; }
+.vision-body .stage .label { font-size: 28px; }
+.vision-body .stage h3 { margin-top: 22px; font-weight: 700; font-size: 72px; line-height: 1.2; color: var(--white); }
+.vision-body .stage p { margin-top: 22px; font-size: 40px; line-height: 1.5; color: var(--soft); }
+.vision:not([data-step]) .s0, .vision[data-step="0"] .s0, .vision[data-step="1"] .s1, .vision[data-step="2"] .s2, .vision[data-step="3"] .s3 { opacity: 1; }
+body.overview .vision .stage { opacity: 0; }
+body.overview .vision .s3 { opacity: 1; }
+
 /* 8장: 논문 첫 페이지 + 구조 그림 */
 .paper-pair { display: flex; justify-content: center; align-items: flex-start; gap: 140px; }
 .sheet .label { font-size: 28px; }
@@ -393,6 +417,9 @@ body.guides #guides { display: block; }
   .typing.tokens > span { animation: none !important; background: var(--tok-bg); }
   .arcs path { stroke-dashoffset: 0 !important; transition: none !important; }
   .tok.mark { border-color: var(--lime); }
+  .vision .stage { opacity: 0 !important; }
+  .vision .s3 { opacity: 1 !important; }
+  .vision .flow span { color: var(--white) !important; }
   .vid video { display: none !important; }
   .vid .poster { display: block !important; }
   .cores .hard, .cores .s1, .cores .m1 { opacity: 0 !important; }

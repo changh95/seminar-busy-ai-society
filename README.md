@@ -113,4 +113,8 @@ cd animations
 - 데이터 장 (`assets/img/data/`)
   - 카메라폰 사진: [CameraPhoneMpegMan](https://commons.wikimedia.org/wiki/File:CameraPhoneMpegMan.jpg) (2005년, 노키아 3650 계열) · Bill/MpegMan · CC BY-SA 3.0
   - 사진 수 인포그래픽: [Statista, Smartphones Cause Photography Boom](https://www.statista.com/chart/10913/number-of-photos-taken-worldwide/) · 자료 InfoTrends via Bitkom · CC BY-ND 3.0 (고치지 않고 그대로 씀)
+- 컴퓨터 비전 장 (`assets/img/vision/`)
+  - 분류·검출: [Socks the Cat and Buddy the Dog, White House South Lawn](https://commons.wikimedia.org/wiki/File:Photograph_of_Socks_the_Cat_and_Buddy_the_Dog_Sitting_on_the_South_Lawn_at_the_White_House_-_DPLA_-_dcec32109a44e47508996e08330075a6.jpg) · 미국 백악관 사진 · 퍼블릭 도메인 (검출 상자는 덱에서 직접 그림)
+  - 분할: [Segment Anything](https://github.com/facebookresearch/segment-anything) 예시 그림 · Meta AI · Apache 2.0
+  - 자율주행: [Autonomous-driving-Barcelona](https://commons.wikimedia.org/wiki/File:Autonomous-driving-Barcelona.jpg) · Eschenzweig · CC BY-SA 4.0
 - 트랜스포머 장 논문 첫 페이지와 구조 그림 (`assets/img/transformer/`): Vaswani et al., “Attention Is All You Need”, NIPS 2017, [arXiv:1706.03762](https://arxiv.org/abs/1706.03762). 논문에 적힌 대로 출처를 밝히는 조건으로 그림을 학술 목적에 씀

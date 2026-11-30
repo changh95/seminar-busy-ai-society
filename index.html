@@ -169,6 +169,43 @@
   </aside>
 </section>
 
+<!-- 7 분류 → 검출 → 분할 → 자율주행 (다음 키: 1 검출, 2 분할, 3 자율주행) -->
+<section class="slide content vision" data-steps="3">
+  <h2 class="flow"><span class="f0">분류</span> → <span class="f1">검출</span> → <span class="f2">분할</span> → <span class="f3">자율주행</span></h2>
+  <div class="accent"></div>
+  <div class="body vision-body">
+    <div class="frame">
+      <img class="v-classify" src="assets/img/vision/classify.jpg" alt="잔디밭에 앉은 강아지와 고양이">
+      <div class="cls-chip"><span>분류 결과</span>강아지 · 고양이</div>
+      <svg class="boxes" viewBox="0 0 1600 1053" preserveAspectRatio="xMidYMid slice" data-at="1" aria-label="강아지와 고양이 위치를 상자로 표시">
+        <rect x="150" y="325" width="690" height="355"/><g transform="translate(150 263)"><rect class="tag" width="200" height="62"/><text x="20" y="46">강아지</text></g>
+        <rect x="1265" y="465" width="280" height="395"/><g transform="translate(1265 403)"><rect class="tag" width="200" height="62"/><text x="20" y="46">고양이</text></g>
+      </svg>
+      <img class="v-segment" src="assets/img/vision/segment.jpg" alt="강아지, 그릇, 사람을 픽셀 단위로 색칠해 나눈 분할 결과" data-at="2">
+      <img class="v-drive" src="assets/img/vision/drive.jpg" alt="운전석 시점 도로 사진에 차, 사람, 자전거, 차선을 표시한 자율주행 인식 화면" data-at="3">
+    </div>
+    <div class="stages">
+      <div class="stage s0"><div class="label">CLASSIFICATION</div><h3>분류</h3><p>사진 속에 있는 게<br>강아지인지 고양이인지</p></div>
+      <div class="stage s1"><div class="label">DETECTION</div><h3>검출</h3><p>어느 부분이 강아지고<br>어느 부분이 고양이인지</p></div>
+      <div class="stage s2"><div class="label">SEGMENTATION</div><h3>분할</h3><p>어떤 픽셀이<br>강아지인지까지</p></div>
+      <div class="stage s3"><div class="label">PERCEPTION</div><h3>자율주행</h3><p>자동차 · 사람 · 차선 · 신호등<br>→ 초기 테슬라 오토파일럿</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    그렇게 나온 게, 사진 속에 있는 게 강아지인지 고양이인지 구분하는 '이미지 분류' 모델이었어요.
+
+    GPU로 신경망을 학습하면 굉장히 빨리 학습할 수 있고, 이렇게 학습한 신경망이 사람이 손으로 직접 설계한 분류 모델보다 훨씬 성능이 좋다는 게 입증됐어요. 그래서 그때부터 많은 사람들이 "다른 작업에서도 될까?" 하고 검증해 보기 시작합니다.
+
+    [다음] 예를 들면, 단순히 사진이 고양이인지 강아지인지 구분하는 게 아니라, 사진 안에 고양이랑 강아지가 같이 있으면 사진의 어느 부분이 고양이고 어느 부분이 강아지인지 찾을 수 있을까?
+
+    [다음] 나중에는 아예 어떤 픽셀이 고양이고 어떤 픽셀이 강아지인지까지 보게 됩니다.
+
+    [다음] 이게 더 발전해서, 이미지에서 자동차도 찾고, 사람도 찾고, 차선도 찾고, 신호등이 빨간불인지 초록불인지도 구분하게 되는데, 이런 걸 '컴퓨터 비전' 모델이라고 해요.
+
+    이런 것들을 모으면 자율주행의 초창기 모델이 됩니다. 테슬라가 2015~2016년에 내놓은 초기 오토파일럿이 바로 그거예요.
+  </aside>
+</section>
+
 <!-- 8 트랜스포머 등장 -->
 <section class="slide content">
   <h2>CNN · RNN → 트랜스포머</h2>
