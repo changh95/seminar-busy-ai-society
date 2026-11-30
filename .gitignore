@@ -6,3 +6,6 @@
 .venv/
 __pycache__/
 animations/media/
+
+# 슬라이드 미리보기 (작업용)
+_preview-*.html
