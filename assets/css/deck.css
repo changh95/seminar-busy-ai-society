@@ -177,6 +177,27 @@ body { -webkit-tap-highlight-color: transparent; touch-action: pinch-zoom; }
 .media figcaption { margin-top: 20px; font-size: 28px; line-height: 1.4; color: var(--soft); }
 .light .media figcaption { color: var(--cream-sub); }
 
+/* 3장: 신경망 소개 (MLP 그림 + 인물 + 요점) */
+.nn-intro { display: grid; grid-template-columns: 808px 1fr; grid-template-rows: 1fr auto; column-gap: 96px; }
+.nn-intro .takeaway { grid-column: 1 / -1; padding: 32px 0 4px; border-top: 2px solid var(--rule); font-weight: 700; font-size: 44px; line-height: 1.4; white-space: nowrap; }
+.mlp .label { font-size: 28px; }
+.mlp-svg { display: block; margin-top: 28px; overflow: visible; }
+.mlp-svg .edge { fill: none; stroke: #3C3C3C; stroke-width: 1.5; }
+.mlp-svg .edge.hot { stroke: var(--lime); stroke-width: 3.5; }
+.mlp-svg circle { stroke-width: 3; fill: var(--bg); }
+.mlp-svg .in { stroke: var(--white); }
+.mlp-svg .hid { stroke: var(--gray); fill: var(--panel); }
+.mlp-svg .out { stroke: var(--lime); }
+.mlp-svg circle.on { fill: var(--lime); stroke: var(--lime); }
+.mlp-svg text { font-family: var(--f-body); font-weight: 500; font-size: 28px; fill: var(--soft); text-anchor: middle; }
+
+/* 인물 사진 줄: <ul class="people"><li><img><b>이름</b><span>영문 이름</span></li></ul> */
+.people { list-style: none; display: flex; gap: 34px; align-self: center; }
+.people li { width: 252px; }
+.people img { display: block; width: 252px; height: 315px; object-fit: cover; border-radius: 6px; filter: grayscale(1) contrast(1.05); }
+.people b { display: block; margin-top: 20px; font-weight: 700; font-size: 34px; line-height: 1.3; color: var(--white); white-space: nowrap; }
+.people span { display: block; margin-top: 2px; font-family: var(--f-label); font-weight: 500; font-size: 28px; line-height: 1.3; color: var(--gray); white-space: nowrap; }
+
 /* ---------- 05 이미지 전체 .photo ---------- */
 .photo { background: #1C1C1C; }
 .photo > img.fill { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }

@@ -96,3 +96,7 @@ cd animations
 - 발표 템플릿 디자인: 공냥이 (GNWORKS)
 - 행사: 바쁘다 바빠 AI 사회 · ICT CoC
 - 글꼴: Gasoek One, IBM Plex Sans KR, Space Grotesk, JetBrains Mono — 모두 SIL Open Font License 1.1 (`assets/fonts/LICENSE-fonts.txt`)
+- 3장 인물 사진 (`assets/img/people/`, Wikimedia Commons 원본을 잘라 씀. 화면에서는 흑백으로 보여 줌)
+  - 제프리 힌튼: [Geoffrey Hinton in 2026](https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg) · Cmichel67 · CC BY-SA 4.0
+  - 얀 르쿤: [Laura Chaubard & Yann Le Cun - 2024](https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg) · Jérémy Barande / École polytechnique · CC BY-SA 2.0
+  - 요슈아 벤지오: [ICLR 2025 - Yoshua Bengio 02](https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg) · Xuthoria · CC BY-SA 4.0
