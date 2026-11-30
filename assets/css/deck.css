@@ -208,6 +208,17 @@ body.overview .slide [data-at]:not(.mark) { opacity: 1; transition: none; }
 .typing.shown > span { opacity: 1; transition: opacity 0s linear calc(var(--i) * 55ms + var(--d, 0s)); }
 .typing:not(.shown) { opacity: 1 !important; }
 body.overview .typing > span { opacity: 1; transition: none; }
+/* 토큰마다 채우기: <span class="typing tokens" data-sep="|">1| 더하기| 1|은</span> — 나타날 때 라임으로 번쩍, 이후 옅은 칸으로 토큰 경계가 보임 */
+.typing.tokens > span { white-space: pre; border-radius: 8px; padding: 2px 4px; margin: 0 1px; }
+.typing.tokens > span:nth-child(odd) { --tok-bg: rgba(198, 255, 0, .16); }
+.typing.tokens > span:nth-child(even) { --tok-bg: rgba(255, 255, 255, .10); }
+.typing.tokens.shown > span { transition: none; animation: tok-in .55s ease-out both; animation-delay: calc(var(--i) * 300ms + var(--d, 0s)); }
+@keyframes tok-in {
+  0% { opacity: 0; background: rgba(198, 255, 0, .7); color: var(--ink); }
+  35% { opacity: 1; background: rgba(198, 255, 0, .7); color: var(--ink); }
+  100% { opacity: 1; background: var(--tok-bg); color: var(--white); }
+}
+body.overview .typing.tokens > span { animation: none; opacity: 1; background: var(--tok-bg); }
 
 /* 8장: 논문 첫 페이지 + 구조 그림 */
 .paper-pair { display: flex; justify-content: center; align-items: flex-start; gap: 140px; }
@@ -309,6 +320,7 @@ body.guides #guides { display: block; }
    ========================================================================= */
 @media print {
   .slide [data-at]:not(.mark), .typing > span { opacity: 1 !important; transition: none !important; }
+  .typing.tokens > span { animation: none !important; background: var(--tok-bg); }
   .arcs path { stroke-dashoffset: 0 !important; transition: none !important; }
   .tok.mark { border-color: var(--lime); }
   @page { size: 1920px 1080px; margin: 0; }

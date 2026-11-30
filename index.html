@@ -207,15 +207,15 @@
   </aside>
 </section>
 
-<!-- 10 인스트럭트 → 챗봇 (다음 키: 1 답 채우기, 2 다음 질문, 3 답 채우기) -->
+<!-- 10 인스트럭트 → 챗봇 (다음 키: 1 답을 토큰마다 채우기, 2 다음 질문, 3 답 채우기) -->
 <section class="slide content chat" data-steps="3">
   <h2>챗봇 → ChatGPT</h2>
   <div class="accent"></div>
   <div class="body chat-body">
     <div class="turn q"><div class="who">질문</div><p class="bubble">1 더하기 1은 뭐야?</p></div>
-    <div class="turn a"><div class="who">답변 · <em>AI가 채우는 빈칸</em></div><p class="bubble blank"><span class="typing" data-at="1">1 더하기 1은 2야.</span></p></div>
+    <div class="turn a"><div class="who">답변 · <em>AI가 채우는 빈칸</em></div><p class="bubble blank"><span class="typing tokens" data-sep="|" data-at="1">1| 더하기| 1|은| 2|야|.</span></p></div>
     <div class="turn q" data-at="2"><div class="who">질문</div><p class="bubble">그럼 거기에 3을 더하면?</p></div>
-    <div class="turn a" data-at="2"><div class="who">답변 · <em>AI가 채우는 빈칸</em></div><p class="bubble blank"><span class="typing" data-at="3">2에 3을 더하면 5야.</span></p></div>
+    <div class="turn a" data-at="2"><div class="who">답변 · <em>AI가 채우는 빈칸</em></div><p class="bubble blank"><span class="typing tokens" data-sep="|" data-at="3">2|에| 3|을| 더하면| 5|야|.</span></p></div>
   </div>
   <aside class="notes">
     LLM은 원래 이렇게 사람이 쓴 글에서 빈칸을 채워 넣는 용도로 만들었는데, 이걸 '인스트럭트(instruct)'라는 형태로 바꿉니다.

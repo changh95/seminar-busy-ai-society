@@ -238,10 +238,12 @@
     if (e.clientX > window.innerWidth / 2) next(); else prev();
   });
 
-  /* ---------- 글자가 하나씩 써지는 효과: <span class="typing" data-at="1">…</span> ---------- */
+  /* ---------- 글자가 하나씩 써지는 효과: <span class="typing" data-at="1">…</span>
+     data-sep="|" 를 주면 글자 대신 | 로 나눈 덩어리(토큰)마다 나타남 ---------- */
   [].forEach.call(deck.querySelectorAll(".typing"), function (t) {
-    var chars = Array.from(t.textContent);
-    t.setAttribute("aria-label", t.textContent);
+    var sep = t.getAttribute("data-sep");
+    var chars = sep ? t.textContent.split(sep) : Array.from(t.textContent);
+    t.setAttribute("aria-label", chars.join(""));
     t.textContent = "";
     chars.forEach(function (c, i) {
       var sp = document.createElement("span");
