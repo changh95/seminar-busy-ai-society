@@ -150,4 +150,3 @@ cd animations
   - 맥미니 사진 (`g24-mac-mini-m4.jpg`): [M4 Mac mini](https://commons.wikimedia.org/wiki/File:M4_Mac_mini.jpg) (2024) · Kyu3a · CC BY-SA 4.0
   - 랙 사진 (`g24-gb200-nvl72-rack.jpg`): [Nvidia DGX GB200](https://commons.wikimedia.org/wiki/File:Nvidia_DGX_GB200.jpg) (2025, GB200 NVL72 랙. 화면에는 「사진: GB200 NVL72 랙」으로 표기) · Pokiiri · CC BY-SA 4.0
   - 늘어선 랙 사진 (`g24-alps-racks.jpg`): [CSCS Supercomputer Alps 1](https://commons.wikimedia.org/wiki/File:CSCS_Supercomputer_Alps_1.jpg) (스위스 CSCS 슈퍼컴퓨터 Alps. 화면에는 「사진: 슈퍼컴퓨터 Alps (스위스 CSCS)」로 표기) · Marco Abram, CSCS · CC BY-SA 3.0
-  - DeepSeek-V3/R1 프리필·디코드 구성 그림 (`deepseek-prefill-decode.jpg`) · 발표자 제공 (DeepSeek 공개 자료 기반) · 자유 라이선스 아님. 화면에서는 위쪽 머리말(제목·HW 줄)을 잘라 내고 보여 줌
