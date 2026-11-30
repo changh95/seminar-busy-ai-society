@@ -258,6 +258,56 @@
   </aside>
 </section>
 
+<!-- 14 CPU 코어 vs CUDA 코어 (다음 키: 1 어려운 문제, 2 쉬운 문제가 쏟아짐) -->
+<section class="slide content cores" data-steps="2">
+  <h2>CPU 코어 vs CUDA 코어</h2>
+  <div class="accent"></div>
+  <div class="body cores-body">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="kid-sym" viewBox="0 0 60 56"><circle cx="30" cy="15" r="10"/><path d="M13 44 C13 30 47 30 47 44"/><rect x="3" y="43" width="54" height="6" rx="2" fill="#8F8F8F" stroke="none"/><path d="M9 49 V56 M51 49 V56" fill="none" stroke="#8F8F8F"/></symbol>
+    </svg>
+    <div class="problem">
+      <div class="hard" data-at="1"><span class="tag">어려운 문제</span><code>x³ − 6x² + 11x − 6 = 0</code></div>
+      <div class="easy" data-at="2"><span class="tag">쉬운 문제</span><div class="stream-mask"><div class="stream"><span>1+1</span><span>1+2</span><span>1+3</span><span>1+4</span><span>1+5</span><span>1+6</span><span>1+7</span><span>1+8</span><span>1+9</span><span>2+1</span><span>2+2</span><span>2+3</span><span>2+4</span><span>2+5</span><span>2+6</span><span>2+7</span><span>2+8</span><span>2+9</span><span>3+1</span><span>3+2</span><span>3+3</span><span>3+4</span><span>3+5</span><span>3+6</span><span>3+7</span><span>3+8</span><span>3+9</span><span>1+1</span><span>1+2</span><span>1+3</span><span>1+4</span><span>1+5</span><span>1+6</span><span>1+7</span><span>1+8</span><span>1+9</span><span>2+1</span><span>2+2</span><span>2+3</span><span>2+4</span><span>2+5</span><span>2+6</span><span>2+7</span><span>2+8</span><span>2+9</span><span>3+1</span><span>3+2</span><span>3+3</span><span>3+4</span><span>3+5</span><span>3+6</span><span>3+7</span><span>3+8</span><span>3+9</span></div></div></div>
+    </div>
+    <div class="panel cpu">
+      <div class="label">CPU 코어</div>
+      <svg class="phd" viewBox="0 0 200 230" aria-label="학사모를 쓴 박사">
+        <path class="body" d="M28 228 C28 158 172 158 172 228"/>
+        <circle class="head" cx="100" cy="104" r="44"/>
+        <circle class="lens" cx="83" cy="106" r="11"/><circle class="lens" cx="117" cy="106" r="11"/><path class="lens" d="M94 106 H106"/>
+        <path class="cap-base" d="M62 64 V86 Q100 100 138 86 V64 Z"/>
+        <path class="cap" d="M100 26 L178 54 L100 82 L22 54 Z"/>
+        <path class="tassel" d="M100 54 L164 60 V96"/><rect class="tassel-end" x="158" y="94" width="12" height="16" rx="3"/>
+      </svg>
+      <div class="say s1" data-at="1" style="--d:.6s">x = 1, 2, 3 ✓</div>
+      <div class="say s2" data-at="2"><span style="--k:0">1+1=2</span><span style="--k:1">1+2=3</span><span style="--k:2">1+3=4</span><span style="--k:3">2+5=7</span><span style="--k:4">3+4=7</span><span style="--k:5">6+2=8</span><span style="--k:6">4+4=8</span><span style="--k:7">5+3=8</span></div>
+      <div class="meter m1" data-at="1" style="--d:.6s">금방 풂</div>
+      <div class="meter m2" data-at="2">한 번에 하나씩</div>
+    </div>
+    <div class="panel cuda">
+      <div class="label">CUDA 코어</div>
+      <div class="kids"><div class="kid" style="--i:0"><b class="q">?</b><b class="e">6+3</b><b class="a">9</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:1"><b class="q">?</b><b class="e">7+1</b><b class="a">8</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:2"><b class="q">?</b><b class="e">2+9</b><b class="a">11</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:3"><b class="q">?</b><b class="e">2+6</b><b class="a">8</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:4"><b class="q">?</b><b class="e">1+9</b><b class="a">10</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:5"><b class="q">?</b><b class="e">4+1</b><b class="a">5</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:6"><b class="q">?</b><b class="e">2+7</b><b class="a">9</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:7"><b class="q">?</b><b class="e">7+2</b><b class="a">9</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:8"><b class="q">?</b><b class="e">4+2</b><b class="a">6</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:9"><b class="q">?</b><b class="e">9+7</b><b class="a">16</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:10"><b class="q">?</b><b class="e">1+2</b><b class="a">3</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:11"><b class="q">?</b><b class="e">4+1</b><b class="a">5</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:12"><b class="q">?</b><b class="e">7+1</b><b class="a">8</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:13"><b class="q">?</b><b class="e">4+1</b><b class="a">5</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:14"><b class="q">?</b><b class="e">9+3</b><b class="a">12</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:15"><b class="q">?</b><b class="e">5+7</b><b class="a">12</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:16"><b class="q">?</b><b class="e">3+9</b><b class="a">12</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:17"><b class="q">?</b><b class="e">2+5</b><b class="a">7</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:18"><b class="q">?</b><b class="e">9+3</b><b class="a">12</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:19"><b class="q">?</b><b class="e">2+4</b><b class="a">6</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:20"><b class="q">?</b><b class="e">6+2</b><b class="a">8</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:21"><b class="q">?</b><b class="e">9+2</b><b class="a">11</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:22"><b class="q">?</b><b class="e">1+4</b><b class="a">5</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:23"><b class="q">?</b><b class="e">8+9</b><b class="a">17</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:24"><b class="q">?</b><b class="e">7+6</b><b class="a">13</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:25"><b class="q">?</b><b class="e">8+8</b><b class="a">16</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:26"><b class="q">?</b><b class="e">6+5</b><b class="a">11</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:27"><b class="q">?</b><b class="e">4+3</b><b class="a">7</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:28"><b class="q">?</b><b class="e">4+2</b><b class="a">6</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:29"><b class="q">?</b><b class="e">5+9</b><b class="a">14</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:30"><b class="q">?</b><b class="e">8+6</b><b class="a">14</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:31"><b class="q">?</b><b class="e">8+5</b><b class="a">13</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:32"><b class="q">?</b><b class="e">2+2</b><b class="a">4</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:33"><b class="q">?</b><b class="e">9+7</b><b class="a">16</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:34"><b class="q">?</b><b class="e">3+6</b><b class="a">9</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:35"><b class="q">?</b><b class="e">3+8</b><b class="a">11</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:36"><b class="q">?</b><b class="e">7+1</b><b class="a">8</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:37"><b class="q">?</b><b class="e">2+9</b><b class="a">11</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:38"><b class="q">?</b><b class="e">6+6</b><b class="a">12</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:39"><b class="q">?</b><b class="e">6+8</b><b class="a">14</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:40"><b class="q">?</b><b class="e">8+2</b><b class="a">10</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:41"><b class="q">?</b><b class="e">2+5</b><b class="a">7</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:42"><b class="q">?</b><b class="e">8+2</b><b class="a">10</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:43"><b class="q">?</b><b class="e">1+5</b><b class="a">6</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:44"><b class="q">?</b><b class="e">8+5</b><b class="a">13</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:45"><b class="q">?</b><b class="e">7+6</b><b class="a">13</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:46"><b class="q">?</b><b class="e">1+8</b><b class="a">9</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div><div class="kid" style="--i:47"><b class="q">?</b><b class="e">6+3</b><b class="a">9</b><svg viewBox="0 0 60 56"><use href="#kid-sym"/></svg></div></div>
+      <div class="meter m1" data-at="1" style="--d:1.2s">한참 걸림…</div>
+      <div class="meter m2" data-at="2" style="--d:1.1s">48문제를 한 번에</div>
+    </div>
+    <p class="takeaway">CPU 코어 = <em>박사 1명</em> / CUDA 코어 = <em>초등학생 수천 명</em></p>
+  </div>
+  <aside class="notes">
+    CUDA 코어는 FP32, FP16 연산에 특화되어 있어요. 목적 자체가 그래픽스 연산을 정말 잘하는 거고요.
+
+    코어 하나하나는 CPU 안에 있는 코어에 비하면 속도가 많이 떨어집니다.
+
+    비유하자면, CPU 코어는 박사급 한 명이고, CUDA 코어 하나는 초등학생이에요.
+
+    [다음] 그래서 CUDA 코어한테 복잡하고 다양한 일을 시키면 정말 못하고 느려요. [다음] 하지만 1 더하기 1, 2 더하기 3 같은 정말 간단한 일만 시킨다면? CUDA 코어를 엄청 많이 두면 수많은 연산을 한 번에 빨리 끝낼 수 있겠죠.
+
+    간단하고 쉬운 일을 하는 코어를 정말 많이 둔다. 이게 CUDA 코어, 그리고 GPU의 장점입니다. 수많은 CUDA 코어가 일을 나눠 받아서 한 번에 끝내 버리는 거죠.
+
+    그래서 GPU는 벡터 연산에 최적화되어 있다고 말씀드릴 수 있습니다.
+  </aside>
+</section>
+
 <!-- 02 간지 -->
 <section class="slide chapter">
   <div class="chapter-no">01</div>
