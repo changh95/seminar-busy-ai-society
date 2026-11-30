@@ -443,6 +443,26 @@ body.overview .cores .kid .a { opacity: 1; }
 .cuda-code .code { margin-top: 24px; height: 644px; max-height: none; padding: 30px 40px; font-size: 28px; line-height: 1.4;
   -webkit-mask-image: linear-gradient(#000 72%, transparent 100%); mask-image: linear-gradient(#000 72%, transparent 100%); }
 
+/* 18장: CUDA 생태계 쌓기 + 웃는 젠슨 황 'ㅋㅋㅋ' */
+.eco-body .stack { position: absolute; left: 0; top: 0; width: 1060px; height: 700px; list-style: none; display: flex; flex-direction: column; gap: 22px; }
+.eco-body .layer { flex: 1; display: flex; align-items: center; gap: 28px; padding: 0 32px; border: 2px solid var(--rule); border-radius: 14px; background: var(--panel); }
+.eco-body .layer b { flex: none; width: 250px; font-weight: 700; font-size: 34px; line-height: 1.2; color: var(--white); white-space: nowrap; }
+.eco-body .layer span { font-family: var(--f-label); font-weight: 500; font-size: 30px; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+.eco-body .layer.cuda { border-color: var(--lime); background: var(--lime); }
+.eco-body .layer.cuda b, .eco-body .layer.cuda span { color: var(--ink); }
+.eco-body .layer.cuda b { font-family: var(--f-label); font-size: 40px; letter-spacing: .02em; }
+.eco-body .layer.hw { border-color: var(--soft); }
+.eco-body .jensen { position: absolute; right: 0; top: 0; width: 585px; height: 700px; }
+.eco-body .jensen img { display: block; width: 585px; height: 700px; object-fit: cover; border-radius: 10px; }
+.eco-body .kkk { position: absolute; left: -110px; top: 34px; padding: 10px 26px 18px; border-radius: 24px 24px 24px 6px; background: var(--lime); color: var(--ink); font-family: var(--f-title); font-size: 96px; line-height: 1; letter-spacing: 2px; transform: rotate(-8deg); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); white-space: nowrap; }
+/* 장에 들어올 때: 아래층부터 쌓이고, 마지막에 'ㅋㅋㅋ' */
+.slide.eco.on .layer { animation: layer-up .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * .14s); }
+.slide.eco.on .jensen img { animation: fade-in .6s ease both .5s; }
+.slide.eco.on .kkk { animation: kkk-pop .45s cubic-bezier(.3, 1.6, .5, 1) both 1.3s; }
+@keyframes layer-up { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kkk-pop { from { opacity: 0; transform: rotate(-8deg) scale(.3); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
+
 /* ---------- 05 이미지 전체 .photo ---------- */
 .photo { background: #1C1C1C; }
 .photo > img.fill { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }

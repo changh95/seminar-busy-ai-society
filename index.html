@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Crect x='14' y='14' width='16' height='16' fill='%23C6FF00'/%3E%3Crect x='14' y='40' width='36' height='6' fill='%23C6FF00'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/GasoekOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansKR-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/deck.css?v=20261130161502">
+<link rel="stylesheet" href="assets/css/deck.css?v=20261130161542">
 </head>
 <body>
 <!--
@@ -600,6 +600,19 @@ int main() {
   </aside>
 </section>
 
+<!-- 18 CUDA 생태계 + 웃는 젠슨 황 -->
+<section class="slide content eco">
+  <h2>CUDA 생태계</h2>
+  <div class="accent"></div>
+  <div class="body eco-body">
+    <ul class="stack" aria-label="CUDA 생태계: 아래부터 NVIDIA GPU, CUDA, 라이브러리, 프레임워크, AI 서비스"><li class="layer app" style="--i:4"><b>AI 서비스 · 앱</b><span>LLM · 이미지 생성 · 자율주행 · 신약 개발</span></li><li class="layer fw" style="--i:3"><b>프레임워크</b><span>PyTorch · TensorFlow · JAX</span></li><li class="layer lib" style="--i:2"><b>라이브러리</b><span>cuBLAS · cuDNN · NCCL · TensorRT · CUTLASS</span></li><li class="layer cuda" style="--i:1"><b>CUDA</b><span>컴파일러(nvcc) · 런타임 · 드라이버</span></li><li class="layer hw" style="--i:0"><b>NVIDIA GPU</b><span>GeForce · RTX · H100 · B200</span></li></ul>
+    <figure class="jensen">
+      <img src="assets/img/people/jensen-huang.jpg" alt="활짝 웃는 젠슨 황 NVIDIA CEO">
+      <figcaption class="kkk">ㅋㅋㅋ</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- 02 간지 -->
 <section class="slide chapter">
   <div class="chapter-no">01</div>
@@ -716,6 +729,6 @@ c = a @ b
 </section>
 
 </div>
-<script src="assets/js/deck.js?v=20261130161502"></script>
+<script src="assets/js/deck.js?v=20261130161542"></script>
 </body>
 </html>

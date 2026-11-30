@@ -112,6 +112,7 @@ cd animations
   - 얀 르쿤: [Laura Chaubard & Yann Le Cun - 2024](https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg) · Jérémy Barande / École polytechnique · CC BY-SA 2.0
   - 요슈아 벤지오: [ICLR 2025 - Yoshua Bengio 02](https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg) · Xuthoria · CC BY-SA 4.0
 - AlexNet 장 구조 그림: Krizhevsky, Sutskever, Hinton, [“ImageNet Classification with Deep Convolutional Neural Networks”](https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html), NIPS 2012 의 Figure 2 를 덱에서 SVG로 다시 그림 (원본은 위쪽이 잘려 있음)
+- CUDA 생태계 장 젠슨 황 사진 (`assets/img/people/jensen-huang.jpg`): [Jensen Huang (cropped)](https://commons.wikimedia.org/wiki/File:Jensen_Huang_(cropped).jpg) (2023) · 인도 총리실(Press Information Bureau) · GODL-India
 - 데이터 장 (`assets/img/data/`)
   - 카메라폰 사진: [CameraPhoneMpegMan](https://commons.wikimedia.org/wiki/File:CameraPhoneMpegMan.jpg) (2005년, 노키아 3650 계열) · Bill/MpegMan · CC BY-SA 3.0
   - 사진 수 인포그래픽: [Statista, Smartphones Cause Photography Boom](https://www.statista.com/chart/10913/number-of-photos-taken-worldwide/) · 자료 InfoTrends via Bitkom · CC BY-ND 3.0 (고치지 않고 그대로 씀)
