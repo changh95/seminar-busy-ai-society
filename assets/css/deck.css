@@ -464,6 +464,167 @@ body.overview .cores .kid .a { opacity: 1; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes kkk-pop { from { opacity: 0; transform: rotate(-8deg) scale(.3); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
 
+/* ===== g34 시작 ===== */
+/* ===== 34장: GPU를 몇 개 쓸까? 속도 vs 비용 (개념 그래프, 숫자 없음) ===== */
+.s34 .s34-chart { position: absolute; left: 0; top: 0; width: 1728px; height: 590px; overflow: visible; }
+.s34 .s34-chart text { font-family: var(--f-body); }
+.s34 .axis { fill: none; stroke: var(--gray); stroke-width: 3; stroke-linecap: round; }
+.s34 .ax-title { font-weight: 700; font-size: 36px; fill: var(--white); }
+.s34 .ax-dir { font-weight: 600; font-size: 28px; fill: var(--gray); }
+.s34 .curve { fill: none; stroke: var(--white); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.s34 .end { fill: var(--bg); stroke: var(--soft); stroke-width: 3; }
+.s34 .lbl text { font-weight: 600; font-size: 38px; fill: var(--soft); paint-order: stroke; stroke: var(--bg); stroke-width: 14px; stroke-linejoin: round; }
+.s34 .lbl .hi { font-weight: 700; fill: var(--white); }
+.s34 .lbl .chip { fill: rgba(198, 255, 0, .18); stroke: var(--lime); stroke-width: 2.5; }
+.s34 .guide { fill: none; stroke: var(--lime); stroke-width: 2.5; stroke-dasharray: 6 9; opacity: .6; }
+.s34 .dot { fill: var(--lime); }
+.s34 .halo { fill: var(--lime); opacity: .22; }
+.s34 .q { font-family: var(--f-label) !important; font-weight: 700; font-size: 32px; fill: var(--ink); text-anchor: middle; }
+.slide.s34.on .halo { animation: s34-halo 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes s34-halo { 0%, 100% { transform: scale(.8); opacity: .3; } 50% { transform: scale(1.15); opacity: .12; } }
+.slide.s34.on .curve { animation: s34-draw 1.4s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes s34-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.s34 .ask { position: absolute; left: 0; bottom: 6px; width: 100%; padding: 22px 0 0; border-top: 2px solid var(--rule); font-weight: 700; font-size: 48px; line-height: 1.35; white-space: nowrap; text-align: center; }
+
+/* ===== 35장: 엔비디아의 진짜 해자 (세 겹 고리 + 세 줄) ===== */
+.s35 .s35-moat { position: absolute; left: 0; top: 30px; width: 640px; height: 640px; overflow: visible; }
+.s35 .ring { fill: none; stroke-width: 44; }
+.s35 .r1 { stroke: rgba(198, 255, 0, .85); }
+.s35 .r2 { stroke: rgba(198, 255, 0, .48); }
+.s35 .r3 { stroke: rgba(198, 255, 0, .24); }
+.s35 .chip rect { fill: var(--panel); stroke: var(--white); stroke-width: 4; }
+.s35 .chip .pins { fill: none; stroke: var(--gray); stroke-width: 6; stroke-linecap: round; }
+.s35 .chip text { font-family: var(--f-label); font-weight: 700; font-size: 40px; letter-spacing: .02em; fill: var(--white); text-anchor: middle; }
+.s35 .badge circle { fill: var(--bg); stroke: var(--lime); stroke-width: 4; }
+.s35 .badge text { font-family: var(--f-label); font-weight: 700; font-size: 30px; fill: var(--lime); text-anchor: middle; }
+.s35 .s35-list { position: absolute; left: 720px; top: 0; width: 1008px; height: 700px; list-style: none; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+.s35 .s35-list li { display: flex; gap: 32px; align-items: flex-start; padding: 30px 0 30px; border-top: 2px solid var(--rule); }
+.s35 .s35-list li:first-child { border-top: 0; }
+.s35 .s35-list .no { flex: none; width: 76px; font-family: var(--f-mono); font-weight: 500; font-size: 52px; line-height: 1.1; color: var(--lime); }
+.s35 .s35-list h3 { font-weight: 700; font-size: 42px; line-height: 1.3; color: var(--white); white-space: nowrap; }
+.s35 .s35-list p { margin-top: 12px; font-weight: 500; font-size: 30px; line-height: 1.4; color: var(--soft); white-space: nowrap; }
+.s35 .s35-list .pills { display: flex; gap: 14px; margin-top: 16px; }
+.s35 .s35-list .pills span { padding: 6px 20px; border: 2px solid var(--lime); border-radius: 999px; font-weight: 700; font-size: 30px; line-height: 1.25; color: var(--lime); }
+.s35 .ring.shown { animation: s35-ring .7s cubic-bezier(.2, .8, .2, 1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes s35-ring { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+body.overview .s35 .ring { animation: none; }
+
+/* ===== 37장: 초등학생(CUDA 코어)은 기다리고, 선생님(L2)은 창고(VRAM)에서 문제지를 실어 옴 ===== */
+.s37 .s37-scene { position: absolute; left: 0; top: 0; width: 1728px; height: 560px; overflow: visible; }
+.s37 .s37-scene text { font-family: var(--f-body); }
+.s37 .store .roof { fill: #1F1F1F; stroke: var(--soft); stroke-width: 3; stroke-linejoin: round; }
+.s37 .store .wall { fill: #1A1A1A; stroke: var(--soft); stroke-width: 3; }
+.s37 .store .door { fill: #0F0F0F; stroke: var(--gray); stroke-width: 2; }
+.s37 .store .stack rect { fill: var(--white); opacity: .9; }
+.s37 .store .big { font-family: var(--f-label); font-weight: 700; font-size: 44px; fill: var(--white); text-anchor: middle; }
+.s37 .store .sub { font-weight: 600; font-size: 28px; fill: var(--soft); text-anchor: middle; }
+.s37 .tb rect { fill: none; stroke: var(--lime); stroke-width: 2.5; }
+.s37 .tb text { font-weight: 700; font-size: 28px; fill: var(--lime); text-anchor: middle; }
+.s37 .road { fill: #171717; stroke: var(--rule); stroke-width: 2; }
+.s37 .lane { fill: none; stroke: #4A4A4A; stroke-width: 3; stroke-dasharray: 22 18; }
+.s37 .haul { transform: translate(760px, 448px) scale(1.25); }
+.s37 .tname { font-weight: 600; font-size: 28px; fill: var(--soft); text-anchor: middle; }
+.slide.s37.on .haul { animation: s37-haul 13s linear infinite; }
+@keyframes s37-haul {
+  0% { transform: translate(420px, 448px) scale(1.25); opacity: 0; }
+  5% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(1150px, 448px) scale(1.25); opacity: 0; }
+}
+.slide.s37.on .walker { animation: s37-bob .45s ease-in-out infinite alternate; }
+@keyframes s37-bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+.s37 .cart { fill: #262626; stroke: var(--soft); stroke-width: 3; }
+.s37 .papers rect { fill: var(--white); }
+.s37 .wheel { fill: var(--bg); stroke: var(--soft); stroke-width: 3; }
+.s37 .handle, .s37 .arm { fill: none; stroke: var(--white); stroke-width: 5; stroke-linecap: round; }
+.s37 .leg { fill: none; stroke: var(--white); stroke-width: 6; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 0; }
+.slide.s37.on .leg.a { animation: s37-step .45s ease-in-out infinite alternate; }
+.slide.s37.on .leg.b { animation: s37-step .45s ease-in-out infinite alternate-reverse; }
+@keyframes s37-step { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.s37 .torso, .s37 .head { fill: var(--panel); stroke: var(--white); stroke-width: 5; }
+.s37 .l2 { font-family: var(--f-label) !important; font-weight: 700; font-size: 28px; fill: var(--lime); text-anchor: middle; }
+.s37 .room { fill: rgba(21, 21, 21, .6); stroke: var(--rule); stroke-width: 2; }
+.s37 .room-label { font-family: var(--f-label) !important; font-weight: 700; font-size: 32px; letter-spacing: .08em; fill: var(--lime); }
+/* <use> 안쪽은 CSS 선택자가 닿지 않으므로 g 에 준 fill/stroke 를 물려받게 함 */
+.s37 .kids { fill: var(--panel); stroke: var(--soft); stroke-width: 3; stroke-linecap: round; }
+.slide.s37.on .kids { animation: s37-done 1.6s ease both; }
+@keyframes s37-done { 0%, 45% { stroke: var(--lime); } 100% { stroke: var(--soft); } }
+.s37 .waits { fill: var(--soft); }
+.s37 .waits use { animation: s37-blink 1.8s ease-in-out infinite; animation-delay: calc(var(--k) * -.37s); }
+@keyframes s37-blink { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.slide.s37.on .waits { animation: s37-in .5s ease both 1.2s; }
+@keyframes s37-in { from { opacity: 0; } to { opacity: 1; } }
+.s37 .zzz text { font-family: var(--f-label) !important; font-weight: 700; font-size: 30px; fill: var(--soft); }
+.s37 .zzz.shown text { animation: s37-z 2.6s ease-out infinite; animation-delay: calc(var(--k) * .5s + .8s); opacity: 0; }
+@keyframes s37-z { 0% { opacity: 0; transform: translate(0, 0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -34px); } }
+body.overview .s37 .zzz text { opacity: 1; animation: none; }
+.s37 .l1 rect { fill: rgba(198, 255, 0, .14); stroke: var(--lime); stroke-width: 2.5; }
+.s37 .l1 text { font-family: var(--f-label) !important; font-weight: 700; font-size: 30px; fill: var(--white); text-anchor: middle; }
+.s37 .sz { font-weight: 700; font-size: 34px; fill: var(--white); }
+.s37 .sz .k { font-family: var(--f-label); fill: var(--lime); }
+.s37 .punch { position: absolute; left: 0; bottom: 0; width: 100%; padding: 26px 0 4px; border-top: 2px solid var(--rule); font-weight: 700; font-size: 44px; line-height: 1.4; white-space: nowrap; }
+
+/* ===== 38장: HBM = 길을 넓힘 / 비쌈 / 삼성·SK하이닉스 주가 ===== */
+.s38 .s38-road { position: absolute; left: 0; top: 0; width: 800px; height: 340px; overflow: visible; }
+.s38 .blk rect { fill: var(--panel); stroke: var(--soft); stroke-width: 3; }
+.s38 .blk text { font-family: var(--f-body); font-weight: 700; font-size: 34px; fill: var(--white); text-anchor: middle; }
+.s38 .blk:nth-of-type(2) text { font-family: var(--f-label); font-size: 38px; }
+.s38 .rd { fill: #171717; stroke: var(--gray); stroke-width: 2; }
+.s38 .ln { fill: none; stroke: #3A3A3A; stroke-width: 2; stroke-dasharray: 16 14; }
+.s38 .pk { fill: var(--lime); animation: s38-run 3.6s linear infinite; animation-delay: calc(var(--k) * -1.2s); }
+.s38 .narrow .pk { animation-duration: 4.8s; animation-delay: calc(var(--k) * -2.4s); }
+@keyframes s38-run { from { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } to { transform: translateX(468px); opacity: 0; } }
+.s38 .narrow { opacity: 0; transition: opacity .3s ease; }
+.s38[data-step="0"] .narrow { opacity: 1; }
+.s38 .wide { transform-box: fill-box; transform-origin: center; transition: opacity .45s ease, transform 1.2s cubic-bezier(.3, .7, .2, 1); }
+.s38 .wide:not(.shown) { transform: scaleY(.155); }
+.s38 .wide:not(.shown) .ln, .s38 .wide:not(.shown) .pks { opacity: 0; }
+.s38 .wide .ln, .s38 .wide .pks { transition: opacity .4s ease .5s; }
+.s38 .hbm rect { fill: var(--lime); }
+.s38 .hbm text { font-family: var(--f-body); font-weight: 700; font-size: 28px; fill: var(--ink); text-anchor: middle; }
+.s38 .s38-cost { position: absolute; left: 0; top: 400px; width: 800px; }
+.s38 .s38-cost .eq { font-weight: 700; font-size: 56px; line-height: 1.2; white-space: nowrap; }
+.s38 .s38-cost .server { margin-top: 26px; font-weight: 600; font-size: 40px; line-height: 1.2; color: var(--soft); white-space: nowrap; }
+.s38 .s38-cost .server b { margin-left: 10px; font-weight: 700; font-size: 72px; color: var(--lime); vertical-align: -6px; }
+.s38 .s38-cost .vs { margin-top: 22px; font-weight: 500; font-size: 30px; line-height: 1.3; color: var(--gray); white-space: nowrap; }
+.s38 .s38-stock { position: absolute; left: 880px; top: 0; width: 848px; height: 700px; }
+.s38 .logos { display: flex; gap: 44px; height: 72px; }
+.s38 .it { display: flex; align-items: center; gap: 16px; }
+.s38 .lg { display: flex; align-items: center; padding: 0 22px; height: 72px; border-radius: 12px; background: #FFFFFF; }
+.s38 .lg img { display: block; width: auto; }
+.s38 .sw { display: block; width: 44px; height: 6px; border-radius: 3px; }
+.s38 .sw.sk { background: var(--lime); }
+.s38 .sw.ss { background: var(--white); }
+.s38 .s38-chart { position: absolute; left: 0; top: 78px; width: 848px; height: 540px; overflow: visible; }
+.s38 .s38-chart text { font-family: var(--f-label); font-weight: 600; font-size: 28px; fill: var(--gray); }
+.s38 .grid path { fill: none; stroke: var(--rule); stroke-width: 2; }
+.s38 .grid .base { stroke: #4A4A4A; stroke-dasharray: 6 8; }
+.s38 .yl text { text-anchor: end; }
+.s38 .xl text { text-anchor: middle; }
+.s38 .xaxis, .s38 .xl path { fill: none; stroke: var(--gray); stroke-width: 2; }
+.s38 .s38-chart .ln { stroke-dasharray: none; fill: none; stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+.s38 .s38-chart .ln.sk { stroke: var(--lime); }
+.s38 .s38-chart .ln.ss { stroke: var(--white); }
+.s38 .endpt.sk { fill: var(--lime); }
+.s38 .endpt.ss { fill: var(--white); }
+.s38 .s38-chart .endv { font-weight: 700; font-size: 34px; fill: var(--white); }
+.s38 .s38-stock.shown .ln { stroke-dasharray: 1; animation: s38-draw 1.8s cubic-bezier(.4, 0, .2, 1) both .2s; }
+@keyframes s38-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.s38 .src { position: absolute; left: 0; bottom: 0; width: 100%; font-size: 28px; line-height: 1.3; color: var(--gray); white-space: nowrap; }
+body.overview .s38 .narrow { opacity: 0 !important; }
+body.overview .s38 .wide { opacity: 1 !important; transform: none !important; }
+body.overview .s38 .wide .ln, body.overview .s38 .wide .pks { opacity: 1 !important; }
+body.overview .s38 .s38-stock .ln { animation: none; stroke-dasharray: none; }
+@media print {
+  .s34 .curve { animation: none !important; }
+  .s37 .zzz text { opacity: 1 !important; animation: none !important; }
+  .s38 .narrow { opacity: 0 !important; }
+  .s38 .wide { opacity: 1 !important; transform: none !important; }
+  .s38 .wide .ln, .s38 .wide .pks { opacity: 1 !important; }
+  .s38 .s38-stock .ln { animation: none !important; stroke-dasharray: none !important; }
+}
+/* ===== g34 끝 ===== */
+
 /* ---------- 05 이미지 전체 .photo ---------- */
 .photo { background: #1C1C1C; }
 .photo > img.fill { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }

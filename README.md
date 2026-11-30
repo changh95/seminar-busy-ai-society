@@ -122,3 +122,8 @@ cd animations
   - 자율주행: 테슬라 자율주행(FSD) 인식 화면 캡처 · 발표자가 고른 이미지 (자유 라이선스 아님, 원 출처 표기 필요)
 - GPU 장 사진 (`assets/img/gpu/`): [Asus Strix RTX 4090 operational corner view](https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090_operational_corner_view.jpg) · Benlisquare · CC BY-SA 4.0
 - 트랜스포머 장 논문 첫 페이지와 구조 그림 (`assets/img/transformer/`): Vaswani et al., “Attention Is All You Need”, NIPS 2017, [arXiv:1706.03762](https://arxiv.org/abs/1706.03762). 논문에 적힌 대로 출처를 밝히는 조건으로 그림을 학술 목적에 씀
+<!-- credits g34 -->
+- HBM 장 로고 (`assets/img/memory/`, 흰 바탕 칩 위에 그대로 씀)
+  - SK하이닉스: [SK Hynix.svg](https://commons.wikimedia.org/wiki/File:SK_Hynix.svg) · SK Hynix Inc. · Wikimedia Commons 표기 퍼블릭 도메인 (등록 상표)
+  - 삼성: [Samsung wordmark.svg](https://commons.wikimedia.org/wiki/File:Samsung_wordmark.svg) · Samsung · Wikimedia Commons 표기 퍼블릭 도메인 (등록 상표)
+- HBM 장 주가 그래프 자료: [네이버 금융](https://finance.naver.com/) 월봉 종가 (SK하이닉스 000660, 삼성전자 005930), 2023년 1월 ~ 2026년 11월 30일, 2026-11-30 장 마감 뒤 받음. 2023년 1월 종가를 1배로 맞춰 덱에서 SVG로 그림 (Yahoo Finance 월봉과 대조함)

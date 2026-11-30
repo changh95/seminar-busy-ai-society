@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Crect x='14' y='14' width='16' height='16' fill='%23C6FF00'/%3E%3Crect x='14' y='40' width='36' height='6' fill='%23C6FF00'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/GasoekOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansKR-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/deck.css?v=20261130175952">
+<link rel="stylesheet" href="assets/css/deck.css?v=20261130181808">
 </head>
 <body>
 <!--
@@ -625,106 +625,245 @@ int main() {
   </aside>
 </section>
 
-<!-- 02 간지 -->
-<section class="slide chapter">
-  <div class="chapter-no">01</div>
-  <div class="accent"></div>
-  <h2>여기에 장 제목을 입력하세요</h2>
-</section>
-
-<!-- 03 본문 다크 -->
-<section class="slide content">
-  <h2>여기에 제목을 입력하세요</h2>
+<!-- 34 GPU를 몇 개 쓸까? 속도 vs 비용 (다음 키: 1 양 끝 설명, 2 '어디에 점을 찍을 것인가') -->
+<section class="slide content s34" data-steps="2">
+  <h2>GPU를 몇 개 쓸까? 속도 vs 비용</h2>
   <div class="accent"></div>
   <div class="body">
-    <ul class="bullets">
-      <li>여기에 내용을 입력하세요</li>
-      <li>글머리 한 줄에는 내용 한 가지만 적어 주세요</li>
-      <li class="sub">본문 글자는 28px(14pt) 이상으로 써 주세요</li>
-      <li class="sub">그림과 표도 이 본문 영역 안에 놓아 주세요</li>
-    </ul>
+    <svg class="s34-chart" viewBox="0 0 1728 590" aria-label="개념 그래프: 가로축 사용자당 응답 속도(오른쪽일수록 빠름), 세로축 토큰당 비용(위로 갈수록 비쌈). GPU를 적게 쓰면 왼쪽 아래(싸지만 느림), 많이 쓰면 오른쪽 위(빠르지만 비쌈)로 이어지는 곡선 위를 점 하나가 오감">
+      <defs>
+        <marker id="s34-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#8F8F8F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      </defs>
+      <!-- 축 -->
+      <path class="axis" d="M150 520 V36" marker-end="url(#s34-arrow)"/>
+      <path class="axis" d="M150 520 H1694" marker-end="url(#s34-arrow)"/>
+      <text class="ax-title" x="180" y="56">토큰당 비용</text>
+      <text class="ax-dir" x="128" y="104" text-anchor="end">비쌈</text>
+      <text class="ax-dir" x="128" y="510" text-anchor="end">저렴</text>
+      <text class="ax-title" x="922" y="580" text-anchor="middle">사용자당 응답 속도</text>
+      <text class="ax-dir" x="156" y="566">느림</text>
+      <text class="ax-dir" x="1694" y="566" text-anchor="end">빠름</text>
+      <!-- 곡선: GPU 적게(왼쪽 아래) → 많이(오른쪽 위) -->
+      <path class="curve" pathLength="1" d="M230 470 C900 460 1350 380 1580 90"/>
+      <circle class="end" cx="230" cy="470" r="9"/>
+      <circle class="end" cx="1580" cy="90" r="9"/>
+      <!-- 양 끝 설명 -->
+      <g class="lbl" data-at="1">
+        <rect class="chip" x="232" y="384" width="26" height="26" rx="5"/>
+        <text x="276" y="408"><tspan class="hi">적게 쓸수록</tspan> → 싸지만 느림</text>
+      </g>
+      <g class="lbl" data-at="1">
+        <rect class="chip" x="828" y="60" width="26" height="26" rx="5"/><rect class="chip" x="860" y="60" width="26" height="26" rx="5"/><rect class="chip" x="892" y="60" width="26" height="26" rx="5"/><rect class="chip" x="924" y="60" width="26" height="26" rx="5"/><rect class="chip" x="828" y="92" width="26" height="26" rx="5"/><rect class="chip" x="860" y="92" width="26" height="26" rx="5"/><rect class="chip" x="892" y="92" width="26" height="26" rx="5"/><rect class="chip" x="924" y="92" width="26" height="26" rx="5"/>
+        <text x="1534" y="108" text-anchor="end"><tspan class="hi">GPU를 많이 쓸수록</tspan> → 빠르지만 비쌈</text>
+      </g>
+      <!-- 곡선 위를 오가는 점 + 두 축으로 내린 점선 -->
+      <g class="pt">
+        <path class="guide" d="M316.8 468.3 V520 M316.8 468.3 H152"><animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="linear" values="M316.8 468.3 V520 M316.8 468.3 H152;M317.6 468.2 V520 M317.6 468.2 H152;M320.2 468.2 V520 M320.2 468.2 H152;M324.6 468.1 V520 M324.6 468.1 H152;M330.7 467.9 V520 M330.7 467.9 H152;M338.4 467.7 V520 M338.4 467.7 H152;M347.9 467.4 V520 M347.9 467.4 H152;M359.0 467.1 V520 M359.0 467.1 H152;M371.7 466.7 V520 M371.7 466.7 H152;M386.1 466.2 V520 M386.1 466.2 H152;M402.0 465.6 V520 M402.0 465.6 H152;M419.4 465.0 V520 M419.4 465.0 H152;M438.2 464.2 V520 M438.2 464.2 H152;M458.5 463.3 V520 M458.5 463.3 H152;M480.1 462.2 V520 M480.1 462.2 H152;M503.0 461.1 V520 M503.0 461.1 H152;M527.1 459.7 V520 M527.1 459.7 H152;M552.4 458.2 V520 M552.4 458.2 H152;M578.8 456.4 V520 M578.8 456.4 H152;M606.1 454.4 V520 M606.1 454.4 H152;M634.5 452.2 V520 M634.5 452.2 H152;M663.6 449.7 V520 M663.6 449.7 H152;M693.6 447.0 V520 M693.6 447.0 H152;M724.2 443.9 V520 M724.2 443.9 H152;M755.4 440.5 V520 M755.4 440.5 H152;M787.1 436.7 V520 M787.1 436.7 H152;M819.2 432.5 V520 M819.2 432.5 H152;M851.7 427.9 V520 M851.7 427.9 H152;M884.3 422.9 V520 M884.3 422.9 H152;M917.1 417.4 V520 M917.1 417.4 H152;M949.8 411.5 V520 M949.8 411.5 H152;M982.5 405.1 V520 M982.5 405.1 H152;M1015.0 398.1 V520 M1015.0 398.1 H152;M1047.2 390.7 V520 M1047.2 390.7 H152;M1078.9 382.7 V520 M1078.9 382.7 H152;M1110.2 374.2 V520 M1110.2 374.2 H152;M1140.8 365.2 V520 M1140.8 365.2 H152;M1170.8 355.6 V520 M1170.8 355.6 H152;M1199.9 345.6 V520 M1199.9 345.6 H152;M1228.1 335.2 V520 M1228.1 335.2 H152;M1255.2 324.3 V520 M1255.2 324.3 H152;M1281.3 313.1 V520 M1281.3 313.1 H152;M1306.3 301.6 V520 M1306.3 301.6 H152;M1330.0 289.9 V520 M1330.0 289.9 H152;M1352.4 278.1 V520 M1352.4 278.1 H152;M1373.4 266.2 V520 M1373.4 266.2 H152;M1393.1 254.4 V520 M1393.1 254.4 H152;M1411.3 242.8 V520 M1411.3 242.8 H152;M1428.1 231.4 V520 M1428.1 231.4 H152;M1443.5 220.5 V520 M1443.5 220.5 H152;M1457.4 210.1 V520 M1457.4 210.1 H152;M1469.9 200.3 V520 M1469.9 200.3 H152;M1481.0 191.2 V520 M1481.0 191.2 H152;M1490.8 182.9 V520 M1490.8 182.9 H152;M1499.1 175.6 V520 M1499.1 175.6 H152;M1506.1 169.3 V520 M1506.1 169.3 H152;M1511.8 164.0 V520 M1511.8 164.0 H152;M1516.3 159.8 V520 M1516.3 159.8 H152;M1519.4 156.8 V520 M1519.4 156.8 H152;M1521.3 155.0 V520 M1521.3 155.0 H152;M1521.9 154.4 V520 M1521.9 154.4 H152;M1521.3 155.0 V520 M1521.3 155.0 H152;M1519.4 156.8 V520 M1519.4 156.8 H152;M1516.3 159.8 V520 M1516.3 159.8 H152;M1511.8 164.0 V520 M1511.8 164.0 H152;M1506.1 169.3 V520 M1506.1 169.3 H152;M1499.1 175.6 V520 M1499.1 175.6 H152;M1490.8 182.9 V520 M1490.8 182.9 H152;M1481.0 191.2 V520 M1481.0 191.2 H152;M1469.9 200.3 V520 M1469.9 200.3 H152;M1457.4 210.1 V520 M1457.4 210.1 H152;M1443.5 220.5 V520 M1443.5 220.5 H152;M1428.1 231.4 V520 M1428.1 231.4 H152;M1411.3 242.8 V520 M1411.3 242.8 H152;M1393.1 254.4 V520 M1393.1 254.4 H152;M1373.4 266.2 V520 M1373.4 266.2 H152;M1352.4 278.1 V520 M1352.4 278.1 H152;M1330.0 289.9 V520 M1330.0 289.9 H152;M1306.3 301.6 V520 M1306.3 301.6 H152;M1281.3 313.1 V520 M1281.3 313.1 H152;M1255.2 324.3 V520 M1255.2 324.3 H152;M1228.1 335.2 V520 M1228.1 335.2 H152;M1199.9 345.6 V520 M1199.9 345.6 H152;M1170.8 355.6 V520 M1170.8 355.6 H152;M1140.8 365.2 V520 M1140.8 365.2 H152;M1110.2 374.2 V520 M1110.2 374.2 H152;M1078.9 382.7 V520 M1078.9 382.7 H152;M1047.2 390.7 V520 M1047.2 390.7 H152;M1015.0 398.1 V520 M1015.0 398.1 H152;M982.5 405.1 V520 M982.5 405.1 H152;M949.8 411.5 V520 M949.8 411.5 H152;M917.1 417.4 V520 M917.1 417.4 H152;M884.3 422.9 V520 M884.3 422.9 H152;M851.7 427.9 V520 M851.7 427.9 H152;M819.2 432.5 V520 M819.2 432.5 H152;M787.1 436.7 V520 M787.1 436.7 H152;M755.4 440.5 V520 M755.4 440.5 H152;M724.2 443.9 V520 M724.2 443.9 H152;M693.6 447.0 V520 M693.6 447.0 H152;M663.6 449.7 V520 M663.6 449.7 H152;M634.5 452.2 V520 M634.5 452.2 H152;M606.1 454.4 V520 M606.1 454.4 H152;M578.8 456.4 V520 M578.8 456.4 H152;M552.4 458.2 V520 M552.4 458.2 H152;M527.1 459.7 V520 M527.1 459.7 H152;M503.0 461.1 V520 M503.0 461.1 H152;M480.1 462.2 V520 M480.1 462.2 H152;M458.5 463.3 V520 M458.5 463.3 H152;M438.2 464.2 V520 M438.2 464.2 H152;M419.4 465.0 V520 M419.4 465.0 H152;M402.0 465.6 V520 M402.0 465.6 H152;M386.1 466.2 V520 M386.1 466.2 H152;M371.7 466.7 V520 M371.7 466.7 H152;M359.0 467.1 V520 M359.0 467.1 H152;M347.9 467.4 V520 M347.9 467.4 H152;M338.4 467.7 V520 M338.4 467.7 H152;M330.7 467.9 V520 M330.7 467.9 H152;M324.6 468.1 V520 M324.6 468.1 H152;M320.2 468.2 V520 M320.2 468.2 H152;M317.6 468.2 V520 M317.6 468.2 H152;M316.8 468.3 V520 M316.8 468.3 H152"/></path>
+        <g class="pt-move" transform="translate(316.8 468.3)"><circle class="halo" r="34"/><circle class="dot" r="22"/><text class="q" y="11">?</text><animateTransform attributeName="transform" type="translate" dur="7s" repeatCount="indefinite" calcMode="linear" values="316.8 468.3;317.6 468.2;320.2 468.2;324.6 468.1;330.7 467.9;338.4 467.7;347.9 467.4;359.0 467.1;371.7 466.7;386.1 466.2;402.0 465.6;419.4 465.0;438.2 464.2;458.5 463.3;480.1 462.2;503.0 461.1;527.1 459.7;552.4 458.2;578.8 456.4;606.1 454.4;634.5 452.2;663.6 449.7;693.6 447.0;724.2 443.9;755.4 440.5;787.1 436.7;819.2 432.5;851.7 427.9;884.3 422.9;917.1 417.4;949.8 411.5;982.5 405.1;1015.0 398.1;1047.2 390.7;1078.9 382.7;1110.2 374.2;1140.8 365.2;1170.8 355.6;1199.9 345.6;1228.1 335.2;1255.2 324.3;1281.3 313.1;1306.3 301.6;1330.0 289.9;1352.4 278.1;1373.4 266.2;1393.1 254.4;1411.3 242.8;1428.1 231.4;1443.5 220.5;1457.4 210.1;1469.9 200.3;1481.0 191.2;1490.8 182.9;1499.1 175.6;1506.1 169.3;1511.8 164.0;1516.3 159.8;1519.4 156.8;1521.3 155.0;1521.9 154.4;1521.3 155.0;1519.4 156.8;1516.3 159.8;1511.8 164.0;1506.1 169.3;1499.1 175.6;1490.8 182.9;1481.0 191.2;1469.9 200.3;1457.4 210.1;1443.5 220.5;1428.1 231.4;1411.3 242.8;1393.1 254.4;1373.4 266.2;1352.4 278.1;1330.0 289.9;1306.3 301.6;1281.3 313.1;1255.2 324.3;1228.1 335.2;1199.9 345.6;1170.8 355.6;1140.8 365.2;1110.2 374.2;1078.9 382.7;1047.2 390.7;1015.0 398.1;982.5 405.1;949.8 411.5;917.1 417.4;884.3 422.9;851.7 427.9;819.2 432.5;787.1 436.7;755.4 440.5;724.2 443.9;693.6 447.0;663.6 449.7;634.5 452.2;606.1 454.4;578.8 456.4;552.4 458.2;527.1 459.7;503.0 461.1;480.1 462.2;458.5 463.3;438.2 464.2;419.4 465.0;402.0 465.6;386.1 466.2;371.7 466.7;359.0 467.1;347.9 467.4;338.4 467.7;330.7 467.9;324.6 468.1;320.2 468.2;317.6 468.2;316.8 468.3"/></g>
+      </g>
+    </svg>
+    <p class="ask" data-at="2">“어디에 <em>점</em>을 찍을 것인가”</p>
   </div>
+  <aside class="notes">
+    그리고 이걸 다 깔아 놓고 나서도 고민이 끝나지 않아요.
+
+    모델 하나를 서빙할 때 GPU를 몇 개 쓸까? [다음] 많이 쓰면 답변은 빨라지지만 토큰당 비용이 비싸지고, 적게 쓰면 싸지지만 느려집니다.
+
+    [다음] 고객이 만족하는 속도는 내면서, 비용은 최대한 낮추는 지점을 찾아야 하는 거죠. 이게 AI 회사들의 수익성을 결정합니다.
+  </aside>
 </section>
 
-<!-- 04 강조 문장 -->
-<section class="slide statement">
-  <div class="center-zone">
-    <p class="kicker">작은 머리글(선택)</p>
-    <h2>여기에 <em>강조할 문장</em>을<br>한두 줄로 입력하세요</h2>
-  </div>
-</section>
-
-<!-- 05 큰 숫자 -->
-<section class="slide stat">
-  <div class="center-zone">
-    <div class="num">42<small>%</small></div>
-    <p class="cap">큰 숫자 하나와 설명 한 줄로 보여 주세요</p>
-    <p class="cap sub">출처나 보충 설명(선택)</p>
-  </div>
-</section>
-
-<!-- 06 본문 다크 · 3단 비교 -->
-<section class="slide content">
-  <h2>나란히 비교하기</h2>
+<!-- 35 엔비디아의 진짜 해자 (다음 키: 1 소프트웨어, 2 초대형 규모 검증, 3 버그 잡은 경험) -->
+<section class="slide content s35" data-steps="3">
+  <h2>엔비디아의 진짜 해자</h2>
   <div class="accent"></div>
   <div class="body">
-    <div class="cols three">
-      <div class="col">
-        <h3>A</h3>
-        <p>비교할 대상을<br>나란히 놓을 때 쓰세요</p>
+    <svg class="s35-moat" viewBox="0 0 640 640" aria-label="가운데 NVIDIA 칩을 세 겹의 해자(고리)가 둘러쌈: 1 소프트웨어, 2 초대형 규모 검증, 3 버그를 잡아 온 경험">
+      <circle class="ring r3" data-at="3" cx="320" cy="320" r="282"/>
+      <circle class="ring r2" data-at="2" cx="320" cy="320" r="220"/>
+      <circle class="ring r1" data-at="1" cx="320" cy="320" r="158"/>
+      <g class="chip">
+        <path class="pins" d="M262 228 V208 M290 228 V208 M320 228 V208 M350 228 V208 M378 228 V208 M262 412 V432 M290 412 V432 M320 412 V432 M350 412 V432 M378 412 V432 M228 262 H208 M228 290 H208 M228 320 H208 M228 350 H208 M228 378 H208 M412 262 H432 M412 290 H432 M412 320 H432 M412 350 H432 M412 378 H432"/>
+        <rect x="228" y="228" width="184" height="184" rx="18"/>
+        <text x="320" y="332">NVIDIA</text>
+      </g>
+      <g class="badge" data-at="1"><circle cx="432" cy="208" r="27"/><text x="432" y="219">1</text></g>
+      <g class="badge" data-at="2"><circle cx="476" cy="164" r="27"/><text x="476" y="175">2</text></g>
+      <g class="badge" data-at="3"><circle cx="519" cy="121" r="27"/><text x="519" y="132">3</text></g>
+    </svg>
+    <ol class="s35-list">
+      <li data-at="1"><span class="no">01</span><div><h3>이 모든 걸 묶어서 돌리는 소프트웨어</h3><p class="pills"><span>오케스트레이션</span><span>모니터링</span><span>장애 대응</span></p></div></li>
+      <li data-at="2"><span class="no">02</span><div><h3>CoreWeave, Nebius 등에서 초대형 규모로 검증</h3><p>클라우드에서 수천수만 개 GPU로 실제로 돌려 봄</p></div></li>
+      <li data-at="3"><span class="no">03</span><div><h3>수많은 고객 환경에서 버그를 잡아 온 경험</h3><p>고객 요구 사항을 받아 가며 다듬어 옴</p></div></li>
+    </ol>
+  </div>
+  <aside class="notes">
+    자, 그럼 제가 생각하는 엔비디아의 진짜 해자를 말씀드릴게요.
+
+    [다음] 칩 7종류, 랙 5종류, 수천수만 개의 GPU. 이걸 전부 하나로 묶어서, 안정적으로, 효율적으로 돌리는 소프트웨어. [다음] 그리고 그 소프트웨어를 코어위브, 네비우스 같은 클라우드 회사들에서 실제로 초대형 규모로 돌려 보면서 검증하고, [다음] 수많은 고객의 요구 사항을 받아 가면서 버그를 잡아 온 경험.
+
+    이게 진짜 해자예요.
+
+    새로운 반도체 회사들이 정말 뚫고 싶어 하지만, 정말 뚫기 어려운 벽이 바로 이겁니다.
+  </aside>
+</section>
+
+<!-- 36 간지 03 · NVIDIA 게 섰거라 -->
+<section class="slide chapter s36">
+  <div class="chapter-no">03</div>
+  <div class="accent"></div>
+  <h2>‘NVIDIA 게 섰거라’</h2>
+  <p class="chapter-sub">TPU, NPU 등이 전부 무엇인가?</p>
+</section>
+
+<!-- 37 병목은 연산이 아니다: 초등학생 CUDA 코어는 기다리고, 선생님(L2)은 창고(VRAM)에서 문제지를 실어 오는 중 (다음 키: 1 요점, 2 L2·L1 크기) -->
+<section class="slide content s37" data-steps="2">
+  <h2>병목은 연산이 아니다</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <svg class="s37-scene" viewBox="0 0 1728 560" aria-label="왼쪽 멀리 창고(VRAM)에서 선생님(L2)이 수레에 문제지를 싣고 긴 길을 천천히 오는 중. 오른쪽 교실에서는 초등학생(CUDA 코어)들이 문제를 다 풀고 손 놓고 기다림">
+      <defs>
+        <symbol id="s37-kid" viewBox="0 0 60 56"><circle cx="30" cy="15" r="10"/><path d="M13 44 C13 30 47 30 47 44"/><rect x="3" y="43" width="54" height="6" rx="2" fill="#8F8F8F" stroke="none"/><path d="M9 49 V56 M51 49 V56" fill="none" stroke="#8F8F8F"/></symbol>
+        <symbol id="s37-wait" viewBox="0 0 48 28"><rect x="1.5" y="1.5" width="45" height="22" rx="11" fill="#262626" stroke="#4A4A4A" stroke-width="2"/><path d="M14 23 L10 28 L20 23" fill="#262626" stroke="none"/><circle class="d1" cx="14" cy="12.5" r="3"/><circle class="d2" cx="24" cy="12.5" r="3"/><circle class="d3" cx="34" cy="12.5" r="3"/></symbol>
+      </defs>
+      <!-- 창고 = VRAM -->
+      <g class="store">
+        <path class="roof" d="M8 176 L148 92 L288 176 Z"/>
+        <rect class="wall" x="26" y="176" width="244" height="284"/>
+        <rect class="door" x="84" y="318" width="128" height="142"/>
+        <g class="stack"><rect x="96" y="436" width="104" height="10"/><rect x="100" y="422" width="96" height="10"/><rect x="94" y="408" width="104" height="10"/><rect x="98" y="394" width="98" height="10"/><rect x="96" y="380" width="102" height="10"/><rect x="100" y="366" width="96" height="10"/></g>
+        <text class="big" x="148" y="244">VRAM</text>
+        <text class="sub" x="148" y="290">창고</text>
+      </g>
+      <g class="tb" data-at="2"><rect x="18" y="20" width="260" height="50" rx="25"/><text x="148" y="55">모델 웨이트 1TB+</text></g>
+      <!-- 긴 길 -->
+      <rect class="road" x="270" y="404" width="922" height="64"/>
+      <path class="lane" d="M282 436 H1180"/>
+      <!-- 선생님(L2)이 수레로 문제지를 실어 옴 (계속 반복) -->
+      <g class="haul">
+        <g class="walker">
+          <path class="handle" d="M-40 -46 L4 -66"/>
+          <rect class="cart" x="-156" y="-62" width="118" height="44" rx="6"/>
+          <g class="papers"><rect x="-148" y="-72" width="100" height="9"/><rect x="-144" y="-82" width="96" height="9"/><rect x="-150" y="-92" width="100" height="9"/><rect x="-146" y="-102" width="96" height="9"/></g>
+          <text class="l2" x="-97" y="-30">L2</text>
+          <circle class="wheel" cx="-132" cy="-12" r="12"/><circle class="wheel" cx="-62" cy="-12" r="12"/>
+          <path class="leg a" d="M12 -40 L4 0"/><path class="leg b" d="M28 -40 L36 0"/>
+          <path class="torso" d="M-2 -38 C-2 -90 42 -90 42 -38 Z"/>
+          <path class="arm" d="M8 -70 L2 -64"/>
+          <circle class="head" cx="20" cy="-104" r="16"/>
+          <text class="tname" x="20" y="-134">선생님</text>
+        </g>
+      </g>
+      <!-- 교실 = SM, 초등학생 = CUDA 코어 -->
+      <rect class="room" x="1192" y="16" width="536" height="510" rx="16"/>
+      <text class="room-label" x="1220" y="62">CUDA 코어</text>
+      <g class="kids">
+        <use href="#s37-kid" x="1238" y="132" width="60" height="56"/><use href="#s37-kid" x="1334" y="132" width="60" height="56"/><use href="#s37-kid" x="1430" y="132" width="60" height="56"/><use href="#s37-kid" x="1526" y="132" width="60" height="56"/><use href="#s37-kid" x="1622" y="132" width="60" height="56"/>
+        <use href="#s37-kid" x="1238" y="232" width="60" height="56"/><use href="#s37-kid" x="1334" y="232" width="60" height="56"/><use href="#s37-kid" x="1430" y="232" width="60" height="56"/><use href="#s37-kid" x="1526" y="232" width="60" height="56"/><use href="#s37-kid" x="1622" y="232" width="60" height="56"/>
+        <use href="#s37-kid" x="1238" y="332" width="60" height="56"/><use href="#s37-kid" x="1334" y="332" width="60" height="56"/><use href="#s37-kid" x="1430" y="332" width="60" height="56"/><use href="#s37-kid" x="1526" y="332" width="60" height="56"/><use href="#s37-kid" x="1622" y="332" width="60" height="56"/>
+      </g>
+      <g class="waits">
+        <use href="#s37-wait" x="1276" y="104" width="48" height="28" style="--k:0"/><use href="#s37-wait" x="1372" y="104" width="48" height="28" style="--k:3"/><use href="#s37-wait" x="1468" y="104" width="48" height="28" style="--k:1"/><use href="#s37-wait" x="1564" y="104" width="48" height="28" style="--k:4"/><use href="#s37-wait" x="1660" y="104" width="48" height="28" style="--k:2"/>
+        <use href="#s37-wait" x="1276" y="204" width="48" height="28" style="--k:2"/><use href="#s37-wait" x="1468" y="204" width="48" height="28" style="--k:0"/><use href="#s37-wait" x="1660" y="204" width="48" height="28" style="--k:3"/>
+        <use href="#s37-wait" x="1372" y="304" width="48" height="28" style="--k:1"/><use href="#s37-wait" x="1564" y="304" width="48" height="28" style="--k:4"/>
+      </g>
+      <g class="zzz" data-at="2">
+        <text x="1384" y="222" style="--k:0">z</text><text x="1576" y="222" style="--k:1">z</text><text x="1288" y="322" style="--k:2">z</text><text x="1480" y="322" style="--k:3">z</text><text x="1672" y="322" style="--k:4">z</text>
+      </g>
+      <!-- L1 = 교실 앞 작은 선반 -->
+      <g class="l1"><rect x="1212" y="412" width="150" height="48" rx="8"/><text x="1287" y="446">L1</text></g>
+      <!-- 크기 -->
+      <g class="sizes" data-at="2">
+        <text class="sz" x="731" y="530" text-anchor="middle"><tspan class="k">L2</tspan>: 100MB 남짓</text>
+        <text class="sz" x="1212" y="508"><tspan class="k">L1</tspan>: SM당 수백 KB</text>
+      </g>
+    </svg>
+    <p class="punch" data-at="1">연산기는 빠른데, <em>문제지 배달</em>이 느리다</p>
+  </div>
+  <aside class="notes">
+    자, 아까 GPU 안에 있던 초등학생들 기억나시죠?
+
+    텐서 코어, CUDA 코어. 이 연산기들의 성능은 정말 죽여줍니다. 그런데 실제로 LLM을 돌려 보면 병목은 연산이 아니에요.
+
+    [다음] 데이터를 연산기까지 가져오는 데 시간이 너무 오래 걸려요.
+
+    [다음] L1 메모리는 SM 하나당 수백 KB, L2도 100MB 남짓밖에 안 됩니다. 그런데 모델 웨이트는 1TB가 넘어요.
+
+    그러니까 L1에 있는 걸 다 쓰면 L2에서 가져오고, L2에 있는 걸 다 쓰면 VRAM에서 가져오고. 이걸 계속 반복하는 동안 초등학생들은 문제를 다 풀어 놓고 손 놓고 기다리는 거죠.
+  </aside>
+</section>
+
+<!-- 38 엔비디아의 해결책: 고속도로를 넓히자 → HBM (다음 키: 1 길이 넓어짐, 2 HBM = 비싸다, 3 삼성·SK하이닉스 주가) -->
+<section class="slide content s38" data-steps="3">
+  <h2>엔비디아의 해결책: 고속도로를 넓히자 → HBM</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <svg class="s38-road" viewBox="0 0 800 340" aria-label="메모리와 GPU 사이의 좁은 길이 여러 차로의 고속도로(HBM)로 넓어지고, 데이터가 한꺼번에 많이 오감">
+      <g class="blk"><rect x="0" y="50" width="150" height="270" rx="14"/><text x="75" y="198">메모리</text></g>
+      <g class="blk"><rect x="650" y="50" width="150" height="270" rx="14"/><text x="725" y="198">GPU</text></g>
+      <g class="narrow">
+        <rect class="rd" x="150" y="167" width="500" height="36"/>
+        <rect class="pk" x="158" y="177" width="16" height="16" rx="3" style="--k:0"/><rect class="pk" x="158" y="177" width="16" height="16" rx="3" style="--k:1"/>
+      </g>
+      <g class="wide" data-at="1">
+        <rect class="rd" x="150" y="68" width="500" height="234"/>
+        <path class="ln" d="M150 107 H650 M150 146 H650 M150 185 H650 M150 224 H650 M150 263 H650"/>
+        <g class="pks">
+          <rect class="pk" x="158" y="80" width="16" height="16" rx="3" style="--k:0"/><rect class="pk" x="158" y="80" width="16" height="16" rx="3" style="--k:1"/><rect class="pk" x="158" y="80" width="16" height="16" rx="3" style="--k:2"/>
+          <rect class="pk" x="158" y="119" width="16" height="16" rx="3" style="--k:0.55"/><rect class="pk" x="158" y="119" width="16" height="16" rx="3" style="--k:1.55"/><rect class="pk" x="158" y="119" width="16" height="16" rx="3" style="--k:2.55"/>
+          <rect class="pk" x="158" y="158" width="16" height="16" rx="3" style="--k:0.2"/><rect class="pk" x="158" y="158" width="16" height="16" rx="3" style="--k:1.2"/><rect class="pk" x="158" y="158" width="16" height="16" rx="3" style="--k:2.2"/>
+          <rect class="pk" x="158" y="197" width="16" height="16" rx="3" style="--k:0.8"/><rect class="pk" x="158" y="197" width="16" height="16" rx="3" style="--k:1.8"/><rect class="pk" x="158" y="197" width="16" height="16" rx="3" style="--k:2.8"/>
+          <rect class="pk" x="158" y="236" width="16" height="16" rx="3" style="--k:0.35"/><rect class="pk" x="158" y="236" width="16" height="16" rx="3" style="--k:1.35"/><rect class="pk" x="158" y="236" width="16" height="16" rx="3" style="--k:2.35"/>
+          <rect class="pk" x="158" y="275" width="16" height="16" rx="3" style="--k:0.65"/><rect class="pk" x="158" y="275" width="16" height="16" rx="3" style="--k:1.65"/><rect class="pk" x="158" y="275" width="16" height="16" rx="3" style="--k:2.65"/>
+        </g>
+      </g>
+      <g class="hbm" data-at="1"><rect x="262" y="8" width="276" height="48" rx="24"/><text x="400" y="43">HBM · 고대역폭 메모리</text></g>
+    </svg>
+    <div class="s38-cost" data-at="2">
+      <p class="eq">HBM = <em>비싸다</em></p>
+      <p class="server">GPU 서버 한 대 <b>수억~10억+</b></p>
+      <p class="vs">게이밍 GPU 한 장은 100만~200만 원</p>
+    </div>
+    <div class="s38-stock" data-at="3">
+      <div class="logos">
+        <span class="it"><i class="sw sk"></i><span class="lg"><img src="assets/img/memory/sk-hynix.svg" alt="SK hynix" style="height:52px"></span></span>
+        <span class="it"><i class="sw ss"></i><span class="lg"><img src="assets/img/memory/samsung-wordmark.svg" alt="Samsung" style="height:30px"></span></span>
       </div>
-      <div class="col">
-        <h3>B</h3>
-        <p>열은 2개나 3개가<br>보기 좋습니다</p>
-      </div>
-      <div class="col">
-        <h3>C</h3>
-        <ul class="bullets">
-          <li>글머리도 쓸 수 있어요</li>
-          <li>열마다 3줄 이하로</li>
-        </ul>
-      </div>
+      <svg class="s38-chart" viewBox="0 0 848 540" aria-label="SK하이닉스와 삼성전자 월말 종가, 2023년 1월을 1로 맞춘 로그 눈금 그래프. 2026년 11월 30일 기준 SK하이닉스 약 14배, 삼성전자 약 3.1배">
+        <g class="grid">
+          <path d="M90 359.2 H730 M90 248.4 H730 M90 164.6 H730 M90 80.8 H730"/>
+          <path class="base" d="M90 443 H730"/>
+        </g>
+        <g class="yl">
+          <text x="76" y="453">×1</text><text x="76" y="369">×2</text><text x="76" y="258">×5</text><text x="76" y="175">×10</text><text x="76" y="91">×20</text>
+        </g>
+        <path class="xaxis" d="M90 476 H730"/>
+        <g class="xl">
+          <path d="M90 476 V488 M257 476 V488 M423.9 476 V488 M590.9 476 V488"/>
+          <text x="90" y="518">2023</text><text x="257" y="518">2024</text><text x="423.9" y="518">2025</text><text x="590.9" y="518">2026</text>
+        </g>
+        <path class="ln ss" pathLength="1" d="M90.0 443.0 L103.9 443.8 L117.8 437.2 L131.7 434.4 L145.7 424.0 L159.6 422.6 L173.5 426.7 L187.4 431.9 L201.3 429.2 L215.2 431.9 L229.1 421.6 L243.0 412.5 L257.0 421.8 L270.9 420.6 L284.8 406.7 L298.7 414.1 L312.6 420.5 L326.5 408.0 L340.4 404.5 L354.3 419.2 L368.3 442.0 L382.2 446.6 L396.1 457.3 L410.0 459.6 L423.9 461.4 L437.8 456.6 L451.7 449.5 L465.7 454.4 L479.6 452.9 L493.5 445.4 L507.4 424.0 L521.3 426.9 L535.2 404.5 L549.1 374.5 L563.0 382.7 L577.0 361.3 L590.9 326.1 L604.8 289.9 L618.7 321.1 L632.6 287.7 L646.5 243.8 L660.4 237.5 L674.3 266.6 L688.3 267.7 L702.2 263.4 L716.1 287.7 L730.0 305.0"/>
+        <path class="ln sk" pathLength="1" d="M90.0 443.0 L103.9 441.8 L117.8 442.9 L131.7 441.7 L145.7 418.3 L159.6 411.1 L173.5 402.8 L187.4 404.4 L201.3 411.7 L215.2 410.0 L229.1 393.0 L243.0 386.3 L257.0 392.2 L270.9 374.3 L284.8 355.2 L298.7 361.1 L312.6 351.2 L326.5 324.2 L340.4 347.8 L354.3 361.5 L368.3 360.9 L382.2 353.0 L396.1 371.5 L410.0 361.4 L423.9 344.9 L437.8 350.5 L451.7 350.2 L465.7 358.9 L479.6 341.8 L493.5 298.7 L507.4 306.6 L521.3 308.6 L535.2 277.7 L549.1 220.2 L563.0 226.6 L577.0 201.8 L590.9 161.4 L604.8 142.7 L618.7 175.8 L632.6 119.4 L646.5 47.4 L660.4 32.0 L674.3 84.4 L688.3 87.6 L702.2 79.9 L716.1 110.0 L730.0 123.9"/>
+        <circle class="endpt sk" cx="730" cy="123.9" r="7"/><circle class="endpt ss" cx="730" cy="305" r="7"/>
+        <text class="endv" x="746" y="134">×14</text><text class="endv" x="746" y="315">×3.1</text>
+      </svg>
+      <p class="src">월말 종가, 2023년 1월 = ×1 (로그 눈금)<br>2023.1 ~ 2026.11.30 · 자료: 네이버 금융</p>
     </div>
   </div>
+  <aside class="notes">
+    엔비디아는 이걸 어떻게 해결했을까요?
+
+    GPU 구조를 바꿀 수는 없었어요. 구조를 바꾸는 순간 그 위에 쌓아 온 CUDA 소프트웨어가 다 흔들리거든요. 아까 말씀드린 해자가 이번엔 족쇄가 된 거죠.
+
+    [다음] 그래서 대신 메모리에서 데이터를 가져오는 길을 엄청나게 넓혔어요. 그게 HBM, 고대역폭 메모리입니다.
+
+    [다음] 효과는 확실한데, 문제는 HBM이 정말 비싸다는 거예요. 게이밍 GPU는 100만 원, 200만 원이었는데, 데이터센터 GPU 8장이 들어간 서버는 10억을 넘기도 합니다.
+
+    [다음] 그리고 HBM 수요가 폭발하면서 수혜를 본 게 바로 삼성전자랑 SK하이닉스죠.
+  </aside>
 </section>
 
-<!-- 07 본문 라이트 -->
-<section class="slide content light">
-  <h2>여기에 제목을 입력하세요</h2>
-  <div class="accent"></div>
-  <div class="body">
-    <ul class="bullets">
-      <li>여기에 내용을 입력하세요</li>
-      <li class="sub">코드와 스크린샷은 이 밝은 장에 놓아 주세요</li>
-      <li class="sub">코드 글자도 28px(14pt) 이상으로 써 주세요</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 08 본문 라이트 · 코드 -->
-<section class="slide content light">
-  <h2>코드 보여 주기</h2>
-  <div class="accent"></div>
-  <div class="body">
-<pre class="code"><code><span class="k">import</span> torch
-
-<span class="c"># 코드는 밝은 장에, 글자는 28px 이상으로</span>
-a = torch.randn(<span class="n">4096</span>, <span class="n">4096</span>)
-b = torch.randn(<span class="n">4096</span>, <span class="n">4096</span>)
-c = a @ b
-<span class="k">print</span>(c.shape, <span class="s">"done"</span>)</code></pre>
-  </div>
-</section>
-
-<!-- 09 이미지 전체 -->
-<section class="slide photo">
-  <!-- 그림을 넣을 때: <img class="fill" src="assets/img/파일.jpg" alt="설명"> (화면 꽉 채움, 잘림 허용)
-                      <img class="fit"  src="..." alt="..."> (그림 전체 보이기) 를 넣고 아래 hint 줄은 지우세요 -->
-  <div class="hint">여기에 이미지를 넣으세요</div>
-  <div class="caption">여기에 캡션을 입력하세요</div>
-</section>
-
-<!-- 10 마무리 -->
+<!-- 46 마무리 -->
 <section class="slide closing">
   <div class="logotype head"><span class="w">바쁘다 바빠</span><span class="g">AI 사회</span></div>
   <div class="thanks-zone">
@@ -736,11 +875,10 @@ c = a @ b
     <div class="name">슬램슬램</div>
     <div class="org">Tenstorrent 차장</div>
   </div>
-  <!-- QR을 넣을 때: 안의 qr-label 을 지우고 <img src="assets/img/qr.png" alt="QR"> 를 넣으세요. 안 쓰면 qr 상자를 지우세요 -->
-  <div class="qr"><div class="qr-label">QR·링크(선택)</div></div>
+  <!-- QR을 넣으려면: <div class="qr"><img src="assets/img/qr.png" alt="QR"></div> (deck.css .closing .qr 참고) -->
 </section>
 
 </div>
-<script src="assets/js/deck.js?v=20261130175952"></script>
+<script src="assets/js/deck.js?v=20261130181808"></script>
 </body>
 </html>
