@@ -623,58 +623,10 @@ body.overview .s38 .s38-stock .ln { animation: none; stroke-dasharray: none; }
 /* ===== 39~45장 (g39): NPU 전략 · TPU · HBM 스펙트럼 · 플레이어 · 기준 · 벽 · 요약 ===== */
 
 /* ---------- 39 길을 넓히지 말고, 덜 다니게 하자: 전략 카드 3장 ---------- */
-.s39 .body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
-.s39 .card { position: relative; height: 700px; padding: 30px 32px; border: 2px solid var(--rule); border-radius: 18px; background: rgba(21, 21, 21, .6); transition: border-color .4s ease, background-color .4s ease; }
-.s39 .card .no { font-weight: 700; font-size: 32px; line-height: 1; color: var(--gray); transition: color .4s ease; }
-.s39 .card.shown .no { color: var(--lime); }
-.s39 .card .rv { opacity: 0; transition: opacity .45s ease; }
-.s39 .card.shown .rv { opacity: 1; }
-.s39 .card.shown h3.rv { transition-delay: .1s; }
-.s39 .card.shown p.rv { transition-delay: .2s; }
-.s39[data-step="1"] .card:nth-child(1),
-.s39[data-step="2"] .card:nth-child(2),
-.s39[data-step="3"] .card:nth-child(3) { border-color: var(--lime); background: rgba(198, 255, 0, .05); }
-.s39 .dg { display: block; width: 476px; height: 317px; margin-top: 46px; overflow: visible; }
-.s39 h3 { margin-top: 56px; font-weight: 700; font-size: 42px; line-height: 1.3; color: var(--white); white-space: nowrap; }
-.s39 .card p { margin-top: 16px; font-weight: 500; font-size: 30px; line-height: 1.35; color: var(--soft); white-space: nowrap; }
 /* 그림 공통 */
-.s39 .dg text { font-family: var(--f-label); font-weight: 700; }
-.s39 .dg .chip { fill: #121212; stroke: var(--gray); stroke-width: 2.5; }
-.s39 .dg .t-chip { font-family: var(--f-body); font-size: 28px; fill: var(--gray); }
-.s39 .dg .cores rect { fill: #2A2A2A; stroke: var(--soft); stroke-width: 2; }
 /* 전략 1: SRAM */
-.s39 .dg .sram { fill: rgba(198, 255, 0, .16); stroke: var(--lime); stroke-width: 3; }
-.s39 .dg .t-sram { font-size: 38px; fill: var(--lime); text-anchor: middle; }
-.s39 .dg .pk circle { fill: var(--lime); }
-.s39 .dg .far { fill: none; stroke: var(--gray); stroke-width: 3; stroke-dasharray: 6 7; }
-.s39 .dg .hbm rect { fill: #222; stroke: var(--gray); stroke-width: 2.5; }
-.s39 .dg .hbm .back { fill: #161616; }
-.s39 .dg .t-hbm { font-size: 28px; fill: var(--soft); text-anchor: middle; }
-.s39.on .card.shown .pk circle { animation: s39-hop .9s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -.3s); }
-@keyframes s39-hop { from { transform: translateX(0); } to { transform: translateX(-50px); } }
 /* 전략 2: NoC */
-.s39 .dg .lnk { fill: none; stroke: #3A3A3A; stroke-width: 4; }
-.s39 .dg .route { fill: none; stroke: var(--lime); stroke-width: 5; stroke-linecap: round; }
-.s39 .dg .route.r2 { stroke: rgba(198, 255, 0, .55); }
-.s39 .dg .cores .src, .s39 .dg .cores .dst { fill: rgba(198, 255, 0, .2); stroke: var(--lime); stroke-width: 2.5; }
-.s39 .dg .pkt { fill: var(--lime); }
-.s39.on .card.shown .pkt.p1 { animation: s39-p1 2.6s ease-in-out infinite; }
-.s39.on .card.shown .pkt.p2 { animation: s39-p2 2.6s ease-in-out infinite .9s; }
-@keyframes s39-p1 { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: 1; } 55% { transform: translate(324px, 0); } 90% { transform: translate(324px, 180px); opacity: 1; } 100% { transform: translate(324px, 180px); opacity: 0; } }
-@keyframes s39-p2 { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: 1; } 60% { transform: translate(216px, 0); } 90% { transform: translate(216px, -90px); opacity: 1; } 100% { transform: translate(216px, -90px); opacity: 0; } }
 /* 전략 3: 시스톨릭 어레이 (보라 = 행렬 연산). 데이터(라임)는 왼→오, 부분합(흰)은 위→아래, 지나가는 연산기가 차례로 번쩍 */
-.s39 .dg .lane { fill: none; stroke: #333; stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
-.s39 .dg .pe rect { fill: rgba(179, 136, 255, .18); stroke: var(--purple); stroke-width: 2.5; }
-.s39 .dg .act circle { fill: var(--lime); }
-.s39 .dg .psum circle { fill: var(--white); }
-.s39.on .card.shown .act circle { animation: s39-act 3.2s linear infinite; animation-delay: calc(var(--r) * .4s); }
-.s39.on .card.shown .pe rect { animation: s39-pe 3.2s linear infinite; animation-delay: calc(var(--r) * .4s + var(--c) * .5726s + .95s); }
-.s39.on .card.shown .psum circle { animation: s39-psum 3.2s linear infinite; animation-delay: calc(var(--c) * .5726s + .835s); }
-@keyframes s39-act { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateX(380px); opacity: 0; } }
-@keyframes s39-pe { 0% { fill: rgba(179, 136, 255, .18); } 4% { fill: var(--purple); } 16%, 100% { fill: rgba(179, 136, 255, .18); } }
-@keyframes s39-psum { 0% { transform: translateY(0); opacity: 0; } 5% { opacity: 1; } 51% { opacity: 1; } 55% { transform: translateY(300px); opacity: 0; } 100% { transform: translateY(300px); opacity: 0; } }
-body.overview .s39 .card .rv { opacity: 1; }
-body.overview .s39 .card .no { color: var(--lime); }
 
 /* ---------- 40 Google TPU: 사진 + 글머리 ---------- */
 .s40 .photo { position: absolute; left: 0; top: 30px; width: 960px; height: 640px; border-radius: 10px; overflow: hidden; background: #FFF; }
@@ -833,8 +785,6 @@ body.overview .s45 .sum .no { color: var(--lime); }
 
 /* 인쇄: 마지막 단계 모습 */
 @media print {
-  .s39 .card .rv { opacity: 1 !important; }
-  .s39 .card .no { color: var(--lime) !important; }
   .s42 .row { opacity: 1 !important; }
   .s43 .ax { opacity: 1 !important; }
   .s43 .axes li { color: var(--white) !important; }
@@ -1356,6 +1306,20 @@ body.overview .s28 .qt { opacity: .25; }
 .s32 .needs i { display: block; font-style: normal; font-family: var(--f-label); font-weight: 700; font-size: 28px; color: var(--lime); }
 .s32 .takeaway { position: absolute; left: 1150px; bottom: 0; width: 578px; padding-top: 20px; border-top: 2px solid var(--rule); font-weight: 700; font-size: 40px; line-height: 1.3; }
 /* ===== g32b 끝 ===== */
+
+/* ===== g39b 시작 ===== */
+/* 39장: 전략 3가지 manim 영상을 단계마다 하나씩 (영상끼리 이어지게 만들어져 있어 겹쳐 놓고 차례로 띄움) */
+.s39 .stage { position: absolute; left: 0; top: 0; width: 1728px; height: 600px; }
+.s39 .stage .clip { position: absolute; left: 0; top: 0; width: 1728px; height: 600px; }
+.s39 .strat { position: absolute; left: 0; bottom: 0; width: 100%; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.s39 .strat li { padding: 16px 22px 18px; border-top: 4px solid #333; font-weight: 600; font-size: 30px; line-height: 1.3; color: #5A5A5A; white-space: nowrap; transition: color .4s ease, border-color .4s ease; }
+.s39 .strat li b { margin-right: 14px; font-family: var(--f-mono); font-weight: 500; }
+.s39[data-step="1"] .strat li:nth-child(-n+1), .s39[data-step="2"] .strat li:nth-child(-n+2), .s39[data-step="3"] .strat li, .s39:not([data-step]) .strat li { color: var(--soft); border-color: #555; }
+.s39[data-step="1"] .strat li:nth-child(1), .s39[data-step="2"] .strat li:nth-child(2), .s39[data-step="3"] .strat li:nth-child(3) { color: var(--white); border-color: var(--lime); }
+.s39[data-step="1"] .strat li:nth-child(1) b, .s39[data-step="2"] .strat li:nth-child(2) b { color: var(--lime); }
+.s39[data-step="3"] .strat li:nth-child(3) { border-color: var(--purple); }
+.s39[data-step="3"] .strat li:nth-child(3) b { color: var(--purple); }
+/* ===== g39b 끝 ===== */
 
 /* ---------- 05 이미지 전체 .photo ---------- */
 .photo { background: #1C1C1C; }
