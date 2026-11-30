@@ -19,6 +19,7 @@
 :root {
   --bg: #0B0B0B;
   --lime: #C6FF00;
+  --purple: #B388FF;   /* 행렬 연산·텐서 코어 (manim style.py PURPLE 과 같음) */
   --white: #FFFFFF;
   --soft: #CFCFCF;
   --gray: #8F8F8F;
@@ -315,7 +316,59 @@ body.overview .arcs path { stroke-dashoffset: 0; transition: none; }
 .gpu-game .fact .big { font-family: var(--f-label); font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -0.01em; color: var(--lime); }
 .gpu-game .vid { position: absolute; left: 768px; top: 40px; }
 
-/* 14장: CPU 코어(박사) vs CUDA 코어(초등학생들) — 1 어려운 문제, 2 쉬운 문제가 쏟아짐 */
+/* 14장: GPU 구조 (SVG) — 1 L2, 2 SM, 3 L1, 4 데이터 흐름 */
+.gpu-arch { display: block; width: 1728px; height: 700px; overflow: visible; }
+.gpu-arch text { font-family: var(--f-label); font-weight: 700; font-size: 40px; fill: var(--white); text-anchor: middle; }
+.gpu-arch text.sub { font-family: var(--f-body); font-weight: 500; font-size: 28px; fill: var(--soft); }
+.gpu-arch .gpu-frame { fill: none; stroke: var(--rule); stroke-width: 3; }
+.gpu-arch .t-gpu { font-size: 30px; fill: var(--lime); text-anchor: start; letter-spacing: .08em; }
+.gpu-arch .cpu rect { fill: var(--panel); stroke: var(--gray); stroke-width: 3; }
+.gpu-arch .vram rect { fill: #1A1A1A; stroke: var(--soft); stroke-width: 3; }
+.gpu-arch .l2 rect { fill: #1A1A1A; stroke: var(--soft); stroke-width: 3; }
+.gpu-arch .sm-box { fill: var(--panel); stroke: var(--gray); stroke-width: 2.5; }
+.gpu-arch .t-sm { font-size: 30px; text-anchor: start; }
+.gpu-arch .l1 rect { fill: #262626; stroke: var(--gray); stroke-width: 2; transition: stroke .4s ease, fill .4s ease; }
+.gpu-arch .l1 text { font-size: 28px; text-anchor: start; }
+.gpu-arch .l1.shown rect { stroke: var(--lime); fill: rgba(198, 255, 0, .14); }
+.gpu-arch .l1:not(.shown) { opacity: 1 !important; }
+.gpu-arch .core { fill: rgba(198, 255, 0, .35); }
+.gpu-arch .bus { fill: none; stroke: rgba(198, 255, 0, .28); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
+.gpu-arch .pkt { fill: var(--lime); }
+.gpu-flow[data-step="4"] .gpu-arch .core { animation: core-pulse 2.4s ease-in-out infinite; animation-delay: calc(var(--k) * .17s + 1.2s); }
+@keyframes core-pulse { 0%, 55%, 100% { fill: rgba(198, 255, 0, .35); } 70% { fill: var(--lime); } }
+body.overview .gpu-arch .l1 rect { stroke: var(--lime); }
+
+/* 16장: CUDA 코어(라임) + 텐서 코어(보라) — 1 RTX 20 SM, 2 Wx / + b 나눠 맡기 */
+.tensor-body .card { position: absolute; top: 0; width: 840px; }
+.tensor-body .card:nth-of-type(1) { left: 0; }
+.tensor-body .card:nth-of-type(2) { left: 888px; }
+.tensor-body .card h3 { font-weight: 700; font-size: 44px; line-height: 1.2; color: var(--white); white-space: nowrap; }
+.tensor-body .card p { margin-top: 8px; font-weight: 600; font-size: 32px; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+.tensor-body .card p .note { font-weight: 500; font-size: 28px; color: var(--gray); }
+.tensor-body .card svg { display: block; margin-top: 18px; width: 800px; height: 350px; overflow: visible; }
+.tensor-body svg text { font-family: var(--f-label); font-weight: 700; font-size: 30px; fill: var(--white); }
+.tensor-body .sm-box { fill: var(--panel); stroke: var(--gray); stroke-width: 2.5; }
+.tensor-body .l1 rect { fill: #262626; stroke: var(--gray); stroke-width: 2; }
+.tensor-body .l1 text { font-size: 26px; }
+.tensor-body .part { fill: #1B1B1B; stroke: var(--rule); stroke-width: 2; }
+.tensor-body .cc { fill: rgba(198, 255, 0, .55); transition: fill .4s ease; }
+.tensor-body .tc { fill: rgba(179, 136, 255, .6); transition: fill .4s ease; }
+.pp { color: var(--purple); }
+.tensor-body .legend { position: absolute; left: 0; top: 498px; display: flex; gap: 40px; font-weight: 600; font-size: 28px; color: var(--soft); }
+.tensor-body .legend .sw { display: inline-block; width: 22px; height: 22px; margin-right: 10px; border-radius: 4px; vertical-align: -3px; }
+.tensor-body .legend .sw.cc { background: var(--lime); }
+.tensor-body .legend .sw.tc { background: var(--purple); }
+.tensor-body .map { position: absolute; left: 0; bottom: 0; width: 100%; padding-top: 26px; border-top: 2px solid var(--rule); display: flex; align-items: center; gap: 22px; font-weight: 700; font-size: 44px; line-height: 1.3; white-space: nowrap; }
+.tensor-body .map .chip { padding: 6px 22px; border-radius: 12px; font-family: var(--f-label); color: var(--ink); }
+.tensor-body .map .chip.pp { background: var(--purple); }
+.tensor-body .map .chip.gg { background: var(--lime); font-family: var(--f-body); }
+.tensor-body .map .arrow { color: var(--gray); }
+.tensor-body .map .sep { width: 2px; height: 48px; margin: 0 26px; background: var(--rule); }
+.tensor[data-step="2"] .card:nth-of-type(2) .tc { fill: var(--purple); animation: tc-pulse 1.6s ease-in-out infinite; }
+.tensor[data-step="2"] .card:nth-of-type(2) .cc { fill: var(--lime); }
+@keyframes tc-pulse { 50% { fill: #D9C2FF; } }
+
+/* 15장: CPU 코어(박사) vs CUDA 코어(초등학생들) — 1 어려운 문제, 2 쉬운 문제가 쏟아짐 */
 .cores-body .problem { position: absolute; left: 0; top: 0; width: 100%; height: 76px; }
 .cores-body .hard, .cores-body .easy { position: absolute; left: 0; top: 0; width: 100%; height: 76px; display: flex; align-items: center; gap: 28px; }
 .cores-body .tag { flex: none; padding: 8px 20px; border-radius: 999px; border: 2px solid var(--lime); font-weight: 700; font-size: 28px; line-height: 1.2; color: var(--lime); white-space: nowrap; }
