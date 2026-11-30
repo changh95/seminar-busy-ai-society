@@ -258,6 +258,37 @@
   </aside>
 </section>
 
+<!-- 11 y = Wx + b (manim 영상: animations/linear_layer.py) -->
+<section class="slide content">
+  <h2>AI 연산 = 행렬 곱셈 + 벡터 연산</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <div class="vid" style="width: 1728px; height: 700px;">
+      <video data-autoplay muted playsinline preload="auto" src="assets/video/linear-layer.mp4" aria-label="다층 퍼셉트론에서 y = f(Wx + b)로 바뀌는 애니메이션. Wx는 행렬 곱셈, + b와 활성화 함수는 벡터 연산"></video>
+      <img class="poster" src="assets/video/linear-layer.jpg" alt="">
+    </div>
+  </div>
+  <aside class="notes">
+    그럼 LLM에서는 어떤 연산이 일어날까요?
+
+    LLM도 결국 신경망이라서, 들어가는 연산은 똑같습니다.
+
+    입력 데이터가 있다고 해 볼게요. x라고 하죠. 그리고 모델에는 '가중치'라는 게 있어요. 가중치에는 weight(W)라는 게 있고, bias(b)라는 벡터가 있습니다.
+
+    W는 굉장히 고차원 데이터라서 보통 행렬 형태로 저장하고요, b는 결과의 방향을 살짝 틀어 주는 파라미터 같은 거라고 보시면 돼요.
+
+    계산할 때는 데이터에 W를 곱하고, b를 더합니다.
+
+    여기서 W와 데이터를 곱하는 부분은 행렬 곱셈이고, b를 더하는 부분은 벡터 덧셈이에요. 그다음에 활성화 함수 같은 걸 적용하는데, 이것도 벡터 연산입니다.
+
+    제가 여기서 말씀드리고 싶은 건 하나예요.
+
+    AI 연산은 '행렬 곱셈'과 '벡터 연산'으로 이루어져 있다.
+
+    여기까지가 AI가 뭔지에 대한 기본이었습니다.
+  </aside>
+</section>
+
 <!-- 14 CPU 코어 vs CUDA 코어 (다음 키: 1 어려운 문제, 2 쉬운 문제가 쏟아짐) -->
 <section class="slide content cores" data-steps="2">
   <h2>CPU 코어 vs CUDA 코어</h2>

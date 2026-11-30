@@ -145,8 +145,7 @@ class LinearLayer(Scene):
         lab_b = mono_label("b", GREEN)
         label_bottom = W.get_top()[1] + 0.3
         for lab, target in [(lab_W, W), (lab_x, X), (lab_Wx, R), (lab_b, B)]:
-            lab.next_to(target, UP, buff=0)
-            lab.set_y(label_bottom + lab.height / 2)
+            lab.move_to([target.get_x(), label_bottom + lab.height / 2, 0])  # 밑선을 맞춘다
 
         # 선은 먼저 빈 칸(테두리)으로 바뀌고, 그다음 칸이 값만큼 채워진다
         w_fill = [[c.get_fill_opacity() for c in row] for row in W]
@@ -157,8 +156,7 @@ class LinearLayer(Scene):
         self.play(
             LaggedStart(*morph, lag_ratio=0.02),
             *[ReplacementTransform(layers[0][i], X[i]) for i in range(cols)],
-            ReplacementTransform(w_hint, lab_W),
-            ReplacementTransform(x_hint, lab_x),
+            FadeOut(w_hint, x_hint),  # 이름표는 자리를 바꾸므로 옮기지 않고 새로 띄운다
             FadeOut(rest),
             FadeOut(layers[1]),
             run_time=1.6,
@@ -166,7 +164,9 @@ class LinearLayer(Scene):
         self.play(
             *[W[j][i].animate.set_fill(opacity=w_fill[j][i]) for j in range(rows) for i in range(cols)],
             *[X[i].animate.set_fill(opacity=x_fill[i]) for i in range(cols)],
-            run_time=0.4,
+            FadeIn(lab_W, shift=DOWN * 0.1),
+            FadeIn(lab_x, shift=DOWN * 0.1),
+            run_time=0.5,
         )
         self.wait(0.2)
 
@@ -214,7 +214,7 @@ class LinearLayer(Scene):
             FadeIn(y1[0:2], shift=RIGHT * 0.6),
             run_time=1.4,
         )
-        self.wait(0.9)
+        self.wait(0.8)
 
         # ---------- 7. 활성화 함수가 감싼다: y = f(Wx + b) ----------
         y2 = formula("y = f(Wx + b)",
@@ -240,12 +240,13 @@ class LinearLayer(Scene):
 
         self.play(
             FadeIn(line1, shift=UP * 0.15),
-            Indicate(VGroup(y2[4], y2[5]), color=PURPLE, scale_factor=1.12),
+            Indicate(y2[4:6], color=PURPLE, scale_factor=1.12),
             run_time=0.9,
         )
         self.play(
             FadeIn(line2, shift=UP * 0.15),
-            Indicate(VGroup(y2[2], y2[3], y2[6], y2[7], y2[8]), color=GREEN, scale_factor=1.12),
+            # 떨어진 조각은 따로 강조해야 제자리에서 커졌다 돌아온다
+            *[Indicate(part, color=GREEN, scale_factor=1.12) for part in (y2[2:4], y2[6:8], y2[8])],
             run_time=0.9,
         )
-        self.wait(2.2)
+        self.wait(2.0)

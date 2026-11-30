@@ -226,6 +226,14 @@ body.overview .typing.tokens > span { animation: none; opacity: 1; background: v
 .duo figure img { display: block; margin-top: 20px; height: 500px; width: auto; border-radius: 6px; }
 .duo .takeaway { grid-column: 1 / -1; align-self: end; padding: 32px 0 4px; border-top: 2px solid var(--rule); font-weight: 700; font-size: 44px; line-height: 1.4; white-space: nowrap; }
 
+/* 영상 칸: <div class="vid" style="width:…; height:…"><video data-autoplay muted playsinline src></video><img class="poster" src></div>
+   발표 중에는 영상, 전체 보기·인쇄에서는 마지막 장면 그림(poster)을 보여 줌 */
+.vid { position: relative; overflow: hidden; border-radius: 6px; background: var(--bg); }
+.vid video, .vid .poster { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+.vid .poster { display: none; }
+body.overview .vid video { display: none; }
+body.overview .vid .poster { display: block; }
+
 /* 8장: 논문 첫 페이지 + 구조 그림 */
 .paper-pair { display: flex; justify-content: center; align-items: flex-start; gap: 140px; }
 .sheet .label { font-size: 28px; }
@@ -385,6 +393,8 @@ body.guides #guides { display: block; }
   .typing.tokens > span { animation: none !important; background: var(--tok-bg); }
   .arcs path { stroke-dashoffset: 0 !important; transition: none !important; }
   .tok.mark { border-color: var(--lime); }
+  .vid video { display: none !important; }
+  .vid .poster { display: block !important; }
   .cores .hard, .cores .s1, .cores .m1 { opacity: 0 !important; }
   .cores .kid .a { opacity: 1 !important; }
   @page { size: 1920px 1080px; margin: 0; }
