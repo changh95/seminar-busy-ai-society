@@ -220,6 +220,12 @@ body.overview .typing > span { opacity: 1; transition: none; }
 }
 body.overview .typing.tokens > span { animation: none; opacity: 1; background: var(--tok-bg); }
 
+/* 그림 두 장 나란히 + 아래 요점 한 줄: <div class="body duo"><figure>…</figure><figure>…</figure><p class="takeaway"> */
+.duo { display: grid; grid-template-columns: auto auto 1fr; grid-template-rows: 1fr auto; justify-content: start; column-gap: 96px; }
+.duo figure .label { font-size: 28px; }
+.duo figure img { display: block; margin-top: 20px; height: 500px; width: auto; border-radius: 6px; }
+.duo .takeaway { grid-column: 1 / -1; align-self: end; padding: 32px 0 4px; border-top: 2px solid var(--rule); font-weight: 700; font-size: 44px; line-height: 1.4; white-space: nowrap; }
+
 /* 8장: 논문 첫 페이지 + 구조 그림 */
 .paper-pair { display: flex; justify-content: center; align-items: flex-start; gap: 140px; }
 .sheet .label { font-size: 28px; }
