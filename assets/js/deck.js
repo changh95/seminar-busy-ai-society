@@ -95,9 +95,70 @@
 
   function isOverview() { return body.classList.contains("overview"); }
 
+  /* ---------- 발표자 노트(대본) 보기: N 키 또는 오른쪽 아래 '노트' 버튼, 주소에 ?notes=1 ----------
+     <aside class="notes"> 의 글을 단계([다음])별로 나눠 보여 주고, 지금 단계 문단을 라임으로 짚음 */
+  var notesData = slides.map(function (s) {
+    var a = s.querySelector(".notes");
+    if (!a) return [];
+    var paras = a.textContent.split(/\n\s*\n/).map(function (t) { return t.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+    var segs = [[]];
+    paras.forEach(function (p) {
+      p.split("[다음]").forEach(function (part, j) {
+        if (j > 0) segs.push([]);
+        part = part.trim();
+        if (part) segs[segs.length - 1].push(part);
+      });
+    });
+    return segs.filter(function (g, i) { return g.length || i > 0; });
+  });
+  var notesPanel = el("aside", "", "");
+  notesPanel.id = "notes-panel";
+  notesPanel.setAttribute("data-no-nav", "");
+  notesPanel.setAttribute("aria-label", "발표자 노트");
+  body.appendChild(notesPanel);
+  var notesBtn = el("button", "", "노트");
+  notesBtn.id = "notes-toggle";
+  notesBtn.type = "button";
+  notesBtn.title = "발표자 노트 보기 (N)";
+  body.appendChild(notesBtn);
+  function notesOn() { return body.classList.contains("notes-on"); }
+  function renderNotes() {
+    if (!notesOn()) return;
+    var segs = notesData[cur] || [];
+    notesPanel.textContent = "";
+    var head = el("div", "np-head", (cur + 1) + " / " + slides.length + (maxStep(slides[cur]) ? "  ·  단계 " + step + " / " + maxStep(slides[cur]) : ""));
+    notesPanel.appendChild(head);
+    if (!segs.length) { notesPanel.appendChild(el("p", "np-empty", "(대본 없음)")); return; }
+    var now = Math.min(step, segs.length - 1), nowEl = null;
+    segs.forEach(function (g, i) {
+      var box = el("div", "seg" + (i === now ? " now" : i < now ? " past" : ""), "");
+      g.forEach(function (t, j) {
+        var p = el("p", "", "");
+        if (i > 0 && j === 0) p.appendChild(el("span", "np-next", "클릭 " + i));
+        p.appendChild(document.createTextNode(t));
+        box.appendChild(p);
+      });
+      if (!g.length && i > 0) { var p0 = el("p", "", ""); p0.appendChild(el("span", "np-next", "클릭 " + i)); box.appendChild(p0); }
+      notesPanel.appendChild(box);
+      if (i === now) nowEl = box;
+    });
+    if (nowEl && now > 0) nowEl.scrollIntoView({ block: "nearest" });
+    else notesPanel.scrollTop = 0;
+  }
+  function setNotes(on) {
+    body.classList.toggle("notes-on", on);
+    try { localStorage.setItem("deck-notes", on ? "1" : "0"); } catch (err) {}
+    fit(); renderNotes();
+  }
+  notesBtn.addEventListener("click", function () { setNotes(!notesOn()); });
+
   function fit() {
     if (isOverview()) { layoutOverview(); return; }
     var vw = window.innerWidth, vh = window.innerHeight;
+    if (notesOn()) {
+      if (vw >= vh) { var pw = Math.max(320, Math.round(vw * 0.32)); body.style.setProperty("--np-w", pw + "px"); vw -= pw; }
+      else { var dh = Math.round(vw * H / W); body.style.setProperty("--np-top", dh + "px"); vh = dh; }
+    }
     var k = Math.min(vw / W, vh / H);
     deck.style.transform = "translate(" + (vw - W * k) / 2 + "px," + (vh - H * k) / 2 + "px) scale(" + k + ")";
   }
@@ -165,17 +226,18 @@
     step = atEnd ? maxStep(slides[cur]) : 0;
     applyStep(slides[cur], step);
     syncMedia(true, atEnd);
+    renderNotes();
     showHud();
     var h = "#" + (cur + 1);
     if (location.hash !== h) history.replaceState(null, "", h);
   }
 
   function next() {
-    if (step < maxStep(slides[cur])) { step++; applyStep(slides[cur], step); return; }
+    if (step < maxStep(slides[cur])) { step++; applyStep(slides[cur], step); renderNotes(); return; }
     if (cur < slides.length - 1) go(cur + 1);
   }
   function prev() {
-    if (step > 0) { step--; applyStep(slides[cur], step); return; }
+    if (step > 0) { step--; applyStep(slides[cur], step); renderNotes(); return; }
     if (cur > 0) go(cur - 1, true);
   }
 
@@ -211,6 +273,7 @@
     if (k === "Escape" && isOverview()) { setOverview(false); return; }
     if (k === "f" || k === "F") { toggleFullscreen(); return; }
     if (k === "g" || k === "G") { body.classList.toggle("guides"); return; }
+    if (k === "n" || k === "N") { setNotes(!notesOn()); return; }
     if (isOverview()) return;
 
     if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey)) { next(); e.preventDefault(); }
@@ -299,6 +362,11 @@
   window.addEventListener("resize", fit);
   window.addEventListener("hashchange", fromHash);
 
+  (function () {
+    var on = /[?&]notes=1\b/.test(location.search);
+    if (!on) { try { on = localStorage.getItem("deck-notes") === "1"; } catch (err) {} }
+    if (on) body.classList.add("notes-on");
+  })();
   fit();
   fromHash();
 })();

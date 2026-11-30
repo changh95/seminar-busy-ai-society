@@ -8,6 +8,7 @@
 ## 보기
 
 - 온라인: https://www.cv-learn.com/seminar-busy-ai-society/ (GitHub Pages, `main` 에 push 하면 몇 분 뒤 갱신)
+- 대본과 함께 보기: https://www.cv-learn.com/seminar-busy-ai-society/?notes=1 (지금 단계의 문단이 라임으로 표시됨)
 - 내 컴퓨터: 이 폴더에서 `python3 serve.py` 를 실행한 뒤 `http://127.0.0.1:8000` 을 엽니다 (캐시를 끈 서버라 고친 내용이 바로 보임). `index.html`을 브라우저로 바로 열어도 됩니다
 - `assets/css/deck.css`, `assets/js/deck.js` 를 고치면 `index.html` 의 `?v=` 숫자도 바꿔 주세요. 그래야 이미 본 사람의 브라우저도 새 파일을 받습니다
 
@@ -19,6 +20,7 @@
 | 전체 화면 | `F` |
 | 전체 보기 (장 목록) | `O` (`Esc` 로 닫기, 장을 누르면 그 장으로 이동) |
 | 안전영역 가이드 | `G` |
+| 발표자 노트(대본) 보기 | `N` 또는 오른쪽 아래 「노트」 버튼. 주소에 `?notes=1` 을 붙이면 노트를 켠 채로 열림 |
 | 특정 장 바로 가기 | 주소 끝에 `#5` |
 | 영상·단계 처음부터 다시 | `R` |
 
