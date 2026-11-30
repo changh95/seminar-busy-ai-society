@@ -133,6 +133,7 @@ body { -webkit-tap-highlight-color: transparent; touch-action: pinch-zoom; }
 .bullets { list-style: none; }
 .bullets > li { position: relative; padding-left: 42px; font-size: 40px; line-height: 1.6; }
 .bullets > li + li { margin-top: 30px; }
+.bullets.spaced > li + li { margin-top: 84px; }
 .bullets > li::before { content: ""; position: absolute; left: 0; top: 27px; width: 14px; height: 14px; background: var(--lime); }
 .bullets > li.sub { color: var(--soft); }
 .bullets ul { list-style: none; margin-top: 8px; }

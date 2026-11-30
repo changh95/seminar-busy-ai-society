@@ -72,6 +72,7 @@ cd animations
 본문(`content`) 안에서 쓸 수 있는 조각:
 
 - `ul.bullets` 글머리 목록. `li.sub` 는 회색, 안에 `ul` 을 넣으면 작은 하위 글머리
+- `ul.bullets spaced` 항목 사이를 넓게 띄운 글머리 (항목이 적은 목차용)
 - `div.cols` (`cols three` 는 3단) 안에 `div.col` 로 나란히 비교
 - `pre.code` 코드 블록. `span.k` 키워드, `.c` 주석, `.s` 문자열, `.n` 숫자
 - `figure.media` 그림 + `figcaption`
