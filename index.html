@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Crect x='14' y='14' width='16' height='16' fill='%23C6FF00'/%3E%3Crect x='14' y='40' width='36' height='6' fill='%23C6FF00'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/GasoekOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansKR-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/deck.css?v=20261130182412">
+<link rel="stylesheet" href="assets/css/deck.css?v=20261130182531">
 </head>
 <body>
 <!--
@@ -814,6 +814,198 @@ int main() {
   </aside>
 </section>
 
+<!-- 24 간지 02 · AI 데이터센터 -->
+<section class="slide chapter s24">
+  <div class="chapter-no">02</div>
+  <div class="accent"></div>
+  <h2>AI 데이터센터</h2>
+  <p class="chapter-sub">무엇이고, 어떻게 만들어져 있는가?</p>
+</section>
+
+<!-- 25 맥미니 vs "서버 한 대 8억?" (다음 키: 1 말풍선, 2 큰 X) -->
+<section class="slide content s25" data-steps="2">
+  <h2>서버 한 대면 될까?</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <figure class="mac">
+      <img src="assets/img/datacenter/g24-mac-mini-m4.jpg" alt="책상 위에 놓인 작은 은색 맥미니(M4)">
+      <figcaption class="tag">로컬 LLM 돌아간다!</figcaption>
+    </figure>
+    <div class="bubble" data-at="1">
+      <p>OpenAI, Anthropic도<br>비싼 서버 한 대 사면<br>되는 거 아냐?<br><em>한 8억?</em></p>
+    </div>
+    <svg class="bigx" data-at="2" viewBox="0 0 640 480" aria-label="말풍선 위에 그은 큰 빨간 X">
+      <line x1="60" y1="40" x2="580" y2="440" pathLength="1"/>
+      <line x1="580" y1="40" x2="60" y2="440" pathLength="1"/>
+    </svg>
+    <p class="verdict" data-at="2"><em>스케일</em> 자체가 완전히 다르다</p>
+  </div>
+  <aside class="notes">
+    요즘 맥미니 하나 사서 로컬 LLM 돌리는 거 유행이잖아요. 저도 재밌게 봤습니다.
+
+    [다음] 그런데 그걸 보고 이렇게 생각하시는 분들이 꽤 있어요.
+
+    "아, OpenAI나 Anthropic도 비싼 GPU 서버 하나 사서, 한 8억쯤 쓰면 좋은 모델 돌리겠네."
+
+    [다음] 전혀 아닙니다. 스케일 자체가 완전히 달라요.
+  </aside>
+</section>
+
+<!-- 26 랙 하나 → 랙 40개 (다음 키: 1 POD 사진, 2 건물 하나가 컴퓨터 한 대) -->
+<section class="slide content s26" data-steps="2">
+  <h2>엔비디아가 파는 단위: 랙 → POD</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <img class="rack" src="assets/img/datacenter/g24-gb200-nvl72-rack.jpg" alt="NVIDIA GB200 NVL72 랙: 검은 랙 안에 연산 트레이와 스위치 트레이가 빽빽하게 꽂혀 있음">
+    <div class="rack-info">
+      <div class="label">VERA RUBIN NVL72</div>
+      <p class="lead">한 랙에</p>
+      <div class="big">GPU 72개</div>
+      <div class="big2">+ CPU 36개</div>
+      <div class="pill">수냉</div>
+      <p class="credit">사진: GB200 NVL72 랙</p>
+    </div>
+    <div class="arrow" data-at="1">→</div>
+    <figure class="pod" data-at="1">
+      <div class="pod-photo">
+        <img src="assets/img/datacenter/g24-alps-racks.jpg" alt="넓은 기계실에 길게 늘어선 슈퍼컴퓨터 랙들, 사람 한 명이 랙 문을 열고 서 있음">
+        <span class="credit">사진: 슈퍼컴퓨터 Alps (스위스 CSCS)</span>
+      </div>
+      <figcaption><span class="label">VERA RUBIN POD</span><span class="pod-num">랙 40개, <em>GPU 1,152개</em></span></figcaption>
+    </figure>
+    <p class="takeaway" data-at="2">건물 하나가 <em>컴퓨터 한 대</em></p>
+  </div>
+  <aside class="notes">
+    엔비디아가 지금 파는 단위를 보면요.
+
+    베라 루빈 NVL72라는 랙 하나에 GPU 72개, CPU 36개가 들어갑니다. 이 72개 GPU가 마치 하나의 거대한 GPU처럼 동작하게 묶여 있어요.
+
+    [다음] 그리고 이런 랙들을 묶은 POD라는 단위가 있는데, 랙 40개에 GPU가 1,152개예요.
+
+    [다음] 실제 AI 회사들은 이걸 또 여러 개 묶어서 씁니다. 이쯤 되면 서버 한 대가 아니라, 건물 하나가 컴퓨터 한 대라고 보셔야 해요. 투자 규모도 몇천억, 몇조 단위가 되고요.
+  </aside>
+</section>
+
+<!-- 27 웨이트 쪼개기 애니메이션 (다음 키: 1 GPU 한 장에 밀어 넣기 → 안 들어감, 2 여덟 조각으로 쪼개 GPU 8장에, 3 NVLink · InfiniBand · Spectrum-X 로 끊임없이 주고받기) -->
+<section class="slide content s27" data-steps="3">
+  <h2>왜 이렇게 많이 묶어야 할까?</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <svg class="split" viewBox="0 40 1728 700" aria-label="1TB가 넘는 모델 웨이트 덩어리를 GPU 한 장에 밀어 넣으려 하지만 안 들어감. 덩어리를 여덟 조각으로 쪼개 랙 두 개, GPU 여덟 장에 나눠 담음. 랙 안 GPU끼리는 NVLink, 랙 사이는 InfiniBand · Spectrum-X 로 데이터를 끊임없이 주고받음">
+      <defs>
+        <pattern id="s27-c0" width="30" height="30" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="24" height="24" rx="3" fill="#C6FF00" fill-opacity=".62"/></pattern>
+        <pattern id="s27-c1" width="30" height="30" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="24" height="24" rx="3" fill="#C6FF00" fill-opacity=".34"/></pattern>
+      </defs>
+      <g class="racks" data-at="2">
+        <rect class="frame" x="2" y="150" width="808" height="420" rx="18"/>
+        <rect class="frame" x="918" y="150" width="808" height="420" rx="18"/>
+        <text class="t-rack" x="28" y="192">RACK 1</text>
+        <text class="t-rack" x="944" y="192">RACK 2</text>
+      </g>
+      <g class="gpus" data-at="2">
+        <rect x="28" y="210" width="150" height="250" rx="12"/><text x="103" y="248">GPU 1</text>
+        <rect x="230" y="210" width="150" height="250" rx="12"/><text x="305" y="248">GPU 2</text>
+        <rect x="432" y="210" width="150" height="250" rx="12"/><text x="507" y="248">GPU 3</text>
+        <rect x="634" y="210" width="150" height="250" rx="12"/><text x="709" y="248">GPU 4</text>
+        <rect x="944" y="210" width="150" height="250" rx="12"/><text x="1019" y="248">GPU 5</text>
+        <rect x="1146" y="210" width="150" height="250" rx="12"/><text x="1221" y="248">GPU 6</text>
+        <rect x="1348" y="210" width="150" height="250" rx="12"/><text x="1423" y="248">GPU 7</text>
+        <rect x="1550" y="210" width="150" height="250" rx="12"/><text x="1625" y="248">GPU 8</text>
+      </g>
+      <g class="st0">
+        <text class="t-title" x="120" y="112">모델 웨이트 <tspan class="lime">1TB+</tspan></text>
+        <g class="gpu1"><rect x="1330" y="175" width="150" height="250" rx="12"/><text x="1405" y="221">GPU 1장</text></g>
+      </g>
+      <g class="wblock"><g class="wshake">
+        <g class="slice" style="--dx:-484px; --dy:112px; --k:0"><g transform="translate(120 150)"><rect class="sb" width="90" height="300" rx="6"/><rect width="90" height="300" fill="url(#s27-c0)"/></g></g>
+        <g class="slice" style="--dx:-376px; --dy:112px; --k:1"><g transform="translate(214 150)"><rect class="sb" width="90" height="300" rx="6"/><rect width="90" height="300" fill="url(#s27-c1)"/></g></g>
+        <g class="slice" style="--dx:-268px; --dy:112px; --k:2"><g transform="translate(308 150)"><rect class="sb" width="90" height="300" rx="6"/><rect width="90" height="300" fill="url(#s27-c0)"/></g></g>
+        <g class="slice" style="--dx:-160px; --dy:112px; --k:3"><g transform="translate(402 150)"><rect class="sb" width="90" height="300" rx="6"/><rect width="90" height="300" fill="url(#s27-c1)"/></g></g>
+        <g class="slice" style="--dx:56px; --dy:112px; --k:4"><g transform="translate(496 150)"><rect class="sb" width="90" height="300" rx="6"/><rect width="90" height="300" fill="url(#s27-c0)"/></g></g>
+        <g class="slice" style="--dx:164px; --dy:112px; --k:5"><g transform="translate(590 150)"><rect class="sb" width="90" height="300" rx="6"/><rect width="90" height="300" fill="url(#s27-c1)"/></g></g>
+        <g class="slice" style="--dx:272px; --dy:112px; --k:6"><g transform="translate(684 150)"><rect class="sb" width="90" height="300" rx="6"/><rect width="90" height="300" fill="url(#s27-c0)"/></g></g>
+        <g class="slice" style="--dx:380px; --dy:112px; --k:7"><g transform="translate(778 150)"><rect class="sb" width="90" height="300" rx="6"/><rect width="90" height="300" fill="url(#s27-c1)"/></g></g>
+      </g></g>
+      <g class="st1">
+        <g class="xbadge"><circle cx="1319" cy="330" r="46"/><line x1="1297" y1="308" x2="1341" y2="352"/><line x1="1341" y1="308" x2="1297" y2="352"/></g>
+        <text class="t-nofit" x="1405" y="500">안 들어감</text>
+      </g>
+      <g class="links" data-at="3">
+        <path class="nvl" d="M103 460 V510 M305 460 V510 M507 460 V510 M709 460 V510 M103 510 H709"/>
+        <path class="nvl" d="M1019 460 V510 M1221 460 V510 M1423 460 V510 M1625 460 V510 M1019 510 H1625"/>
+        <path id="s27-ib" class="ib" d="M406 510 V630 H1322 V510"/>
+        <text class="t-nvl" x="28" y="556">랙 안: NVLink</text>
+        <text class="t-nvl" x="944" y="556">랙 안: NVLink</text>
+        <text class="t-ib" x="864" y="682">랙 사이: InfiniBand · Spectrum-X</text>
+        <path id="s27-n00" class="route" d="M103 460 V510 H507 V460"/>
+        <rect class="pkt" x="-8" y="-8" width="16" height="16" rx="3"><animateMotion dur="1.6s" begin="-0.00s" repeatCount="indefinite"><mpath href="#s27-n00"/></animateMotion></rect>
+        <path id="s27-n01" class="route" d="M709 460 V510 H305 V460"/>
+        <rect class="pkt" x="-8" y="-8" width="16" height="16" rx="3"><animateMotion dur="1.6s" begin="-0.42s" repeatCount="indefinite"><mpath href="#s27-n01"/></animateMotion></rect>
+        <path id="s27-n02" class="route" d="M305 460 V510 H709 V460"/>
+        <rect class="pkt" x="-8" y="-8" width="16" height="16" rx="3"><animateMotion dur="1.6s" begin="-0.84s" repeatCount="indefinite"><mpath href="#s27-n02"/></animateMotion></rect>
+        <path id="s27-n03" class="route" d="M507 460 V510 H103 V460"/>
+        <rect class="pkt" x="-8" y="-8" width="16" height="16" rx="3"><animateMotion dur="1.6s" begin="-1.26s" repeatCount="indefinite"><mpath href="#s27-n03"/></animateMotion></rect>
+        <path id="s27-n10" class="route" d="M1019 460 V510 H1423 V460"/>
+        <rect class="pkt" x="-8" y="-8" width="16" height="16" rx="3"><animateMotion dur="1.6s" begin="-0.21s" repeatCount="indefinite"><mpath href="#s27-n10"/></animateMotion></rect>
+        <path id="s27-n11" class="route" d="M1625 460 V510 H1221 V460"/>
+        <rect class="pkt" x="-8" y="-8" width="16" height="16" rx="3"><animateMotion dur="1.6s" begin="-0.63s" repeatCount="indefinite"><mpath href="#s27-n11"/></animateMotion></rect>
+        <path id="s27-n12" class="route" d="M1221 460 V510 H1625 V460"/>
+        <rect class="pkt" x="-8" y="-8" width="16" height="16" rx="3"><animateMotion dur="1.6s" begin="-1.05s" repeatCount="indefinite"><mpath href="#s27-n12"/></animateMotion></rect>
+        <path id="s27-n13" class="route" d="M1423 460 V510 H1019 V460"/>
+        <rect class="pkt" x="-8" y="-8" width="16" height="16" rx="3"><animateMotion dur="1.6s" begin="-1.47s" repeatCount="indefinite"><mpath href="#s27-n13"/></animateMotion></rect>
+        <rect class="pkt-x" x="-9" y="-9" width="18" height="18" rx="3"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite"><mpath href="#s27-ib"/></animateMotion></rect>
+        <rect class="pkt-x" x="-9" y="-9" width="18" height="18" rx="3"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite"><mpath href="#s27-ib"/></animateMotion></rect>
+        <rect class="pkt-x" x="-9" y="-9" width="18" height="18" rx="3"><animateMotion dur="2.4s" begin="-0.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#s27-ib"/></animateMotion></rect>
+        <rect class="pkt-x" x="-9" y="-9" width="18" height="18" rx="3"><animateMotion dur="2.4s" begin="-1.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#s27-ib"/></animateMotion></rect>
+      </g>
+    </svg>
+  </div>
+  <aside class="notes">
+    왜 이렇게 많이 묶어야 할까요?
+
+    요즘 큰 LLM은 웨이트만 1TB가 넘는 경우가 많아요. [다음] GPU 한 장에는 절대 안 들어갑니다.
+
+    [다음] 그래서 모델을 여러 GPU에 쪼개서 나눠 담아요. [다음] 문제는, 쪼개 놓으면 계산할 때마다 GPU끼리 데이터를 계속 주고받아야 한다는 거예요.
+
+    이때 쓰는 게 NCCL이라는 통신 라이브러리입니다. 비유하면 우체국이에요. 모델을 어떻게 쪼갤지는 PyTorch 같은 프레임워크가 정하고, 쪼갠 조각들을 어떤 길로 배달할지는 NCCL이 정합니다.
+
+    그리고 그 길이 랙 안에서는 NVLink, 랙 사이에서는 인피니밴드나 Spectrum-X 같은 네트워크예요.
+  </aside>
+</section>
+
+<!-- 28 프리필 vs 디코드 · DeepSeek-V3/R1 구성 그림 (다음 키: 1 프리필, 2 디코드, 3 Disaggregated) -->
+<section class="slide content s28" data-steps="3">
+  <h2>서빙: 프리필 vs 디코드</h2>
+  <div class="accent"></div>
+  <div class="body">
+    <div class="def pf" data-at="1">
+      <h3><span class="label">PREFILL</span>프리필(Prefill)</h3>
+      <p>질문 전체를 한 번에 읽기 → <em>연산</em> 많이 필요</p>
+    </div>
+    <div class="def dc" data-at="2">
+      <h3><span class="label">DECODE</span>디코드(Decode)</h3>
+      <p>답을 한 토큰씩 쓰기 → <em>메모리</em> 많이 필요</p>
+    </div>
+    <div class="card">
+      <img src="assets/img/datacenter/deepseek-prefill-decode.jpg" alt="DeepSeek-V3/R1 서빙 구성: 프리필 최소 유닛(4 노드, H800 32장)이 KV를 InfiniBand로 디코드 인스턴스(40 노드, H800 320장)에 넘겨줌. 디코드 인스턴스는 프리필 유닛의 10배">
+      <div class="hl hl-pf" data-at="1"></div>
+      <div class="hl hl-dc" data-at="2"></div>
+      <div class="hl hl-kv" data-at="3"></div>
+    </div>
+    <div class="tab who">DeepSeek-V3 / R1 · 자체 프로덕션 구성</div>
+    <div class="tab dis" data-at="3"><span class="label">DISAGGREGATED</span>둘을 다른 GPU 그룹에 나눠 맡기기</div>
+  </div>
+  <aside class="notes">
+    서빙할 때도 그냥 돌리지 않아요.
+
+    LLM이 답변하는 과정은 두 단계로 나뉘어요. [다음] 먼저 질문 전체를 한 번에 읽는 '프리필', [다음] 그다음에 답을 한 글자씩 써 내려가는 '디코드'.
+
+    시험으로 비유하면, 프리필은 문제를 읽는 거고, 디코드는 답안을 한 글자씩 쓰는 거예요. 둘이 필요한 능력이 달라요. 프리필은 계산을 많이 하고, 디코드는 메모리를 계속 읽어 와야 하죠.
+
+    [다음] 그래서 큰 회사들은 이 둘을 아예 다른 GPU 그룹에 나눠서 맡깁니다. DeepSeek 같은 곳이 공개한 구조를 보면 이렇게 설계돼 있어요.
+  </aside>
+</section>
+
 <!-- 29 제일 무서운 건 다운타임 (다음 키: 1 고장 X, 2 80개 + 예비 20개, 3 예비 노드로 넘김, 4 다운타임 = 💸) -->
 <section class="slide content s29" data-steps="4">
   <h2>제일 무서운 건 다운타임</h2>
@@ -1566,6 +1758,6 @@ int main() {
 </section>
 
 </div>
-<script src="assets/js/deck.js?v=20261130182412"></script>
+<script src="assets/js/deck.js?v=20261130182531"></script>
 </body>
 </html>
