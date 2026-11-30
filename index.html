@@ -376,6 +376,64 @@
   </aside>
 </section>
 
+<!-- 16 CUDA의 원래 꿈: GPGPU -->
+<section class="slide content">
+  <h2>CUDA의 원래 꿈: GPGPU</h2>
+  <div class="accent"></div>
+  <div class="body cuda-code">
+    <div class="label">GENERAL PURPOSE GPU · 범용 GPU</div>
+    <pre class="code" aria-label="CUDA로 짠 타일 행렬 곱셈 예제 코드"><code><span class="c">// 타일 행렬 곱셈: 블록마다 공유 메모리에 타일을 올려 놓고 나눠서 계산</span>
+<span class="k">#define</span> TILE <span class="n">32</span>
+
+<span class="k">__global__</span> void matmul(const float* <span class="k">__restrict__</span> A, const float* <span class="k">__restrict__</span> B, float* C, int N) {
+    <span class="k">__shared__</span> float As[TILE][TILE];
+    <span class="k">__shared__</span> float Bs[TILE][TILE + <span class="n">1</span>];            <span class="c">// 뱅크 충돌 피하기</span>
+    int tx = <span class="k">threadIdx</span>.x, ty = <span class="k">threadIdx</span>.y;
+    int row = <span class="k">blockIdx</span>.y * TILE + ty, col = <span class="k">blockIdx</span>.x * TILE + tx;
+    float acc = <span class="n">0.0f</span>;
+    for (int t = <span class="n">0</span>; t &lt; (N + TILE - <span class="n">1</span>) / TILE; ++t) {
+        int a = t * TILE + tx, b = t * TILE + ty;
+        As[ty][tx] = (row &lt; N &amp;&amp; a &lt; N) ? A[row * N + a] : <span class="n">0.0f</span>;
+        Bs[ty][tx] = (b &lt; N &amp;&amp; col &lt; N) ? B[b * N + col] : <span class="n">0.0f</span>;
+        <span class="k">__syncthreads</span>();                             <span class="c">// 타일이 다 올라올 때까지 기다림</span>
+        <span class="k">#pragma unroll</span>
+        for (int k = <span class="n">0</span>; k &lt; TILE; ++k) acc += As[ty][k] * Bs[k][tx];
+        <span class="k">__syncthreads</span>();                             <span class="c">// 다음 타일 전에 다시 맞춤</span>
+    }
+    if (row &lt; N &amp;&amp; col &lt; N) C[row * N + col] = acc;
+}
+
+int main() {
+    float *dA, *dB, *dC;  size_t bytes = (size_t)N * N * sizeof(float);
+    <span class="k">cudaMalloc</span>(&amp;dA, bytes);  <span class="k">cudaMalloc</span>(&amp;dB, bytes);  <span class="k">cudaMalloc</span>(&amp;dC, bytes);
+    <span class="k">cudaMemcpy</span>(dA, hA, bytes, <span class="k">cudaMemcpyHostToDevice</span>);
+    <span class="k">cudaMemcpy</span>(dB, hB, bytes, <span class="k">cudaMemcpyHostToDevice</span>);
+    dim3 block(TILE, TILE), grid((N + TILE - <span class="n">1</span>) / TILE, (N + TILE - <span class="n">1</span>) / TILE);
+    matmul<span class="k">&lt;&lt;&lt;</span>grid, block<span class="k">&gt;&gt;&gt;</span>(dA, dB, dC, N);
+    <span class="k">cudaDeviceSynchronize</span>();
+}</code></pre>
+  </div>
+  <aside class="notes">
+    그리고 CUDA라는 것도 사실 원래 AI 용도가 아니라, 범용으로 쓰려고 만든 거예요.
+
+    젠슨 황 회장은 이미 GPGPU라는 꿈을 가지고 있었어요. General Purpose GPU, 범용 GPU라는 뜻입니다.
+
+    CUDA를 만든 이유는 GPU를 게임용으로만 쓰는 게 아니라, 원한다면 단순한 연산을 한꺼번에 많이 할 수 있는, CPU보다 훨씬 좋은 프로세서로 쓸 수 있게 하자는 거였어요.
+
+    미래의 컴퓨터에서 GPU도 하나의 부품으로 팔 수 있으면 얼마나 좋을까, 하는 생각으로 만든 거죠.
+
+    근데 그게 AI 를 띄우게 될 줄은 젠슨황 회장도 상상도 못했을겁니다.
+
+    여기 보이는게 CUDA 코드건요? 딱 봐도 진짜 눈 아프고 어렵습니다.
+
+    애초에 초보가 짜라고 만든 코드가 아니에요. GPU에 있는 모든 SM 마다, 메모리를 얼마나 잡고, 버퍼를 얼마나 잡고, 어떤 순서대로, 어떤 작업을, 언제 동기화하면서 할까를 하나하나 다 만져주는겁니다.
+
+    근데 이걸 잘 하면 뭐가 좋느냐? CPU보다 GPU에서 돌렸을 때 더 효율적으로 돌아갈 수 있는 그런 작업들이 있습니다. 그런것들은 CPU에서는 느리게 돌아가서 1달이 걸릴 작업을 GPU에 맞게 최적화하면, 몇시간만에 끝낼 수 있게 되는거죠.
+
+    어려운데, 효과는 좋다보니까... 초고수들의 영역이 됩니다. CUDA 엔지니어는 돈 진짜 많이 받았어요.
+  </aside>
+</section>
+
 <!-- 02 간지 -->
 <section class="slide chapter">
   <div class="chapter-no">01</div>

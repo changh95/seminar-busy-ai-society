@@ -350,6 +350,11 @@ body.overview .cores .hard, body.overview .cores .s1, body.overview .cores .m1 {
 body.overview .cores .kid .a { opacity: 1; }
 .cores-body .takeaway { position: absolute; left: 0; bottom: 0; width: 100%; padding: 26px 0 4px; border-top: 2px solid var(--rule); font-weight: 700; font-size: 44px; line-height: 1.4; white-space: nowrap; }
 
+/* 16장: CUDA 예제 코드 (아래로 갈수록 흐려지며 더 이어지는 느낌) */
+.cuda-code .label { font-size: 28px; }
+.cuda-code .code { margin-top: 24px; height: 644px; max-height: none; padding: 30px 40px; font-size: 28px; line-height: 1.4;
+  -webkit-mask-image: linear-gradient(#000 72%, transparent 100%); mask-image: linear-gradient(#000 72%, transparent 100%); }
+
 /* ---------- 05 이미지 전체 .photo ---------- */
 .photo { background: #1C1C1C; }
 .photo > img.fill { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
