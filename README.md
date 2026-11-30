@@ -118,6 +118,6 @@ cd animations
 - 컴퓨터 비전 장 (`assets/img/vision/`)
   - 분류·검출: [Socks the Cat and Buddy the Dog, White House South Lawn](https://commons.wikimedia.org/wiki/File:Photograph_of_Socks_the_Cat_and_Buddy_the_Dog_Sitting_on_the_South_Lawn_at_the_White_House_-_DPLA_-_dcec32109a44e47508996e08330075a6.jpg) · 미국 백악관 사진 · 퍼블릭 도메인 (검출 상자는 덱에서 직접 그림)
   - 분할: [Segment Anything](https://github.com/facebookresearch/segment-anything) 예시 그림 · Meta AI · Apache 2.0
-  - 자율주행: [Tesla Autopilot Engaged in Model X](https://commons.wikimedia.org/wiki/File:Tesla_Autopilot_Engaged_in_Model_X.jpg) (2017) · Ian Maddox · CC BY-SA 4.0 (잘라 씀)
+  - 자율주행: 테슬라 자율주행(FSD) 인식 화면 캡처 · 발표자가 고른 이미지 (자유 라이선스 아님, 원 출처 표기 필요)
 - GPU 장 사진 (`assets/img/gpu/`): [Asus Strix RTX 4090 operational corner view](https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090_operational_corner_view.jpg) · Benlisquare · CC BY-SA 4.0
 - 트랜스포머 장 논문 첫 페이지와 구조 그림 (`assets/img/transformer/`): Vaswani et al., “Attention Is All You Need”, NIPS 2017, [arXiv:1706.03762](https://arxiv.org/abs/1706.03762). 논문에 적힌 대로 출처를 밝히는 조건으로 그림을 학술 목적에 씀

@@ -262,6 +262,7 @@ body.overview .vid .poster { display: block; }
 .vision:not([data-step]) .flow .f0, .vision[data-step="0"] .flow .f0, .vision[data-step="1"] .flow .f1, .vision[data-step="2"] .flow .f2, .vision[data-step="3"] .flow .f3 { color: var(--lime); }
 .vision-body .frame { position: absolute; left: 0; top: 0; width: 1040px; height: 684px; overflow: hidden; border-radius: 8px; background: var(--panel); }
 .vision-body .frame > img, .vision-body .frame > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.vision-body .frame > img.v-drive { object-fit: contain; background: #050505; }  /* 가로로 긴 화면이라 자르지 않고 전체를 보여 줌 */
 .vision-body .boxes rect { fill: none; stroke: var(--lime); stroke-width: 8; }
 .vision-body .boxes rect.tag { fill: var(--lime); stroke: none; }
 .vision-body .boxes text { font-family: var(--f-body); font-weight: 700; font-size: 46px; fill: var(--ink); }
